@@ -129,6 +129,8 @@
   function factsCard(j, url) {
     var F = j.facts || { company: j.company, position: j.title, posted: j.datePosted, closes: j.validThrough, source: j.host };
     var miss = '<span class="src">Not stated</span>';
+    ['company', 'position', 'location', 'workplace', 'employmentType', 'department', 'pay'].forEach(function (k) { F[k] = String(F[k] || '').replace(/\s+/g, ' ').trim(); });
+    F.employmentType = F.employmentType.split(/\s*,\s*/).filter(function (x) { return x && !/^other$/i.test(x); }).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(', ');
     var rows = [
       ['Company', F.company ? esc(F.company) : miss],
       ['Position', F.position ? esc(F.position) : miss],
