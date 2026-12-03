@@ -19,6 +19,8 @@
 <p class="kicker">Guide</p>
 <h1>How to write a Canadian resume</h1>
 <p class="lede">Canadian employers expect a short, reverse-chronological resume that leads with results. Here’s the structure, section by section.</p>
+<div class="myth"><span class="tag">Myth</span><span class="claim">“75% of resumes are rejected by robots before a human sees them.”</span>
+<p class="fact"><b class="tag2">What the evidence says</b>That number came from a 2012 sales pitch by a resume company that closed in 2013, with no study behind it. In a survey of recruiters by Enhancv (itself a resume company), 92% said their applicant tracking system doesn’t auto-reject resumes. What gets resumes passed over is relevance and clarity, which is what this guide covers.<br><span class="src">Source: <a href="https://enhancv.com/blog/does-ats-reject-resumes/" rel="noopener">Enhancv, “Does ATS reject resumes?”</a></span></p></div>
 <h2>The eight sections, in order</h2>
 <table class="plain">
 <tr><td><b>1. Header</b></td><td>Name, a headline for the job you want, city and province, phone, email, LinkedIn. No street address needed.</td></tr>
@@ -54,4 +56,21 @@
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
 </div></footer>
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v) { var d = +(el.dataset.dec || 0); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || ''); }
+  function count(el) { var to = parseFloat(el.dataset.count); if (still) return fmt(el, to); var t0 = performance.now(), dur = 1300; (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); fmt(el, to * e); if (k < 1) requestAnimationFrame(step); })(t0); }
+  function play(el) {
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(count);
+    el.querySelectorAll('[data-grow]').forEach(function (b) { b.style.width = b.dataset.grow; });
+  }
+  var items = document.querySelectorAll('.stat, .myth, .hero-stat, .bars, .chart');
+  items.forEach(function (el) { el.querySelectorAll('[data-count]').forEach(function (n) { fmt(n, still ? parseFloat(n.dataset.count) : 0); }); });
+  if (still || !('IntersectionObserver' in window)) { items.forEach(play); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.35 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body></html>

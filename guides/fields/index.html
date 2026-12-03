@@ -19,6 +19,10 @@
 <p class="kicker">Your field</p>
 <h1>The gap is widest in the fields newcomers trained for</h1>
 <p class="lede">Pick your field to see the numbers, the licence rules in Ontario, and first steps.</p>
+<div class="stats">
+<div class="stat"><span class="num " data-count="32.6" data-pre="" data-suf="%" data-dec="1">32.6%</span><p class="lbl2">of recent immigrants with a degree or diploma say they’re overqualified for their job, vs 19.1% of people born in Canada.</p><p class="src">Source: <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260407/dq260407a-eng.htm" rel="noopener">Statistics Canada, Apr 2026</a></p></div>
+<div class="stat"><span class="num alert" data-count="15" data-pre="" data-suf="×" data-dec="0">15×</span><p class="lbl2">as likely to be unemployed: recent immigrants with a medical degree (9.0%) vs Canadian-born doctors (0.6%).</p><p class="src">Source: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810044201" rel="noopener">Statistics Canada, Census 2021</a></p></div>
+</div>
 <div class="grid">
 <a class="card" href="/guides/fields/law"><b>Law</b><span>Recent immigrants 14.6% · born in Canada 4.9%</span></a>
 <a class="card" href="/guides/fields/teaching"><b>Teaching</b><span>Recent immigrants 12.6% · born in Canada 3.0%</span></a>
@@ -39,4 +43,21 @@
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
 </div></footer>
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v) { var d = +(el.dataset.dec || 0); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || ''); }
+  function count(el) { var to = parseFloat(el.dataset.count); if (still) return fmt(el, to); var t0 = performance.now(), dur = 1300; (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); fmt(el, to * e); if (k < 1) requestAnimationFrame(step); })(t0); }
+  function play(el) {
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(count);
+    el.querySelectorAll('[data-grow]').forEach(function (b) { b.style.width = b.dataset.grow; });
+  }
+  var items = document.querySelectorAll('.stat, .myth, .hero-stat, .bars, .chart');
+  items.forEach(function (el) { el.querySelectorAll('[data-count]').forEach(function (n) { fmt(n, still ? parseFloat(n.dataset.count) : 0); }); });
+  if (still || !('IntersectionObserver' in window)) { items.forEach(play); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.35 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body></html>

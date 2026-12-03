@@ -19,7 +19,12 @@
 <p class="kicker">Guide</p>
 <h1>How to spot a job scam</h1>
 <p class="lede">Fake jobs target people who are looking for work, and newcomers most of all. Here are the signs, the rules scammers break, and what to do.</p>
-<div class="card"><p style="margin:0">Reported losses to employment fraud in Canada rose from <b>$7.3 million in 2022 to $49 million in 2024</b>, according to the Canadian Anti-Fraud Centre.</p><p class="src" style="margin:6px 0 0">Source: <a href="https://www.londonpolice.ca/media/tzld0o0a/20251216-employment-frauds-new-variation-en.pdf" rel="noopener">Canadian Anti-Fraud Centre bulletin, “Employment frauds – new variation”, Dec 2025</a>.</p></div>
+<div class="card"><h3 style="margin-top:0">Reported losses to job scams in Canada</h3>
+<div class="chart">
+<div class="row"><span>2022</span><div class="track"><div class="fill" data-grow="14.9%"></div></div><b>$7.3M</b></div>
+<div class="row"><span>2024</span><div class="track"><div class="fill" data-grow="100%"></div></div><b>$49M</b></div>
+<div class="row"><span>2025, Jan–Sep</span><div class="track"><div class="fill" data-grow="94.9%"></div></div><b>$46.5M</b></div>
+</div><p class="src" style="margin:6px 0 0">Source: <a href="https://www.londonpolice.ca/media/tzld0o0a/20251216-employment-frauds-new-variation-en.pdf" rel="noopener">Canadian Anti-Fraud Centre bulletin, “Employment frauds – new variation”, Dec 2025</a>. Reported losses only; many victims never report.</p></div>
 <h2>Warning signs</h2>
 <p>From the <a href="https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm" rel="noopener">Canadian Anti-Fraud Centre’s job fraud page</a>:</p>
 <div class="flag bad"><span class="ic">!</span><div><b class="lbl">Stop</b><p>The job needs deposits, “upgrade fees” or “unlock payments”.</p><p>You’re asked to receive money in your bank account and send it on.</p><p>You see a balance on a site or app but can’t withdraw it.</p><p>You’re asked to recruit other people.</p></div></div>
@@ -57,4 +62,21 @@
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
 </div></footer>
+<script>
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v) { var d = +(el.dataset.dec || 0); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || ''); }
+  function count(el) { var to = parseFloat(el.dataset.count); if (still) return fmt(el, to); var t0 = performance.now(), dur = 1300; (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); fmt(el, to * e); if (k < 1) requestAnimationFrame(step); })(t0); }
+  function play(el) {
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(count);
+    el.querySelectorAll('[data-grow]').forEach(function (b) { b.style.width = b.dataset.grow; });
+  }
+  var items = document.querySelectorAll('.stat, .myth, .hero-stat, .bars, .chart');
+  items.forEach(function (el) { el.querySelectorAll('[data-count]').forEach(function (n) { fmt(n, still ? parseFloat(n.dataset.count) : 0); }); });
+  if (still || !('IntersectionObserver' in window)) { items.forEach(play); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.35 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body></html>
