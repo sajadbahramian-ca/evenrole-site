@@ -60,3 +60,5 @@ input[type="url"], #reg input:not([type="checkbox"]) { font: 16px Inter, sans-se
 .verdict.bad .kicker { color: var(--bad); } .verdict.warn .kicker { color: var(--warn); } .verdict.ok .kicker { color: var(--ok); } .verdict.info .kicker { color: var(--muted); }
 .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; } .btnrow a { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink); }
 .btnrow a:hover { border-color: var(--accent); color: var(--accent); }
+.card.facts td:first-child { width: 28%; color: var(--muted); }
+.card.facts td { padding-top: 7px; padding-bottom: 7px; }
