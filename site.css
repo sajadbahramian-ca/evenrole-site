@@ -86,3 +86,4 @@ input[type="url"], #reg input:not([type="checkbox"]) { font: 16px Inter, sans-se
 .myth .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bad); display: block; margin-bottom: 4px; }
 .myth .fact b.tag2 { color: var(--ok); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; display: block; margin-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .stat, .myth .fact { opacity: 1; transform: none; transition: none; } .myth .claim { background-size: 100% 2px; transition: none; } .bar .fill[data-grow], .chart .fill { transition: none; } }
+#outResume, #outLetter, #out, #jmOut { scroll-margin-top: 110px; }
