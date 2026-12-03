@@ -99,6 +99,39 @@ html{scroll-behavior:smooth}
   #watch [style*="min-height: 380px"]{min-height:320px !important}
   #features [style*="grid-column"]{grid-column:1 / -1 !important}
 }
+
+/* How it works: one connected flow. The line fills from step to step (12 s loop); each step lights up as the line reaches it. */
+.hw{position:relative;--g:24px}
+.hw-track,.hw-fill{position:absolute;left:24px;top:23px;height:2px}
+.hw-track{right:0;background:#E3E9EC}
+.hw-fill{width:0;background:linear-gradient(90deg,#147A34,#30D158);animation:hwFill 12s cubic-bezier(.6,0,.3,1) infinite}
+.hw-head{position:absolute;right:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:#30D158;box-shadow:0 0 0 6px rgba(48,209,88,.22),0 0 18px 4px rgba(48,209,88,.45);animation:hwHead 12s infinite}
+@keyframes hwFill{0%,4%{width:0;opacity:1}22%,26%{width:calc(25% + 6px)}44%,48%{width:calc(50% + 12px)}66%,70%{width:calc(75% + 18px)}84%,90%{width:calc(100% - 24px);opacity:1}97%,100%{width:calc(100% - 24px);opacity:0}}
+@keyframes hwHead{0%,3%{opacity:0}5%,84%{opacity:1}88%,100%{opacity:0}}
+.hw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);position:relative}
+.hw-c{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#E3E9EC;color:#8A99A6;box-shadow:0 0 0 8px #F3F6F8;animation:12s infinite both}
+.hw-c::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #30D158;opacity:0;animation:12s infinite both}
+.hw-t{font-size:19px;font-weight:700;margin:22px 0 6px;letter-spacing:-.02em;font-family:'Inter Tight',Inter,sans-serif}
+.hw-d{font-size:15px;line-height:1.55;color:#5B6B78}
+.hw-t,.hw-d{animation:12s infinite both}
+.hw-s1 .hw-c{animation-name:hwC1}.hw-s1 .hw-c::after{animation-name:hwR1}.hw-s1 .hw-t,.hw-s1 .hw-d{animation-name:hwT1}
+.hw-s2 .hw-c{animation-name:hwC2}.hw-s2 .hw-c::after{animation-name:hwR2}.hw-s2 .hw-t,.hw-s2 .hw-d{animation-name:hwT2}
+.hw-s3 .hw-c{animation-name:hwC3}.hw-s3 .hw-c::after{animation-name:hwR3}.hw-s3 .hw-t,.hw-s3 .hw-d{animation-name:hwT3}
+.hw-s4 .hw-c{animation-name:hwC4}.hw-s4 .hw-c::after{animation-name:hwR4}.hw-s4 .hw-t,.hw-s4 .hw-d{animation-name:hwT4}
+@keyframes hwC1{0%,0%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}2%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}4%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR1{0%,0%{opacity:0;transform:scale(1)}2%{opacity:.9;transform:scale(1)}10%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT1{0%,0%{opacity:.38;transform:translateY(6px)}4%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC2{0%,22%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}24%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}26%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR2{0%,22%{opacity:0;transform:scale(1)}24%{opacity:.9;transform:scale(1)}32%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT2{0%,22%{opacity:.38;transform:translateY(6px)}26%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC3{0%,44%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}46%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}48%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR3{0%,44%{opacity:0;transform:scale(1)}46%{opacity:.9;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT3{0%,44%{opacity:.38;transform:translateY(6px)}48%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC4{0%,66%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}68%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}70%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR4{0%,66%{opacity:0;transform:scale(1)}68%{opacity:.9;transform:scale(1)}76%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT4{0%,66%{opacity:.38;transform:translateY(6px)}70%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@media (max-width:760px){.hw-grid{grid-template-columns:1fr;gap:28px}.hw-track,.hw-fill{display:none}}
+@media (prefers-reduced-motion:reduce){.hw-fill,.hw-head,.hw-c,.hw-c::after,.hw-t,.hw-d{animation:none}.hw-fill{width:calc(100% - 24px)}.hw-head{display:none}.hw-c{background:#30D158;color:#0B1B2B}}
 </style>
 </head>
 <body>
@@ -255,15 +288,13 @@ html{scroll-behavior:smooth}
 <section id="how" style="max-width: 1200px; margin: 0 auto; padding: 110px 24px 40px">
 <div style="font-size: 14px; font-weight: 700; color: #147A34; letter-spacing: 0.04em">HOW IT WORKS</div>
 <h2 style="font-size: 52px; letter-spacing: -0.04em; line-height: 1.05; margin: 10px 0 48px; max-width: 760px">Fifteen minutes to set up. A few minutes a day after that.</h2>
-<div style="position: relative">
-<div style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #E3E9EC"></div>
-<div class="grow" style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #147A34"></div>
-<div class="travel" style="position: absolute; top: 17px; width: 14px; height: 14px; border-radius: 50%; background: #30D158; box-shadow: 0 0 0 6px rgba(48,209,88,.2); z-index: 1"></div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; position: relative">
-<template data-for="steps" data-as="s">
-<div><div style="width: 48px; height: 48px; border-radius: 50%; background: #30D158; color: #0B1B2B; font-weight: 700; font-size: 18px; display: grid; place-items: center; box-shadow: 0 0 0 8px #F3F6F8">{{s.n}}</div>
-<div style="font-size: 19px; font-weight: 700; margin: 22px 0 6px; letter-spacing: -0.02em">{{s.t}}</div><div style="font-size: 15px; line-height: 1.55; color: #5B6B78">{{s.d}}</div></div>
-</template>
+<div class="hw" aria-label="How it works, in four connected steps">
+<div class="hw-track"></div><div class="hw-fill"><i class="hw-head"></i></div>
+<div class="hw-grid">
+<div class="hw-s hw-s1"><div class="hw-c"><span>1</span></div><div class="hw-t">Add your profile</div><div class="hw-d">Paste your resume. We put it in Canadian format and ask about anything unclear.</div></div>
+<div class="hw-s hw-s2"><div class="hw-c"><span>2</span></div><div class="hw-t">Pick your roles</div><div class="hw-d">Titles, cities and how many applications a day. We find matches on employer sites.</div></div>
+<div class="hw-s hw-s3"><div class="hw-c"><span>3</span></div><div class="hw-t">Apply at a human pace</div><div class="hw-d">Each application is tailored and filled in your own Chrome, with caps per company.</div></div>
+<div class="hw-s hw-s4"><div class="hw-c"><span>4</span></div><div class="hw-t">Answer and book</div><div class="hw-d">Replies land in your EvenRole inbox, filed by job, with times ready to book.</div></div>
 </div></div>
 </section>
 
