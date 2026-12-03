@@ -9,7 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/legal.css"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=1916fe1b">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
 </head><body>
 <header class="site-head"><div class="in"><a class="top" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46A36 36 0 0 1 86 46Z" fill="currentColor"/><path d="M13.5 54A36.5 36.5 0 0 0 86.5 54Z" fill="#30D158"/></svg>EvenRole</a>
@@ -55,7 +55,6 @@
     el.querySelectorAll('[data-grow]').forEach(function (b) { b.style.width = b.dataset.grow; });
   }
   var items = document.querySelectorAll('.stat, .myth, .hero-stat, .bars, .chart');
-  items.forEach(function (el) { el.querySelectorAll('[data-count]').forEach(function (n) { fmt(n, still ? parseFloat(n.dataset.count) : 0); }); });
   if (still || !('IntersectionObserver' in window)) { items.forEach(play); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.35 });
   items.forEach(function (el) { io.observe(el); });
