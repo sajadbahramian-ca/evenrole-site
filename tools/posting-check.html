@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is this job posting legit? Free scam check · EvenRole</title>
-<meta name="description" content="Paste a job posting or recruiter message and check it for scam warning signs from the Canadian Anti-Fraud Centre. Runs in your browser; nothing is stored or sent.">
+<meta name="description" content="Paste a job link or the posting text. We check it for scam warning signs from the Canadian Anti-Fraud Centre, whether the job is on the employer’s own job board, and how new the website is.">
 <link rel="canonical" href="https://evenrole.ca/tools/posting-check">
 <meta property="og:type" content="article"><meta property="og:site_name" content="EvenRole"><meta property="og:url" content="https://evenrole.ca/tools/posting-check">
-<meta property="og:title" content="Is this job posting legit? Free scam check"><meta property="og:description" content="Paste a job posting or recruiter message and check it for scam warning signs from the Canadian Anti-Fraud Centre. Runs in your browser; nothing is stored or sent.">
+<meta property="og:title" content="Is this job posting legit? Free scam check"><meta property="og:description" content="Paste a job link or the posting text. We check it for scam warning signs from the Canadian Anti-Fraud Centre, whether the job is on the employer’s own job board, and how new the website is.">
 <meta property="og:image" content="https://evenrole.ca/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,13 +19,17 @@
 <p class="kicker">Free tool</p>
 <h1>Is this posting legit?</h1>
 <p class="lede">Paste a job ad, recruiter email or text message. We check it for the warning signs public agencies list. It runs in your browser: nothing is stored or sent anywhere.</p>
+<section id="m-text">
 <label for="post" class="src">Job posting or message</label>
 <textarea id="post" placeholder="Paste the full posting or message here…"></textarea>
 <p style="margin:12px 0"><button class="btn" id="go" type="button">Check it</button> <button class="btn ghost" id="clear" type="button">Clear</button></p>
+<p class="src">Text checks run in your browser. Nothing is stored or sent.</p>
+</section>
 <div id="out" aria-live="polite"></div>
 <p class="note">This is a first check, not a verdict. A clean result doesn’t prove a job is real, and a flag doesn’t prove it’s fake. Always verify the company on its official website. Read the <a href="/guides/job-scams" rel="noopener">job scam guide</a> for more.</p>
 <script>
 (function () {
+  var ENDPOINT = '', FREE = 3;
   var cafc = 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm', ircc = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/newcomers.html', lmia = 'https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html', fees = 'https://www.ontario.ca/page/employment-rights-and-obligations-foreign-nationals', pay = 'https://www.ontario.ca/ESAjobpostings';
   var rules = [
     { lvl: 'bad', re: /((make|send|pay|transfer) (a |an |the )?(small |initial |refundable |security |one-time )?deposit|deposit (is |of )?(required|needed|\$)|upgrade (fee|your account)|unlock (payment|fee|level|task|commission)|starter kit|you (must|will|need to|have to) pay|pay (a |an |the |your )?(small |one-time |refundable )?(\w+ )?fee|fee (is |of )?(required|needed|\$)|(activation|registration|training|processing|application|equipment) fee (of |is )?\$|activation fee)/i, t: 'Asks you to pay', d: 'Real employers don’t charge you to work. The CAFC lists deposits and “unlock” or “upgrade” fees as a warning sign.', src: cafc },
@@ -42,24 +46,101 @@
     { lvl: 'warn', re: /(act (now|fast|quickly)|limited (spots|positions|time)|respond within (24|48) hours|urgent(ly)? hiring.{0,30}(today|now))/i, t: 'Pressure to act fast', d: 'Scammers push you to decide quickly. The CAFC advises taking your time before responding.', src: cafc }
   ];
   var payRe = /(\$\s?\d|\d[\d,.]*\s?(k|K)\b|per hour|\/hour|\/hr|per year|annually|salary|compensation|pay range|wage)/i;
+  function $(id) { return document.getElementById(id); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
-  function link(u, t) { return '<a href="' + u + '" rel="noopener" target="_blank">' + t + '</a>'; }
-  function run() {
-    var txt = document.getElementById('post').value, out = document.getElementById('out'); out.innerHTML = '';
-    if (txt.trim().length < 40) { out.appendChild(el('p', 'src', 'Paste the full posting or message (at least a few sentences).')); return; }
-    var hits = rules.filter(function (r) { return r.re.test(txt); });
-    var hasPay = payRe.test(txt);
-    var bad = hits.filter(function (h) { return h.lvl === 'bad'; }).length, warn = hits.length - bad;
-    out.appendChild(el('h2', '', bad ? 'Stop and verify before you reply' : warn ? 'A few things to check' : 'No common warning signs found'));
-    hits.forEach(function (h) {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function link(u, t) { return '<a href="' + esc(u) + '" rel="noopener" target="_blank">' + t + '</a>'; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function textFlags(txt, hasPayKnown) {
+    var hits = rules.filter(function (r) { return r.re.test(txt); }).map(function (h) {
       var srcs = link(h.src, 'Source'); if (h.src2) srcs += ' · ' + link(h.src2, 'ESDC'); if (h.src3) srcs += ' · ' + link(h.src3, 'Ontario');
-      out.appendChild(el('div', 'flag ' + h.lvl, '<span class="ic">!</span><div><b class="lbl">' + (h.lvl === 'bad' ? 'Alert' : 'Caution') + '</b><p><b>' + h.t + '.</b> ' + h.d + '</p><p class="src">' + srcs + '</p></div>'));
+      return { lvl: h.lvl, t: h.t, d: h.d, srcHtml: srcs };
     });
-    if (!hasPay) out.appendChild(el('div', 'flag warn', '<span class="ic">!</span><div><b class="lbl">Caution</b><p><b>No pay shown.</b> Since 1 January 2026, Ontario employers with 25 or more employees must show expected pay in public postings (with exceptions). Worth asking about.</p><p class="src">' + link(pay, 'Source') + '</p></div>'));
-    if (!hits.length && hasPay) out.appendChild(el('div', 'flag ok', '<span class="ic">✓</span><div><b class="lbl">Looks ordinary</b><p>We didn’t find the common warning signs. Still check the company’s official website and apply through it.</p></div>'));
+    if (!hasPayKnown && !payRe.test(txt)) hits.push({ lvl: 'warn', t: 'No pay shown', d: 'Since 1 January 2026, Ontario employers with 25 or more employees must show expected pay in public postings (with exceptions). Worth asking about.', srcHtml: link(pay, 'Source') });
+    return hits;
   }
-  document.getElementById('go').addEventListener('click', run);
-  document.getElementById('clear').addEventListener('click', function () { document.getElementById('post').value = ''; document.getElementById('out').innerHTML = ''; });
+  function flag(f) {
+    var lbl = f.label || { bad: 'Alert', warn: 'Caution', ok: 'Verified', info: 'Note' }[f.lvl], ic = f.lvl === 'ok' ? '✓' : f.lvl === 'info' ? 'i' : '!';
+    var src = f.srcHtml || (f.src ? '<p class="src">' + link(f.src, 'Source') + '</p>' : '');
+    if (f.srcHtml) src = '<p class="src">' + f.srcHtml + '</p>';
+    return el('div', 'flag ' + (f.lvl === 'info' ? 'info' : f.lvl), '<span class="ic">' + ic + '</span><div><b class="lbl">' + lbl + '</b><p><b>' + esc(f.t) + '.</b> ' + esc(f.d) + '</p>' + src + '</div>');
+  }
+  // ---- Text mode
+  function runText() {
+    var txt = $('post').value, out = $('out'); out.innerHTML = '';
+    if (txt.trim().length < 40) { out.appendChild(el('p', 'src', 'Paste the full posting or message (at least a few sentences).')); return; }
+    var hits = textFlags(txt, false), bad = hits.some(function (h) { return h.lvl === 'bad'; }), warn = hits.some(function (h) { return h.lvl === 'warn'; });
+    out.appendChild(el('h2', '', bad ? 'Stop and verify before you reply' : warn ? 'A few things to check' : 'No common warning signs found'));
+    hits.forEach(function (h) { out.appendChild(flag(h)); });
+    if (!hits.length) out.appendChild(flag({ lvl: 'ok', label: 'No flags found', t: 'Looks ordinary', d: 'We didn’t find the common warning signs. Still check the company’s official website and apply through it.' }));
+  }
+  $('go').addEventListener('click', runText);
+  $('clear').addEventListener('click', function () { $('post').value = ''; $('out').innerHTML = ''; });
+  if (!ENDPOINT) return;
+  // ---- Tabs
+  function tab(which) {
+    var link = which === 'link'; $('m-link').hidden = !link; $('m-text').hidden = link;
+    $('t-link').setAttribute('aria-selected', link); $('t-text').setAttribute('aria-selected', !link); $('out').innerHTML = '';
+  }
+  $('t-link').addEventListener('click', function () { tab('link'); }); $('t-text').addEventListener('click', function () { tab('text'); });
+  // ---- Link mode
+  function used() { return parseInt(store('erLinkUsed') || '0', 10) || 0; }
+  function quota() {
+    var tok = store('erToken'), left = Math.max(0, FREE - used());
+    $('quota').textContent = tok ? 'Signed in for free link checks.' : left ? left + ' free link check' + (left === 1 ? '' : 's') + ' left. After that, a free account with your name and email.' : 'Free link checks used. Add your name and email to keep going.';
+  }
+  function call(params) {
+    return fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(params) }).then(function (r) { return r.json(); });
+  }
+  function busy(on) { $('goLink').disabled = on; $('goLink').textContent = on ? 'Checking…' : 'Check the link'; }
+  function runLink() {
+    var url = $('url').value.trim(), out = $('out'); out.innerHTML = ''; $('reg').hidden = true;
+    if (!/^https?:\/\/\S+\.\S+/.test(url)) { out.appendChild(el('p', 'err', 'Paste the full link, starting with https://')); return; }
+    busy(true);
+    call({ action: 'check', url: url, used: String(used()), token: store('erToken') || '' }).then(function (j) {
+      busy(false);
+      if (!j || j.ok === false) { out.appendChild(el('p', 'err', esc((j && j.error) || 'That didn’t work. Please try again.'))); return; }
+      if (j.needRegister) { $('reg').hidden = false; $('rname').focus(); quota(); return; }
+      if (j.blocked) { out.appendChild(flag({ lvl: 'info', t: 'We don’t read ' + j.blocked + ' pages', d: 'EvenRole never automates LinkedIn, Indeed or Glassdoor. Copy the job text from the page and paste it into “Paste the text”.' })); return; }
+      if (!j.registered) store('erLinkUsed', String(used() + 1));
+      quota(); render(j);
+    }).catch(function () { busy(false); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
+  }
+  function render(j) {
+    var out = $('out'), f = (j.findings || []).slice();
+    var txt = j.text || '';
+    var readable = txt.replace(/\s+/g, ' ').length > 200;
+    if (readable) f = f.concat(textFlags(txt, j.hasPay));
+    var bad = f.some(function (x) { return x.lvl === 'bad'; }), warn = f.some(function (x) { return x.lvl === 'warn'; }), ok = f.some(function (x) { return x.lvl === 'ok'; });
+    var level = bad ? ['High concern', 'bad', 'Stop and verify before you reply or share anything.'] : warn ? ['Some concern', 'warn', 'A few things to check before you apply.'] : ok ? ['Low concern', 'ok', readable ? 'The job is on the employer’s own board and we found no warning signs.' : 'The job is on the employer’s own board. We couldn’t read the text to check it for warning signs.'] : ['Not enough to tell', 'info', 'We found no warning signs, but we couldn’t confirm the job either.'];
+    var head = el('div', 'card verdict ' + level[1]);
+    head.innerHTML = '<p class="kicker" style="margin:0">' + level[0] + '</p><h2 style="margin:4px 0 6px">' + esc(j.title || 'This posting') + '</h2><p class="src" style="margin:0">' + esc([j.company, j.host, j.daysOpen != null ? 'open ' + j.daysOpen + ' days' : ''].filter(Boolean).join(' · ')) + '</p><p style="margin:10px 0 0">' + level[2] + '</p>';
+    out.appendChild(head);
+    var order = { bad: 0, warn: 1, ok: 2, info: 3 }; f.sort(function (a, b) { return order[a.lvl] - order[b.lvl]; });
+    f.forEach(function (x) { out.appendChild(flag(x)); });
+    if (!readable) out.appendChild(flag({ lvl: 'info', t: 'We couldn’t read the job text', d: 'This page loads its text in a way we can’t read. Copy the text and use “Paste the text” for the red-flag check.' }));
+    var who = j.company || j.host, title = j.title || '';
+    var q = function (s) { return encodeURIComponent(s); };
+    var box = el('div', 'card', '<h3 style="margin-top:0">Look further yourself</h3><p class="src">These open a search in your own browser. We don’t run them or see the results.</p>');
+    var row = el('p', 'btnrow');
+    row.innerHTML = link('https://www.reddit.com/search/?q=' + q('"' + who + '" scam'), 'Search Reddit for “' + esc(who) + ' scam”') + link('https://duckduckgo.com/?q=' + q((title ? '"' + title + '" ' : '') + '"' + who + '"'), 'Find this job posted elsewhere') + link('https://duckduckgo.com/?q=' + q(who + ' careers'), 'Find ' + esc(who) + '’s careers page');
+    box.appendChild(row); out.appendChild(box);
+  }
+  $('goLink').addEventListener('click', runLink);
+  $('url').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLink(); });
+  $('reg').addEventListener('submit', function (e) {
+    e.preventDefault(); var err = $('rerr'); err.textContent = '';
+    var name = $('rname').value.trim(), email = $('remail').value.trim();
+    if (!name) { err.textContent = 'Please add your name.'; $('rname').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please check your email address.'; $('remail').focus(); return; }
+    $('goReg').disabled = true;
+    call({ action: 'register', name: name, email: email, updates: $('rnews').checked ? 'yes' : 'no', source: 'posting-check', website: $('website').value }).then(function (j) {
+      $('goReg').disabled = false;
+      if (!j || !j.ok) { err.textContent = (j && j.error) || 'That didn’t go through. Please try again.'; return; }
+      store('erToken', j.token); $('reg').hidden = true; quota(); runLink();
+    }).catch(function () { $('goReg').disabled = false; err.textContent = 'That didn’t go through. Please try again.'; });
+  });
+  quota();
 })();
 </script>
 <div class="cta"><h2>EvenRole runs these checks on every job</h2><p>Plus ghost-job and repost checks, before you apply. Join the waitlist for the pilot.</p><a class="btn" href="/waitlist">Get early access</a></div>

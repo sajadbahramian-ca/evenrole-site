@@ -44,3 +44,19 @@ textarea { width: 100%; box-sizing: border-box; min-height: 220px; font: 15px/1.
 .site-foot b { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
 .site-foot a { display: block; color: var(--ink); text-decoration: none; padding: 3px 0; } .site-foot a:hover { color: var(--accent); }
 .site-foot .fine { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--line); margin: 6px 0 16px; }
+.tabs button { font: 600 15px Inter, sans-serif; border: 0; border-radius: 999px; padding: 9px 16px; background: transparent; color: var(--ink); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(11,27,43,.12); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0; } .row input { flex: 1 1 260px; }
+input[type="url"], #reg input:not([type="checkbox"]) { font: 16px Inter, sans-serif; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); box-sizing: border-box; }
+#reg { margin: 16px 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+#reg label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; } #reg input:not([type="checkbox"]) { width: 100%; }
+#reg label.tick { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.err { color: var(--bad); font-size: 15px; }
+.flag.info { background: var(--line); } .flag.info .ic { background: var(--muted); } .flag.info b.lbl { color: var(--muted); }
+.verdict { border-left: 5px solid var(--muted); } .verdict.bad { border-left-color: var(--bad); } .verdict.warn { border-left-color: var(--warn); } .verdict.ok { border-left-color: var(--ok); }
+.verdict.bad .kicker { color: var(--bad); } .verdict.warn .kicker { color: var(--warn); } .verdict.ok .kicker { color: var(--ok); } .verdict.info .kicker { color: var(--muted); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; } .btnrow a { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink); }
+.btnrow a:hover { border-color: var(--accent); color: var(--accent); }
