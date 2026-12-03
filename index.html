@@ -102,15 +102,17 @@ html{scroll-behavior:smooth}
 
 /* How it works: one connected flow. The line fills from step to step (12 s loop); each step lights up as the line reaches it. */
 .hw{position:relative;--g:24px}
-.hw-track,.hw-fill{position:absolute;left:24px;top:23px;height:2px}
+.hw-track,.hw-fill{position:absolute;left:28px;top:27px;height:2px}
 .hw-track{right:0;background:#E3E9EC}
 .hw-fill{width:0;background:linear-gradient(90deg,#147A34,#30D158);animation:hwFill 12s cubic-bezier(.6,0,.3,1) infinite}
 .hw-head{position:absolute;right:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:#30D158;box-shadow:0 0 0 6px rgba(48,209,88,.22),0 0 18px 4px rgba(48,209,88,.45);animation:hwHead 12s infinite}
-@keyframes hwFill{0%,4%{width:0;opacity:1}22%,26%{width:calc(25% + 6px)}44%,48%{width:calc(50% + 12px)}66%,70%{width:calc(75% + 18px)}84%,90%{width:calc(100% - 24px);opacity:1}97%,100%{width:calc(100% - 24px);opacity:0}}
+@keyframes hwFill{0%,4%{width:0;opacity:1}22%,26%{width:calc(25% + 6px)}44%,48%{width:calc(50% + 12px)}66%,70%{width:calc(75% + 18px)}84%,90%{width:calc(100% - 28px);opacity:1}97%,100%{width:calc(100% - 28px);opacity:0}}
 @keyframes hwHead{0%,3%{opacity:0}5%,84%{opacity:1}88%,100%{opacity:0}}
 .hw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);position:relative}
-.hw-c{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#E3E9EC;color:#8A99A6;box-shadow:0 0 0 8px #F3F6F8;animation:12s infinite both}
+.hw-c{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#E3E9EC;color:#8A99A6;box-shadow:0 0 0 8px #F3F6F8;animation:12s infinite both}
 .hw-c::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #30D158;opacity:0;animation:12s infinite both}
+.hw-c svg{display:block}
+.hw-c b{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#0B1B2B;color:#fff;font:700 11px/20px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #F3F6F8}
 .hw-t{font-size:19px;font-weight:700;margin:22px 0 6px;letter-spacing:-.02em;font-family:'Inter Tight',Inter,sans-serif}
 .hw-d{font-size:15px;line-height:1.55;color:#5B6B78}
 .hw-t,.hw-d{animation:12s infinite both}
@@ -131,7 +133,13 @@ html{scroll-behavior:smooth}
 @keyframes hwR4{0%,66%{opacity:0;transform:scale(1)}68%{opacity:.9;transform:scale(1)}76%,100%{opacity:0;transform:scale(1.9)}}
 @keyframes hwT4{0%,66%{opacity:.38;transform:translateY(6px)}70%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
 @media (max-width:760px){.hw-grid{grid-template-columns:1fr;gap:28px}.hw-track,.hw-fill{display:none}}
-@media (prefers-reduced-motion:reduce){.hw-fill,.hw-head,.hw-c,.hw-c::after,.hw-t,.hw-d{animation:none}.hw-fill{width:calc(100% - 24px)}.hw-head{display:none}.hw-c{background:#30D158;color:#0B1B2B}}
+@media (prefers-reduced-motion:reduce){.hw-fill,.hw-head,.hw-c,.hw-c::after,.hw-t,.hw-d{animation:none}.hw-fill{width:calc(100% - 28px)}.hw-head{display:none}.hw-c{background:#30D158;color:#0B1B2B}}
+
+.hw-s3 .hw-c svg{animation:hwPlane 12s infinite}@keyframes hwPlane{0%,44%{transform:none}47%{transform:translate(4px,-4px) rotate(-8deg)}50%,100%{transform:none}}
+.hw-s2 .hw-c svg{animation:hwScan 12s infinite}@keyframes hwScan{0%,22%{transform:none}24%{transform:rotate(-14deg)}26%{transform:rotate(10deg)}28%,100%{transform:none}}
+.hw-s1 .hw-c svg{animation:hwDoc 12s infinite}@keyframes hwDoc{0%{transform:translateY(3px)}3%,100%{transform:none}}
+.hw-s4 .hw-c svg{animation:hwCal 12s infinite}@keyframes hwCal{0%,66%{transform:none}68%{transform:scale(1.15)}71%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hw-c svg{animation:none}}
 </style>
 </head>
 <body>
@@ -291,10 +299,10 @@ html{scroll-behavior:smooth}
 <div class="hw" aria-label="How it works, in four connected steps">
 <div class="hw-track"></div><div class="hw-fill"><i class="hw-head"></i></div>
 <div class="hw-grid">
-<div class="hw-s hw-s1"><div class="hw-c"><span>1</span></div><div class="hw-t">Add your profile</div><div class="hw-d">Paste your resume. We put it in Canadian format and ask about anything unclear.</div></div>
-<div class="hw-s hw-s2"><div class="hw-c"><span>2</span></div><div class="hw-t">Pick your roles</div><div class="hw-d">Titles, cities and how many applications a day. We find matches on employer sites.</div></div>
-<div class="hw-s hw-s3"><div class="hw-c"><span>3</span></div><div class="hw-t">Apply at a human pace</div><div class="hw-d">Each application is tailored and filled in your own Chrome, with caps per company.</div></div>
-<div class="hw-s hw-s4"><div class="hw-c"><span>4</span></div><div class="hw-t">Answer and book</div><div class="hw-d">Replies land in your EvenRole inbox, filed by job, with times ready to book.</div></div>
+<div class="hw-s hw-s1"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="12" r="2"/><path d="M8.5 17.5c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg><b>1</b></div><div class="hw-t">Add your profile</div><div class="hw-d">Paste your resume. We put it in Canadian format and ask about anything unclear.</div></div>
+<div class="hw-s hw-s2"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="2"/><path d="m20 20-4.5-4.5"/></svg><b>2</b></div><div class="hw-t">Pick your roles</div><div class="hw-d">Titles, cities and how many applications a day. We find matches on employer sites.</div></div>
+<div class="hw-s hw-s3"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><b>3</b></div><div class="hw-t">Apply at a human pace</div><div class="hw-d">Each application is tailored and filled in your own Chrome, with caps per company.</div></div>
+<div class="hw-s hw-s4"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><b>4</b></div><div class="hw-t">Answer and book</div><div class="hw-d">Replies land in your EvenRole inbox, filed by job, with times ready to book.</div></div>
 </div></div>
 </section>
 
