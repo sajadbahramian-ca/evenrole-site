@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this job posting legit? Free scam check · EvenRole</title>
+<meta name="description" content="Paste a job posting or recruiter message and check it for scam warning signs from the Canadian Anti-Fraud Centre. Runs in your browser; nothing is stored or sent.">
+<link rel="canonical" href="https://evenrole.ca/tools/posting-check">
+<meta property="og:type" content="article"><meta property="og:site_name" content="EvenRole"><meta property="og:url" content="https://evenrole.ca/tools/posting-check">
+<meta property="og:title" content="Is this job posting legit? Free scam check"><meta property="og:description" content="Paste a job posting or recruiter message and check it for scam warning signs from the Canadian Anti-Fraud Centre. Runs in your browser; nothing is stored or sent.">
+<meta property="og:image" content="https://evenrole.ca/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal.css"><link rel="stylesheet" href="/site.css">
+<script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
+</head><body>
+<header class="site-head"><div class="in"><a class="top" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46A36 36 0 0 1 86 46Z" fill="currentColor"/><path d="M13.5 54A36.5 36.5 0 0 0 86.5 54Z" fill="#30D158"/></svg>EvenRole</a>
+<nav aria-label="Main"><a href="/guides/">Guides</a><a class="hide-xs" href="/tools/posting-check">Scam check</a><a class="hide-s" href="/about">About</a><a class="btn" href="/waitlist">Get early access</a></nav></div></header>
+<main class="page">
+
+<p class="kicker">Free tool</p>
+<h1>Is this posting legit?</h1>
+<p class="lede">Paste a job ad, recruiter email or text message. We check it for the warning signs public agencies list. It runs in your browser: nothing is stored or sent anywhere.</p>
+<label for="post" class="src">Job posting or message</label>
+<textarea id="post" placeholder="Paste the full posting or message here…"></textarea>
+<p style="margin:12px 0"><button class="btn" id="go" type="button">Check it</button> <button class="btn ghost" id="clear" type="button">Clear</button></p>
+<div id="out" aria-live="polite"></div>
+<p class="note">This is a first check, not a verdict. A clean result doesn’t prove a job is real, and a flag doesn’t prove it’s fake. Always verify the company on its official website. Read the <a href="/guides/job-scams" rel="noopener">job scam guide</a> for more.</p>
+<script>
+(function () {
+  var cafc = 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm', ircc = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/newcomers.html', lmia = 'https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html', fees = 'https://www.ontario.ca/page/employment-rights-and-obligations-foreign-nationals', pay = 'https://www.ontario.ca/ESAjobpostings';
+  var rules = [
+    { lvl: 'bad', re: /((make|send|pay|transfer) (a |an |the )?(small |initial |refundable |security |one-time )?deposit|deposit (is |of )?(required|needed|\$)|upgrade (fee|your account)|unlock (payment|fee|level|task|commission)|starter kit|you (must|will|need to|have to) pay|pay (a |an |the |your )?(small |one-time |refundable )?(\w+ )?fee|fee (is |of )?(required|needed|\$)|(activation|registration|training|processing|application|equipment) fee (of |is )?\$|activation fee)/i, t: 'Asks you to pay', d: 'Real employers don’t charge you to work. The CAFC lists deposits and “unlock” or “upgrade” fees as a warning sign.', src: cafc },
+    { lvl: 'bad', re: /(bitcoin|crypto|usdt|tether|ethereum|wallet address|gift ?cards?)/i, t: 'Crypto or gift cards', d: 'Crypto and gift cards are common in job scams, and crypto payments usually can’t be reversed.', src: cafc },
+    { lvl: 'bad', re: /(deposit (the|a|this) cheque|cash (the|a|this) cheque|mobile deposit|send (the|back) (the )?(rest|remaining|balance|difference)|forward (the )?(funds|money|payments?)|receive (funds|payments|transfers) (in|into|on behalf)|financial agent|payment processor|money transfer agent)/i, t: 'Moving money through your account', d: 'Being asked to deposit a cheque or receive money and send it on is a classic fake-cheque or money-mule scam.', src: cafc },
+    { lvl: 'bad', re: /(boost(ing)? (products|apps|videos)|rate (products|hotels|apps)|like (videos|posts)|complete (simple )?(tasks|orders)|optimi[sz]e (products|apps)|daily tasks)/i, t: 'Task or “boosting” job', d: 'Paid tasks like rating products or liking videos, followed by deposits to unlock more, match the CAFC’s crypto job fraud pattern.', src: cafc },
+    { lvl: 'bad', re: /(recruit (others|friends|people|members)|refer (friends|others) to earn|build your team|downline)/i, t: 'Asks you to recruit people', d: 'Being paid to recruit others is a warning sign, and pyramid selling is illegal in Canada.', src: cafc },
+    { lvl: 'bad', re: /(guarantee(d)? (job|visa|work permit|pr\b|permanent residen|lmia|placement|employment)|lmia.{0,40}(fee|cost|pay|\$)|(buy|purchase|sell).{0,20}lmia)/i, t: 'Guaranteed job, visa or paid LMIA', d: 'No one can guarantee you a job or visa (IRCC). Workers never pay for an LMIA (ESDC). In Ontario, recruiters can’t charge foreign nationals hiring fees.', src: ircc, src2: lmia, src3: fees },
+    { lvl: 'bad', re: /(social insurance number|\bSIN\b|bank (account|details|login)|void cheque|passport (copy|number|scan)|driver'?s licen[cs]e (copy|scan|photo)).{0,80}(before|to (start|proceed|apply|begin)|send|email|whatsapp|text)/i, t: 'Wants ID or bank details too early', d: 'Don’t share personal information or ID documents with contacts you can’t verify. Real employers ask for your SIN and banking only after a written offer.', src: cafc },
+    { lvl: 'warn', re: /(whatsapp|telegram|signal app|text me at|wechat|instagram dm|dm me)/i, t: 'Moves you to a messaging app', d: 'The CAFC reports many fake offers arriving through WhatsApp, Telegram, texts and social media messages.', src: cafc },
+    { lvl: 'warn', re: /@(gmail|yahoo|hotmail|outlook|live|icloud|aol|proton(mail)?|gmx)\.(com|ca|me)/i, t: 'Free email address', d: 'A company using a web-based email address instead of its own domain is a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(you (have been|were|are) (selected|shortlisted|hired)|congratulations.{0,40}(position|job|offer)|no interview (needed|required)|hired immediately|start (today|immediately) without)/i, t: 'Offer without a real process', d: 'An offer for a job you didn’t apply for, or with no interview, is a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(easy money|work from (your )?phone|no experience (needed|required).{0,60}\$|earn \$?\d[\d,]*\s*(\+\s*)?(per|a|\/)\s*(day|hour|hr)|\$\d{3,}\s*(per|a|\/)\s*day|flexible hours.{0,40}high pay)/i, t: 'High pay for little work', d: 'Promises of high pay for minimal work are a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(act (now|fast|quickly)|limited (spots|positions|time)|respond within (24|48) hours|urgent(ly)? hiring.{0,30}(today|now))/i, t: 'Pressure to act fast', d: 'Scammers push you to decide quickly. The CAFC advises taking your time before responding.', src: cafc }
+  ];
+  var payRe = /(\$\s?\d|\d[\d,.]*\s?(k|K)\b|per hour|\/hour|\/hr|per year|annually|salary|compensation|pay range|wage)/i;
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function link(u, t) { return '<a href="' + u + '" rel="noopener" target="_blank">' + t + '</a>'; }
+  function run() {
+    var txt = document.getElementById('post').value, out = document.getElementById('out'); out.innerHTML = '';
+    if (txt.trim().length < 40) { out.appendChild(el('p', 'src', 'Paste the full posting or message (at least a few sentences).')); return; }
+    var hits = rules.filter(function (r) { return r.re.test(txt); });
+    var hasPay = payRe.test(txt);
+    var bad = hits.filter(function (h) { return h.lvl === 'bad'; }).length, warn = hits.length - bad;
+    out.appendChild(el('h2', '', bad ? 'Stop and verify before you reply' : warn ? 'A few things to check' : 'No common warning signs found'));
+    hits.forEach(function (h) {
+      var srcs = link(h.src, 'Source'); if (h.src2) srcs += ' · ' + link(h.src2, 'ESDC'); if (h.src3) srcs += ' · ' + link(h.src3, 'Ontario');
+      out.appendChild(el('div', 'flag ' + h.lvl, '<span class="ic">!</span><div><b class="lbl">' + (h.lvl === 'bad' ? 'Alert' : 'Caution') + '</b><p><b>' + h.t + '.</b> ' + h.d + '</p><p class="src">' + srcs + '</p></div>'));
+    });
+    if (!hasPay) out.appendChild(el('div', 'flag warn', '<span class="ic">!</span><div><b class="lbl">Caution</b><p><b>No pay shown.</b> Since 1 January 2026, Ontario employers with 25 or more employees must show expected pay in public postings (with exceptions). Worth asking about.</p><p class="src">' + link(pay, 'Source') + '</p></div>'));
+    if (!hits.length && hasPay) out.appendChild(el('div', 'flag ok', '<span class="ic">✓</span><div><b class="lbl">Looks ordinary</b><p>We didn’t find the common warning signs. Still check the company’s official website and apply through it.</p></div>'));
+  }
+  document.getElementById('go').addEventListener('click', run);
+  document.getElementById('clear').addEventListener('click', function () { document.getElementById('post').value = ''; document.getElementById('out').innerHTML = ''; });
+})();
+</script>
+<div class="cta"><h2>EvenRole runs these checks on every job</h2><p>Plus ghost-job and repost checks, before you apply. Join the waitlist for the pilot.</p><a class="btn" href="/waitlist">Get early access</a></div>
+</main>
+<footer class="site-foot"><div class="in">
+<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a></div>
+<div><b>Tools</b><a href="/tools/posting-check">Is this posting legit?</a><a href="/waitlist">Get early access</a><a href="/join">Join the pilot</a></div>
+<div><b>EvenRole</b><a href="/about">About</a><a href="/what-we-wont-do">What we won't do</a><a href="/faq">FAQ</a><a href="/pilot-notes">Pilot notes</a><a href="/partners">For partners</a></div>
+<div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
+<p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
+</div></footer>
+</body></html>
