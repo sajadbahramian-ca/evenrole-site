@@ -23,7 +23,7 @@
   var US = { color: 'colour', colors: 'colours', favor: 'favour', behavior: 'behaviour', labor: 'labour', honor: 'honour', neighbor: 'neighbour', center: 'centre', centers: 'centres', defense: 'defence', catalog: 'catalogue', endeavor: 'endeavour', flavor: 'flavour', rumor: 'rumour', savior: 'saviour', counselor: 'counsellor', traveled: 'travelled', traveling: 'travelling', modeling: 'modelling', canceled: 'cancelled' };
 
   // ---------- Resume check (exported for tests)
-  function checkResume(t) {
+  function checkResume(t, meta) {
     var bad = [], warn = [], good = [];
     var w = words(t);
     if (w < 80) return { short: true };
@@ -35,8 +35,10 @@
     if (/references (are )?available (up)?on request/i.test(t)) warn.push(flag('warn', 'Drop “references available on request”', 'Employers assume it. Use the line for a result instead.', 'See ' + SRC.resumeGuide));
     if (/\d+\s+[A-Z][a-z]+\s+(Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Boulevard|Blvd\.?|Drive|Dr\.?|Crescent|Cres\.?)\b/.test(t)) warn.push(flag('warn', 'Your street address isn’t needed', 'City and province are enough, for example “Toronto, ON”.', 'See ' + SRC.resumeGuide));
     if (/curriculum vitae/i.test(t)) warn.push(flag('warn', 'Call it a resume', 'In Canada a “CV” usually means an academic CV. For most jobs, title it with your name and target role.', 'See ' + SRC.resumeGuide));
-    var pages = Math.ceil(w / 500);
-    if (w > 1100) warn.push(flag('warn', 'Probably longer than two pages', 'About ' + w.toLocaleString('en-CA') + ' words, which usually runs to ' + pages + ' pages. Two pages at most is the Canadian norm: give older roles two bullets each.', 'Source: ' + SRC.jobBank));
+    var realPages = meta && meta.pages, pages = realPages || Math.ceil(w / 500);
+    if (realPages && realPages > 2) warn.push(flag('warn', 'Longer than two pages', 'Your file is ' + realPages + ' pages. Two pages at most is the Canadian norm: give older roles two bullets each.', 'Source: ' + SRC.jobBank));
+    else if (realPages) good.push(flag('ok', 'Length looks right', 'Your file is ' + realPages + ' page' + (realPages > 1 ? 's' : '') + ', within the two-page norm.', 'Source: ' + SRC.jobBank));
+    else if (w > 1100) warn.push(flag('warn', 'Probably longer than two pages', 'About ' + w.toLocaleString('en-CA') + ' words, which usually runs to ' + pages + ' pages. Two pages at most is the Canadian norm: give older roles two bullets each.', 'Source: ' + SRC.jobBank));
     else good.push(flag('ok', 'Length looks right', 'About ' + w.toLocaleString('en-CA') + ' words, so likely two pages or fewer.', 'Source: ' + SRC.jobBank));
     var us = []; Object.keys(US).forEach(function (k) { if (new RegExp('\\b' + k + '\\b', 'i').test(t)) us.push(k + ' → ' + US[k]); });
     if (us.length) warn.push(flag('warn', 'US spellings', 'Canadian employers expect Canadian spelling: ' + esc(us.slice(0, 6).join(', ')) + '.', 'See ' + SRC.resumeGuide));
@@ -98,15 +100,121 @@
     var n = r.bad.length + r.warn.length;
     var cls = r.bad.length ? 'bad' : n ? 'warn' : 'ok';
     var head = r.bad.length ? r.bad.length + ' thing' + (r.bad.length > 1 ? 's' : '') + ' to remove, ' + r.warn.length + ' to improve' : n ? n + ' thing' + (n > 1 ? 's' : '') + ' to improve' : 'Looks ready';
-    return '<div class="card verdict ' + cls + '"><p class="kicker" style="margin-top:0">' + head + '</p><p>Checked against Canadian norms. These are suggestions from public guidance, not a guarantee. Nothing you pasted left your browser.</p></div>' + r.bad.join('') + r.warn.join('') + r.good.join('');
+    return '<div class="card verdict ' + cls + '"><p class="kicker" style="margin-top:0">' + head + '</p><p>Checked against Canadian norms. These are suggestions from public guidance, not a guarantee. We don’t keep anything you check.</p></div>' + r.bad.join('') + r.warn.join('') + r.good.join('');
   }
   function wire(boxId, goId, clearId, outId, run, noun) {
     var go = $(goId); if (!go) return;
     go.addEventListener('click', function () { var out = $(outId); out.innerHTML = verdict(run(), noun); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
-    $(clearId).addEventListener('click', function () { $(boxId).value = ''; $(outId).innerHTML = ''; var c = $('company'); if (c) c.value = ''; $(boxId).focus(); });
+    $(clearId).addEventListener('click', function () { META[boxId] = null; $(boxId).value = ''; $(outId).innerHTML = ''; var c = $('company'); if (c) c.value = ''; $(boxId).focus(); });
   }
-  wire('resume', 'goResume', 'clearResume', 'outResume', function () { return checkResume($('resume').value); }, 'resume');
+  wire('resume', 'goResume', 'clearResume', 'outResume', function () { return checkResume($('resume').value, META.resume); }, 'resume');
   wire('letter', 'goLetter', 'clearLetter', 'outLetter', function () { return checkLetter($('letter').value, ($('company') || {}).value); }, 'cover letter');
+
+
+  // ---------- Bring your file: upload (read here in the browser) or a Google Docs / Drive / Dropbox link
+  var MAX = 5 * 1024 * 1024, pdfLib = null;
+  async function unzipEntry(buf, name) {
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), i;
+    for (i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) break;
+    if (i < 0) throw new Error('notzip');
+    var n = dv.getUint16(i + 10, true), p = dv.getUint32(i + 16, true);
+    for (var k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+      var fname = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+      if (fname === name) {
+        var start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = u8.subarray(start, start + csize);
+        if (method === 0) return new TextDecoder().decode(data);
+        return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      }
+      p += 46 + nlen + xlen + clen;
+    }
+    return null;
+  }
+  function wordXmlText(xml) {
+    return xml.split('</w:p>').map(function (para) {
+      var bullet = para.indexOf('<w:numPr>') !== -1 || /<w:pStyle w:val="[^"]*(List|Bullet)[^"]*"/i.test(para) ? '• ' : '';
+      var t = para.replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n').replace(/<[^>]+>/g, '')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+      return t.trim() ? bullet + t.trim() : '';
+    }).filter(Boolean).join('\n');
+  }
+  async function docxText(buf) {
+    var body = await unzipEntry(buf, 'word/document.xml');
+    if (!body) throw new Error('notdocx');
+    var head = '';
+    for (var h = 1; h <= 3; h++) { var x = await unzipEntry(buf, 'word/header' + h + '.xml'); if (x) head += wordXmlText(x) + '\n'; }
+    return { text: (head + wordXmlText(body)).trim(), pages: null };
+  }
+  async function pdfText(buf) {
+    pdfLib = pdfLib || await import('/vendor/pdfjs/pdf.min.mjs');
+    pdfLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+    var doc = await pdfLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, lines = [];
+    for (var i = 1; i <= Math.min(doc.numPages, 10); i++) {
+      var tc = await (await doc.getPage(i)).getTextContent(), line = '';
+      tc.items.forEach(function (it) { line += it.str; if (it.hasEOL) { lines.push(line); line = ''; } });
+      if (line) lines.push(line);
+    }
+    return { text: lines.join('\n').replace(/[ \t]+\n/g, '\n').trim(), pages: doc.numPages };
+  }
+  async function readBuffer(buf, name) {
+    var u8 = new Uint8Array(buf.slice(0, 4)), sig = String.fromCharCode.apply(null, u8);
+    if (sig.indexOf('%PDF') === 0 || /\.pdf$/i.test(name)) return pdfText(buf);
+    if (sig.indexOf('PK') === 0 || /\.docx$/i.test(name)) return docxText(buf);
+    if (/\.doc$/i.test(name) || (u8[0] === 0xD0 && u8[1] === 0xCF)) throw new Error('olddoc');
+    return { text: new TextDecoder().decode(buf).trim(), pages: null };
+  }
+  var META = {};
+  function sourcePicker(boxId, goId, noun) {
+    var box = $(boxId); if (!box || box.dataset.picker) return; box.dataset.picker = '1';
+    var linkOn = !!window.ER_CHECK, wrap = document.createElement('div');
+    wrap.className = 'srcpick';
+    wrap.innerHTML = '<label class="btn ghost fileb"><span>⬆ Upload your ' + noun + '</span><input type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label>' +
+      (linkOn ? '<span class="or">or</span><span class="linkrow"><input type="url" inputmode="url" placeholder="Paste a Google Docs, Drive or Dropbox link" aria-label="Link to your ' + noun + '"><button type="button" class="btn ghost">Read link</button></span>' : '') +
+      '<p class="src st" aria-live="polite">PDF, Word (.docx) or text, up to 5 MB. Uploaded files are read in your browser and never sent anywhere.' + (linkOn ? ' A link is opened by our Google script and nothing is kept.' : '') + ' Or paste the text below.</p>';
+    box.parentNode.insertBefore(wrap, box.previousElementSibling && box.previousElementSibling.tagName === 'LABEL' ? box.previousElementSibling : box);
+    var st = wrap.querySelector('.st'), file = wrap.querySelector('input[type=file]');
+    var say = function (msg, bad) { st.innerHTML = msg; st.style.color = bad ? 'var(--alert)' : ''; };
+    var done = function (r, label) {
+      if (!r.text || r.text.replace(/\s/g, '').length < 40) { say('We couldn’t find text in ' + esc(label) + '. If it’s a scanned image, export it again from Word or Google Docs, or paste the text below.', true); return; }
+      box.value = r.text; META[boxId] = { pages: r.pages };
+      say('Read ' + esc(label) + (r.pages ? ' (' + r.pages + ' page' + (r.pages > 1 ? 's' : '') + ')' : '') + '. The text is below; your results follow.');
+      $(goId).click();
+    };
+    var fail = function (e, label) {
+      var m = e && e.message;
+      say(m === 'olddoc' ? 'That’s an older Word file (.doc). Save it as .docx or PDF and try again.' : m === 'big' ? 'That file is over 5 MB. Try a PDF or Word export of just your ' + noun + '.' : 'We couldn’t read ' + esc(label) + '. Try a PDF or Word (.docx) file, or paste the text below.', true);
+    };
+    var takeFile = function (f) {
+      if (!f) return; if (f.size > MAX) return fail({ message: 'big' }, f.name);
+      say('Reading ' + esc(f.name) + '…');
+      f.arrayBuffer().then(function (b) { return readBuffer(b, f.name); }).then(function (r) { done(r, f.name); }, function (e) { fail(e, f.name); });
+    };
+    file.addEventListener('change', function () { takeFile(file.files[0]); file.value = ''; });
+    box.addEventListener('dragover', function (e) { e.preventDefault(); box.classList.add('drop'); });
+    box.addEventListener('dragleave', function () { box.classList.remove('drop'); });
+    box.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); box.classList.remove('drop'); takeFile(e.dataTransfer.files[0]); } });
+    if (linkOn) {
+      var url = wrap.querySelector('input[type=url]'), btn = wrap.querySelector('.linkrow button');
+      var go = function () {
+        var u = url.value.trim();
+        if (!/^https:\/\//i.test(u)) return say('Paste a full link starting with https://', true);
+        if (/linkedin\.com/i.test(u)) return say('We never open LinkedIn pages. Download your resume as a PDF and upload it instead.', true);
+        btn.disabled = true; say('Opening the link…');
+        fetch(window.ER_CHECK, { method: 'POST', body: new URLSearchParams({ action: 'doc', url: u }) }).then(function (r) { return r.json(); }).then(function (j) {
+          btn.disabled = false;
+          if (!j.ok) return say(esc(j.error || 'We couldn’t open that link.') + ' You can also download the file and upload it.', true);
+          if (j.kind === 'txt') return done({ text: j.text, pages: null }, 'your linked document');
+          var bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          readBuffer(u8.buffer, j.kind === 'pdf' ? 'file.pdf' : 'file.docx').then(function (r) { done(r, 'your linked file'); }, function (e) { fail(e, 'that file'); });
+        }, function () { btn.disabled = false; say('We couldn’t open that link right now. Download the file and upload it instead.', true); });
+      };
+      btn.addEventListener('click', go);
+      url.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    }
+  }
+  sourcePicker('resume', 'goResume', 'resume');
+  sourcePicker('letter', 'goLetter', 'cover letter');
 
   // ---------- Job market (Statistics Canada, figures as published in October 2026 releases)
   var PROV = {

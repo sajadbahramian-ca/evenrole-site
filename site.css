@@ -100,3 +100,13 @@ input[type="url"], #reg input:not([type="checkbox"]) { font: 16px Inter, sans-se
 .tphead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .tphead h2 { margin: 0; } .tphead a { font-size: 14px; }
 @media (max-width: 560px) { .toolpick { grid-template-columns: 1fr 1fr; gap: 8px; } .toolpick .ts { display: none; } .toolpick button { padding: 12px; } .toolpick button[aria-selected="true"] { padding: 11px; } .toolpanel { padding: 16px; } }
+/* Upload or link: above the paste box in the resume and cover letter checks */
+.srcpick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 14px; }
+.srcpick .fileb { position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.srcpick .fileb input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.srcpick .fileb:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.srcpick .or { color: var(--muted); font-size: 14px; }
+.srcpick .linkrow { display: flex; gap: 8px; flex: 1 1 340px; min-width: 0; }
+.srcpick .linkrow input { flex: 1; min-width: 0; font: 15px Inter, sans-serif; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.srcpick .st { flex-basis: 100%; margin: 0; }
+textarea.drop { outline: 2px dashed var(--even); outline-offset: 2px; }
