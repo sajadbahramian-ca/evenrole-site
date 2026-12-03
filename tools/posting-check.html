@@ -168,7 +168,7 @@
     if (c.web && c.web.searched) {
       rows.push(['Scam reports online', c.web.reports.length ? c.web.reports.map(function (r) { return link(r.url, esc(r.title)) + ' <span class="src">(' + esc(r.host) + (r.age ? ', ' + esc(r.age) : '') + ')</span>'; }).join('<br>') : 'None found in a web search. That isn’t proof either way.']);
       var e = c.web.elsewhere;
-      if (e) rows.push(['Same job elsewhere', e.count ? 'Found on ' + e.count + ' other site' + (e.count === 1 ? '' : 's') + ': ' + e.sites.map(function (s) { return link(s.url, esc(s.host)); }).join(', ') + (e.oldest ? '. Oldest copy dated ' + esc(e.oldest) + '.' : '') : 'Not found on other sites.']);
+      if (e) rows.push(['Same job elsewhere', e.count ? 'Found on ' + e.count + ' other site' + (e.count === 1 ? '' : 's') + ': ' + e.sites.map(function (s) { return link(s.url, esc(s.host)); }).join(', ') + '. Some may be job boards that copy postings automatically.' : 'Not found on other sites.']);
     } else if (c.web && c.web.capped) rows.push(['Scam reports online', 'Web search has reached this month’s limit. Use the buttons below.']);
     var p = c.profile;
     if (p && p.gated) rows.push(['Size and headcount', 'Free with an account. <a href="#" id="unlock">Show company size and headcount trend</a>']);
