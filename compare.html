@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvenRole compared with AIApply, Jobright, Simplify and Teal · EvenRole</title>
+<meta name="description" content="EvenRole next to AIApply, Jobright, Simplify and Teal: price, applying for you, scam checks, email tracking, next steps, insiders and newcomer help. Checked on each vendor’s own pages.">
+<link rel="icon" href="brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:'Inter Tight',Inter,-apple-system,BlinkMacSystemFont,sans-serif}h1{font-weight:700!important}
+
+/* Hero loop, one match every 8 s (32 s for all four): the match card arrives; a packet carries it to the fact check, which
+   comes in; a scan line sweeps it; the bad sentence flashes red and is struck with a red line, with the reason underneath;
+   the recommended sentence types in, its source and a TRACED stamp appear; it stays ~2.5 s to read; then both boxes leave.
+   Both boxes keep floating gently the whole time (the float uses `translate`, the arrivals use `transform`). */
+@keyframes hmFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.fl.hm-mc{animation:hmFloat 6s ease-in-out infinite,hmCard 8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes hmCard{0%{opacity:0;transform:translateY(18px) scale(.97)}5%,91%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-12px) scale(.98)}}
+.fl2.hm-fc{overflow:hidden;animation:hmFloat 7s ease-in-out -2s infinite,hmFc 8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes hmFc{0%,15%{opacity:0;transform:translate(26px,10px) scale(.94)}20%{opacity:1;transform:none;box-shadow:0 0 0 2px rgba(48,209,88,.9),0 0 34px 6px rgba(48,209,88,.4)}28%,91%{opacity:1;transform:none;box-shadow:0 18px 50px rgba(0,0,0,.25)}97%,100%{opacity:0;transform:translate(10px,-10px) scale(.97)}}
+.hm-stack{display:grid}.hm-stack>.hm-s{grid-area:1/1;opacity:0;animation:hmSlide 32s steps(1,end) infinite}
+.hm-s1{animation-delay:0s!important}.hm-s2{animation-delay:8s!important}.hm-s3{animation-delay:16s!important}.hm-s4{animation-delay:24s!important}
+@keyframes hmSlide{0%{opacity:1}25%,100%{opacity:0}}
+.hm-f{position:relative}
+.hm-s1 .hm-bad,.hm-s1 .hm-strike,.hm-s1 .hm-type,.hm-s1 .hm-stamp,.hm-s1 .hm-why,.hm-s1 .hm-trace{animation-delay:0s}.hm-s2 .hm-bad,.hm-s2 .hm-strike,.hm-s2 .hm-type,.hm-s2 .hm-stamp,.hm-s2 .hm-why,.hm-s2 .hm-trace{animation-delay:8s}.hm-s3 .hm-bad,.hm-s3 .hm-strike,.hm-s3 .hm-type,.hm-s3 .hm-stamp,.hm-s3 .hm-why,.hm-s3 .hm-trace{animation-delay:16s}.hm-s4 .hm-bad,.hm-s4 .hm-strike,.hm-s4 .hm-type,.hm-s4 .hm-stamp,.hm-s4 .hm-why,.hm-s4 .hm-trace{animation-delay:24s}
+.hm-bad{border-radius:6px;padding:0 2px;margin:0 -2px;animation:hmBad 32s infinite both}
+@keyframes hmBad{0%,8.4%{color:#E3E9EC;background:transparent;transform:none}8.8%{color:#FF6961;background:rgba(255,69,58,.18);transform:translateX(-3px)}9.2%{transform:translateX(3px)}9.6%{transform:translateX(-2px)}10%{transform:none;color:#FF6961;background:rgba(255,69,58,.18)}11.5%,100%{color:#8E8E93;background:transparent}}
+.hm-strike{background:linear-gradient(#FF453A,#FF453A) left 55%/0 2px no-repeat;animation:hmStrike 32s infinite both}
+@keyframes hmStrike{0%,10%{background-size:0 2px}11%,100%{background-size:100% 2px}}
+.hm-why{opacity:0;animation:hmWhy 32s infinite both}@keyframes hmWhy{0%,11%{opacity:0;transform:translateY(-4px)}11.8%,100%{opacity:1;transform:none}}
+.hm-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid #30D158;max-width:100%;width:0;animation:hmType 32s infinite both}
+@keyframes hmType{0%,12.5%{width:0}15.5%,100%{width:100%}}
+.hm-trace{opacity:0;animation:hmTrace 32s infinite both}@keyframes hmTrace{0%,15.6%{opacity:0}16.3%,100%{opacity:1}}
+.hm-stamp{position:absolute;right:-4px;bottom:-2px;font:800 11px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,sans-serif;letter-spacing:.08em;color:#30D158;border:2px solid #30D158;border-radius:7px;padding:5px 7px;opacity:0;animation:hmStamp 32s infinite both}
+@keyframes hmStamp{0%,16.4%{opacity:0;transform:rotate(-12deg) scale(2.2)}17%{opacity:1;transform:rotate(-12deg) scale(.92)}17.5%,25%{opacity:1;transform:rotate(-12deg) scale(1)}25.1%,100%{opacity:0}}
+.hm-scan{position:absolute;left:0;right:0;height:46px;top:-46px;pointer-events:none;background:linear-gradient(180deg,rgba(18,51,82,0),rgba(18,51,82,.3),rgba(48,209,88,0));animation:hmScan 8s infinite}
+@keyframes hmScan{0%,24%{top:-46px;opacity:0}25%{opacity:1}32%{top:100%;opacity:1}33%,100%{top:100%;opacity:0}}
+.hm-packet{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#30D158;box-shadow:0 0 0 4px rgba(48,209,88,.25),0 0 18px 4px rgba(48,209,88,.55);left:300px;top:150px;opacity:0;animation:hmPacket 8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes hmPacket{0%,6%{left:300px;top:150px;opacity:0;transform:scale(.4)}7.5%{opacity:1;transform:scale(1)}11%{left:calc(50% + 30px);top:120px}15%{left:calc(100% - 290px);top:198px;opacity:1;transform:scale(1)}17%,100%{left:calc(100% - 290px);top:198px;opacity:0;transform:scale(2.6)}}
+.hm-dots{display:flex;gap:6px;margin-top:14px}.hm-dots i{width:18px;height:4px;border-radius:2px;background:rgba(0,0,0,.12);animation:hmDot 32s steps(1,end) infinite}
+@keyframes hmDot{0%{background:#147A34}25%,100%{background:rgba(0,0,0,.12)}}
+.hm-live{animation:hmBlink 1.2s infinite}@keyframes hmBlink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.hm-why,.hm-trace{animation:none;opacity:1}.fl.hm-mc,.fl2.hm-fc,.hm-stack>.hm-s,.hm-bad,.hm-strike,.hm-type,.hm-stamp,.hm-dots i,.hm-live{animation:none}.hm-scan,.hm-packet,.hm-dots{display:none}.hm-stack>.hm-s1{opacity:1}.hm-strike{background-size:100% 2px}.hm-type{width:auto;border-right:0}.hm-stamp{opacity:1;transform:rotate(-12deg)}}
+
+
+
+body{margin:0;background:#F3F6F8}
+a{color:#147A34}a:hover{color:#0F5E28}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(24px)}12%,88%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes scan{0%{top:8%}50%{top:84%}100%{top:8%}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes type{from{width:0}to{width:100%}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}100%{box-shadow:0 0 0 14px rgba(48,209,88,0)}}
+.fl{animation:fl 6s ease-in-out infinite}.fl2{animation:fl 7s ease-in-out -2s infinite}.fl3{animation:fl 8s ease-in-out -4s infinite}
+.rise{animation:rise 5s ease-out infinite}.scan{animation:scan 3.6s ease-in-out infinite}.mq{animation:mq 28s linear infinite}
+.bob{animation:bob 2.4s ease-in-out infinite}.type{animation:type 2.6s steps(34) infinite alternate}.grow{animation:grow 1.6s ease-out both;transform-origin:left}.pulse{animation:pulse 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.fl,.fl2,.fl3,.rise,.scan,.mq,.bob,.type,.grow,.pulse{animation:none}}
+.btn{transition:transform .15s ease-out,background .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(18,51,82,.25)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #147A34;outline-offset:3px;border-radius:10px}
+#em::placeholder{color:rgba(255,255,255,.8)}
+@keyframes rot{0%,3%{opacity:0;transform:translateY(60%)}6%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-60%)}}
+.rot{animation:rot 9s ease-in-out -.6s infinite;opacity:0}.rot2{animation-delay:2.4s}.rot3{animation-delay:5.4s}
+@keyframes ring{from{stroke-dashoffset:302}to{stroke-dashoffset:85}}.ring{animation:ring 2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flip{0%,40%{opacity:1;transform:none}48%,92%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+@keyframes flipin{0%,40%{opacity:0;transform:translateY(12px)}48%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}
+.flip{animation:flip 6s ease-in-out infinite}.flipin{animation:flipin 6s ease-in-out infinite;opacity:0}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.97)}100%{opacity:1;transform:none}}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+@keyframes mail{0%{opacity:0;transform:translateX(30px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+.mail{animation:mail 8s ease-out infinite;opacity:0}
+@keyframes fill{from{width:0}to{width:100%}}.fill{animation:fill 7s linear both}
+@keyframes travel{0%{left:0}100%{left:calc(100% - 14px)}}.travel{animation:travel 5s ease-in-out infinite alternate}
+.mq2{animation:mq 34s linear infinite reverse}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 12px 40px rgba(11,27,43,.08)}
+.glass-dark{background:rgba(11,27,43,.9);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 50px rgba(0,0,0,.25)}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite}.orb2{animation-duration:24s;animation-delay:-8s}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}.rot,.ring,.flip,.flipin,.pop,.mail,.fill,.travel,.mq2{animation:none;opacity:1}.rot2,.rot3,.flipin{display:none!important}}
+
+html{scroll-behavior:smooth}
+@media (max-width: 900px){
+  [data-grid6]>*{grid-column:span 6 !important}
+  .tl-hero h1{font-size:48px !important}
+  h2{font-size:36px !important}
+  section [style*="repeat(3, minmax(0, 1fr))"],section [style*="repeat(4, minmax(0, 1fr))"]{grid-template-columns:1fr !important}
+  section [style*="grid-template-columns: repeat(6"]{grid-template-columns:1fr !important}
+  section [style*="grid-column: span"]{grid-column:auto !important}
+  section [style*="position: absolute; right: 32px; top: 32px"]{position:static !important;width:auto !important;margin-top:20px}
+  nav{display:none !important}
+  #top [aria-label^="Every job checked"]{height:58px !important;font-size:19px !important}
+  #top [style*="height: 520px"]{height:auto !important;display:flex;flex-direction:column;gap:14px}
+  #top [style*="height: 520px"]>div{position:static !important;width:auto !important}
+  #watch [style*="min-height: 380px"]{min-height:320px !important}
+  #features [style*="grid-column"]{grid-column:1 / -1 !important}
+}
+
+/* How it works: one connected flow. The line fills from step to step (12 s loop); each step lights up as the line reaches it. */
+.hw{position:relative;--g:24px}
+.hw-track,.hw-fill{position:absolute;left:28px;top:27px;height:2px}
+.hw-track{right:0;background:#E3E9EC}
+.hw-fill{width:0;background:linear-gradient(90deg,#147A34,#30D158);animation:hwFill 12s cubic-bezier(.6,0,.3,1) infinite}
+.hw-head{position:absolute;right:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:#30D158;box-shadow:0 0 0 6px rgba(48,209,88,.22),0 0 18px 4px rgba(48,209,88,.45);animation:hwHead 12s infinite}
+@keyframes hwFill{0%,4%{width:0;opacity:1}22%,26%{width:calc(25% + 6px)}44%,48%{width:calc(50% + 12px)}66%,70%{width:calc(75% + 18px)}84%,90%{width:calc(100% - 28px);opacity:1}97%,100%{width:calc(100% - 28px);opacity:0}}
+@keyframes hwHead{0%,3%{opacity:0}5%,84%{opacity:1}88%,100%{opacity:0}}
+.hw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);position:relative}
+.hw-c{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#E3E9EC;color:#8A99A6;box-shadow:0 0 0 8px #F3F6F8;animation:12s infinite both}
+.hw-c::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #30D158;opacity:0;animation:12s infinite both}
+.hw-c svg{display:block}
+.hw-c b{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#0B1B2B;color:#fff;font:700 11px/20px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #F3F6F8}
+.hw-t{font-size:19px;font-weight:700;margin:22px 0 6px;letter-spacing:-.02em;font-family:'Inter Tight',Inter,sans-serif}
+.hw-d{font-size:15px;line-height:1.55;color:#5B6B78}
+.hw-t,.hw-d{animation:12s infinite both}
+.hw-s1 .hw-c{animation-name:hwC1}.hw-s1 .hw-c::after{animation-name:hwR1}.hw-s1 .hw-t,.hw-s1 .hw-d{animation-name:hwT1}
+.hw-s2 .hw-c{animation-name:hwC2}.hw-s2 .hw-c::after{animation-name:hwR2}.hw-s2 .hw-t,.hw-s2 .hw-d{animation-name:hwT2}
+.hw-s3 .hw-c{animation-name:hwC3}.hw-s3 .hw-c::after{animation-name:hwR3}.hw-s3 .hw-t,.hw-s3 .hw-d{animation-name:hwT3}
+.hw-s4 .hw-c{animation-name:hwC4}.hw-s4 .hw-c::after{animation-name:hwR4}.hw-s4 .hw-t,.hw-s4 .hw-d{animation-name:hwT4}
+@keyframes hwC1{0%,0%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}2%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}4%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR1{0%,0%{opacity:0;transform:scale(1)}2%{opacity:.9;transform:scale(1)}10%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT1{0%,0%{opacity:.38;transform:translateY(6px)}4%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC2{0%,22%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}24%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}26%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR2{0%,22%{opacity:0;transform:scale(1)}24%{opacity:.9;transform:scale(1)}32%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT2{0%,22%{opacity:.38;transform:translateY(6px)}26%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC3{0%,44%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}46%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}48%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR3{0%,44%{opacity:0;transform:scale(1)}46%{opacity:.9;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT3{0%,44%{opacity:.38;transform:translateY(6px)}48%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@keyframes hwC4{0%,66%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}68%{background:#30D158;color:#0B1B2B;transform:scale(1.18)}70%,90%{background:#30D158;color:#0B1B2B;transform:scale(1)}96%,100%{background:#E3E9EC;color:#8A99A6;transform:scale(1)}}
+@keyframes hwR4{0%,66%{opacity:0;transform:scale(1)}68%{opacity:.9;transform:scale(1)}76%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes hwT4{0%,66%{opacity:.38;transform:translateY(6px)}70%,90%{opacity:1;transform:none}96%,100%{opacity:.38;transform:translateY(6px)}}
+@media (max-width:760px){.hw-grid{grid-template-columns:1fr;gap:28px}.hw-track,.hw-fill{display:none}}
+@media (prefers-reduced-motion:reduce){.hw-fill,.hw-head,.hw-c,.hw-c::after,.hw-t,.hw-d{animation:none}.hw-fill{width:calc(100% - 28px)}.hw-head{display:none}.hw-c{background:#30D158;color:#0B1B2B}}
+
+.hw-s3 .hw-c svg{animation:hwPlane 12s infinite}@keyframes hwPlane{0%,44%{transform:none}47%{transform:translate(4px,-4px) rotate(-8deg)}50%,100%{transform:none}}
+.hw-s2 .hw-c svg{animation:hwScan 12s infinite}@keyframes hwScan{0%,22%{transform:none}24%{transform:rotate(-14deg)}26%{transform:rotate(10deg)}28%,100%{transform:none}}
+.hw-s1 .hw-c svg{animation:hwDoc 12s infinite}@keyframes hwDoc{0%{transform:translateY(3px)}3%,100%{transform:none}}
+.hw-s4 .hw-c svg{animation:hwCal 12s infinite}@keyframes hwCal{0%,66%{transform:none}68%{transform:scale(1.15)}71%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hw-c svg{animation:none}}
+
+header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;border-radius:0}footer.gf{margin-top:40px;font-size:inherit;color:inherit}
+.gh{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg,#F3F6F8) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line,rgba(11,27,43,.08));font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.gh .gi{max-width:1200px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;gap:28px}
+.gh .gl{display:flex;align-items:center;gap:8px;color:var(--ink,#0B1B2B);text-decoration:none;font:600 21px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em}
+.gh .gl svg{width:26px;height:26px;color:var(--ink,#0B1B2B)}
+.gh nav.gn{display:flex!important;gap:26px;margin-left:auto;font-size:15px}
+.gh nav.gn a{color:var(--ink,#0B1B2B);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.gh nav.gn a:hover{color:var(--accent,#147A34)}
+.gh nav.gn a[aria-current]{font-weight:600;border-bottom-color:#30D158}
+.gh .gc{background:#30D158;color:#0B1B2B!important;text-decoration:none;font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;white-space:nowrap;transition:transform .15s ease-out}
+.gh .gc:hover{transform:translateY(-1px)}
+@media (max-width:900px){.gh .gi{flex-wrap:wrap;gap:0 12px;padding:10px 16px 0}.gh .gc{margin-left:auto;padding:8px 14px}.gh nav.gn{order:3;width:100%;margin:0;gap:12px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding:6px 0 4px;font-size:13.5px}.gh nav.gn::-webkit-scrollbar{display:none}}
+.gf{border-top:1px solid var(--line,#E3E9EC);margin-top:40px;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+.gf .gi{max-width:1200px;margin:0 auto;padding:36px 24px 44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;font-size:14px}
+.gf b{display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--muted,#5B6B78)}
+.gf a{display:block;color:var(--ink,#0B1B2B);text-decoration:none;padding:3px 0}.gf a:hover{color:var(--accent,#147A34)}
+.gf .fine{grid-column:1/-1;margin:10px 0 0;color:var(--muted,#5B6B78);font-size:13px}
+@media (max-width:800px){.gf .gi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="canonical" href="https://evenrole.ca/compare"><meta property="og:type" content="website"><meta property="og:site_name" content="EvenRole"><meta property="og:url" content="https://evenrole.ca/compare"><meta property="og:title" content="EvenRole compared with AIApply, Jobright, Simplify and Teal"><meta property="og:description" content="EvenRole next to AIApply, Jobright, Simplify and Teal: price, applying for you, scam checks, email tracking, next steps, insiders and newcomer help. Checked on each vendor’s own pages."><meta property="og:image" content="https://evenrole.ca/brand/og.png"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #0B1B2B; background: #F3F6F8; min-height: 100vh; overflow-x: clip">
+<header class="gh"><div class="gi"><a class="gl" href="/" aria-label="EvenRole home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46A36 36 0 0 1 86 46Z" fill="currentColor"/><path d="M13.5 54A36.5 36.5 0 0 0 86.5 54Z" fill="#30D158"/></svg>EvenRole</a>
+<nav class="gn" aria-label="Main"><a href="/how-it-works">How it works</a><a href="/tools">Free tools</a><a href="/guides/">Guides</a><a href="/compare" aria-current="page">Compare</a><a href="/about">About</a></nav>
+<a class="gc" href="/waitlist">Get early access</a></div></header>
+<section id="compare" style="position: relative; isolation: isolate; max-width: 1200px; margin: 0 auto; padding: 72px 24px"><div aria-hidden="true" class="orb" style="width: 560px; height: 560px; right: -180px; top: 60px; background: radial-gradient(circle, rgba(18,51,82,0.55) 0%, rgba(18,51,82,0) 68%)"></div><div aria-hidden="true" class="orb orb2" style="width: 460px; height: 460px; left: -120px; bottom: 0; background: radial-gradient(circle, rgba(48,209,88,0.40) 0%, rgba(48,209,88,0) 68%)"></div>
+<div style="font-size: 14px; font-weight: 700; color: #147A34">COMPARE</div>
+<h1 style="font-size: 52px; letter-spacing: -0.04em; line-height: 1.05; margin: 10px 0 24px">See what you'd be missing.</h1>
+<p style="font-size: 19px; color: #5B6B78; margin: -8px 0 28px; max-width: 720px">Pick a tool to see it next to EvenRole. Each answer comes from that vendor’s own pages or recent reviews, and the date we checked is below the table.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px">
+<template data-for="rivals" data-as="r"><button type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}">{{r.name}}</button></template></div>
+<div class="glass" style="border-radius: 26px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; background: #FAFAFC; font-size: 13px; font-weight: 700; color: #5B6B78"><span>Feature</span><span style="color: #147A34">EvenRole</span><span><span data-bind="rivalName"></span></span></div>
+<template data-for="rows" data-as="row">
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">{{row.f}}</b><span style="color: #147A34; font-weight: 600">{{row.us}}</span><span style="color: {{row.themColor}}">{{row.them}}</span></div>
+</template></div>
+<p style="font-size: 13px; color: #5B6B78; margin: 14px 0 0">From each vendor's pages and 2026 reviews, checked Oct–Dec 2026 (Simplify and Teal re-checked on their own pages, 3 Dec 2026). Jobright and AIApply show prices only after sign-up, so theirs come from reviews. "Not found" means it wasn't in what we checked, not that it can't exist.</p>
+</section>
+<section id="start" style="padding: 0 24px 110px">
+<div style="max-width: 1200px; margin: 0 auto; background: radial-gradient(120% 100% at 30% 25%, #123352 0%, #0B1B2B 48%, #05080C 100%); color: #fff; border-radius: 36px; padding: 80px 32px; text-align: center; position: relative; overflow: hidden">
+<svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: 48px; top: 40px; opacity: .18"><path d="M14 46A36 36 0 0 1 86 46Z" fill="#FFFFFF"></path><path d="M13.5 54A36.5 36.5 0 0 0 86.5 54Z" fill="#30D158"></path></svg>
+<h2 style="font-size: 56px; letter-spacing: -0.04em; line-height: 1.05; margin: 0 auto 18px; max-width: 760px">Your experience is real. Your applications should be too.</h2>
+<p style="font-size: 19px; opacity: .85; margin: 0 0 30px">Join the pilot: we’ll send you the setup steps and help you get your first checked matches.</p>
+<form action="/waitlist" method="get" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap"><label for="em" style="position: absolute; left: -9999px">Email</label><input id="em" name="email" type="email" placeholder="you@example.com" style="font: 16px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 15px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.18); color: #fff; backdrop-filter: blur(16px); width: 300px; max-width: 100%"><button class="btn" type="submit" style="font: 600 17px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 15px 26px; border-radius: 999px; border: 0; background: #30D158; color: #0B1B2B; cursor: pointer">Get early access</button></form>
+</div></section>
+<footer class="gf"><div class="gi">
+<div><b>Product</b><a href="/how-it-works">How it works</a><a href="/compare">Compare</a><a href="/pilot-notes">Pilot notes</a><a href="/waitlist">Get early access</a></div>
+<div><b>Free tools</b><a href="/tools/posting-check">Is this posting legit?</a><a href="/guides/fields/">Licence rules by field</a><a href="/tools">All free tools</a></div>
+<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/what-we-wont-do">What we won’t do</a><a href="/faq">FAQ</a><a href="/join">Join the pilot</a><a href="/partners">For partners</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
+<div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+<p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
+</div></footer>
+</div>
+<script>
+// Minimal runtime for the design's logic: render templates, toggle conditionals, wire clicks.
+class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState(u) { const n = typeof u === 'function' ? u(this.state) : u; this.state = Object.assign({}, this.state, n); schedule(); } }
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { rival: 'AIApply', tab: 0, k: 0, t: 1, field: 0 }; this.probRef = (el) => { this.probEl = el; }; }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState((st) => ({ tab: (st.tab + 1) % 6, k: st.k + 1 })), 7000);
+    // Numbers show their real values by default; they count up once, when the section scrolls into view.
+    const run = () => { if (this.counting) return; this.counting = true; const t0 = Date.now(); const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16); const step = () => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ t: 1 - Math.pow(1 - t, 3) }); if (t < 1) this.raf = raf(step); }; step(); };
+    if (this.probEl && typeof IntersectionObserver !== 'undefined') { this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.io.disconnect(); run(); } }, { threshold: 0.3 }); this.io.observe(this.probEl); }
+  }
+  componentWillUnmount() { clearInterval(this.timer); if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const R = {
+      AIApply: ['$29/mo + auto-apply credits', 'Yes', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found'],
+      Jobright: ['$39.99/mo (reported)', 'Partial', 'Not found', 'Not found', 'Not found', 'Yes', 'Not found'],
+      Simplify: ['$39.99/mo', 'Yes (Autopilot, no review step)', 'Not found', 'Partial (Gmail suggests updates)', 'Partial (AI follow-up drafts)', 'Partial (referral tool)', 'Not found'],
+      Teal: ['$29/mo', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found', 'Not found']
+    };
+    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes, and it stops to ask when unsure'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Yes'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
+    const r = this.state.rival; const them = R[r];
+    const t = this.state.t; const fx = (v) => (v * t).toFixed(1);
+    const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored, fact-checked and filled in your own Chrome. Anything uncertain waits for you.'], ['Reach out', 'The hiring manager, your connections for a referral, and events worth your evening.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
+    const tab = this.state.tab;
+    const FIELDS = [
+      { name: 'Law', imm: 14.6, born: 4.9, note: 'Licence: NCA review, then the Law Society of Ontario', lic: true },
+      { name: 'Teaching', imm: 12.6, born: 3.0, note: 'Licence: Ontario College of Teachers', lic: true },
+      { name: 'Medicine', imm: 9.0, born: 0.6, note: 'Residency match and a CPSO licence', lic: true },
+      { name: 'Architecture', imm: 11.5, born: 4.2, note: 'Licence: Ontario Association of Architects', lic: true },
+      { name: 'Health professions', imm: 10.0, born: 4.5, note: 'Most are regulated: we show your college', lic: true },
+      { name: 'Business and marketing', imm: 10.3, born: 5.9, note: 'No licence needed. "CPA" is protected for accounting', lic: false },
+      { name: 'Engineering', imm: 7.9, born: 3.8, note: '"P.Eng" is protected: PEO licence path', lic: true },
+      { name: 'Computer science', imm: 7.3, born: 5.8, note: 'No licence needed', lic: false },
+      { name: 'Construction trades', imm: 9.1, born: 8.1, note: 'Some trades need a Skilled Trades Ontario certificate', lic: true }
+    ];
+    const fi = this.state.field; const fd = FIELDS[fi]; const maxU = 15;
+    return {
+      c104: fx(10.4), c70: fx(7.0), c43: fx(4.3), c72: Math.round(72 * t), probRef: this.probRef,
+      tabs: TABS.map((x, i) => ({ n: String(i + 1), title: x[0], d: x[1], on: i === tab, key: 'k' + this.state.k, pick: () => this.setState((st) => ({ tab: i, k: st.k + 1 })), bg: i === tab ? '#fff' : 'transparent', border: i === tab ? '#E3E9EC' : 'transparent', chip: i === tab ? '#147A34' : '#B8C4CD' })),
+      fields: FIELDS.map((x, i) => ({ name: x.name, pick: () => this.setState({ field: i }), bg: i === fi ? '#0B1B2B' : 'rgba(255,255,255,.6)', fg: i === fi ? '#fff' : '#0B1B2B', border: i === fi ? '#0B1B2B' : '#C9D3DA' })),
+      field: { ...fd, gap: (fd.imm - fd.born).toFixed(1), immW: (fd.imm / maxU * 100).toFixed(0) + '%', bornW: (fd.born / maxU * 100).toFixed(0) + '%', noteColor: fd.lic ? '#B25000' : '#147A34' },
+      scene1: tab === 0, scene2: tab === 1, scene3: tab === 2, scene5: tab === 3, scene4: tab === 4, scene6: tab === 5,
+      pains: [
+        { n: '22.8 wk', t: 'Average time out of work', d: 'Up from 20.9 weeks a year ago. 23.7% of job seekers have looked for six months or more.', fix: 'A few strong applications a day, tracked to the end' },
+        { n: '~5', t: 'Unemployed graduates per degree-level opening', d: 'Only 1 in 7 openings asks for a degree, so aiming well matters more than volume.', fix: 'Fit grades, plus adjacent and stepping-stone roles' },
+        { n: '3.6', t: 'Job seekers per opening in Ontario', d: 'The most competition of any large province. Ontario holds 43% of Canada\u2019s unemployed.', fix: 'Every job checked, so your time goes to real ones' }
+      ],
+      steps: [
+        { n: '1', t: 'Add your profile', d: 'Paste your resume. We put it in Canadian format and ask about anything unclear.' },
+        { n: '2', t: 'Pick your roles', d: 'Titles, cities and how many applications a day. We find matches on employer sites.' },
+        { n: '3', t: 'Apply at a human pace', d: 'Each application is tailored and filled in your own Chrome, with caps per company.' },
+        { n: '4', t: 'Answer and book', d: 'Replies land in your EvenRole inbox, filed by job, with times ready to book.' }
+      ],
+      mails: [
+        { co: 'Harbour Builders', t: 'Project Engineer · Next steps', tag: 'Interview', when: '9:12', bg: 'rgba(48,209,88,.18)', fg: '#30D158', delay: '0s' },
+        { co: 'Maple Telecom', t: 'Software Developer · Coding test by Friday', tag: 'Assessment', when: 'Yesterday', bg: 'rgba(255,159,10,.18)', fg: '#FF9F0A', delay: '.5s' },
+        { co: 'Lakeshore Bank', t: 'Financial Analyst · Received', tag: 'Confirmation', when: 'Mon', bg: 'rgba(48,209,88,.18)', fg: '#30D158', delay: '1s' },
+        { co: 'Cedar Health', t: 'Medical Lab Technologist · Licence status?', tag: 'Message', when: 'Mon', bg: 'rgba(48,209,88,.18)', fg: '#30D158', delay: '1.5s' }
+      ],
+      rivals: Object.keys(R).map((name) => ({ name, pick: () => this.setState({ rival: name }), bg: name === r ? '#0B1B2B' : 'rgba(255,255,255,.6)', fg: name === r ? '#fff' : '#0B1B2B', border: name === r ? '#0B1B2B' : '#C9D3DA' })),
+      rivalName: r,
+      rows: F.map((f, i) => ({ f: f[0], us: f[1], them: them[i], themColor: /^Yes/.test(them[i]) ? '#147A34' : /^Partial|^Autofill/.test(them[i]) ? '#B25000' : '#5B6B78' })),
+      noop: (e) => e && e.preventDefault && e.preventDefault()
+    };
+  }
+}
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const get = (o, path) => path.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+const comp = new Component({});
+let vals = {}; let queued = false; const cache = new Map();
+function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+function fillTemplate(tpl, name, as, items) {
+  const inner = tpl.innerHTML;
+  const html = items.map((it, i) => inner.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, (m, p) => p === '$index' ? i : p.startsWith(as + '.') ? esc(get(it, p.slice(as.length + 1))) : m)).join('');
+  const key = name + '|' + html;
+  if (cache.get(tpl) === key) return;
+  cache.set(tpl, key);
+  let n = tpl.nextSibling; while (n && n.dataset && n.dataset.gen === name) { const x = n.nextSibling; n.remove(); n = x; }
+  const box = document.createElement('div'); box.innerHTML = html;
+  const nodes = [...box.childNodes];
+  nodes.forEach((node, idx) => { if (node.nodeType !== 1) { node.remove(); return; } node.dataset.gen = name; });
+  const els = nodes.filter((x) => x.nodeType === 1);
+  // each top-level element belongs to one item, in order
+  els.forEach((el, idx) => {
+    const it = items[idx] || {};
+    el.querySelectorAll('[data-if]').forEach((c) => { const p = c.dataset.if; if (p.startsWith(as + '.') && !get(it, p.slice(as.length + 1))) c.remove(); });
+    [el, ...el.querySelectorAll('[data-click]')].forEach((b) => { const p = b.dataset && b.dataset.click; if (p && p.startsWith(as + '.')) b.addEventListener('click', (e) => { e.preventDefault(); const f = get(it, p.slice(as.length + 1)); if (typeof f === 'function') f(e); }); });
+  });
+  tpl.after(...els);
+}
+// Holes outside loops ({{field.imm}} in text or attributes) keep their template and are refilled on each render.
+const holes = [];
+(function collect(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.closest ? n.closest('template') : n.parentElement && n.parentElement.closest('template')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n; while ((n = walker.nextNode())) {
+    if (n.nodeType === 3 && n.nodeValue.includes('{{')) holes.push({ node: n, tpl: n.nodeValue });
+    else if (n.nodeType === 1) for (const at of [...n.attributes]) if (at.value.includes('{{')) holes.push({ el: n, attr: at.name, tpl: at.value });
+  }
+})(document.body);
+const fillHoles = (tpl) => tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => { const v = get(vals, p); return v == null ? '' : String(v); });
+function render() {
+  vals = comp.renderVals();
+  for (const h of holes) { const v = fillHoles(h.tpl); if (h.node) { if (h.node.nodeValue !== v) h.node.nodeValue = v; } else if (h.el.getAttribute(h.attr) !== v) h.el.setAttribute(h.attr, v); }
+  document.querySelectorAll('template[data-for]').forEach((t) => fillTemplate(t, t.dataset.for, t.dataset.as, vals[t.dataset.for] || []));
+  document.querySelectorAll('[data-if]').forEach((c) => { if (!c.closest('template') && !c.dataset.if.includes('.')) c.style.display = vals[c.dataset.if] ? 'contents' : 'none'; });
+  document.querySelectorAll('[data-bind]').forEach((s) => { s.textContent = vals[s.dataset.bind]; });
+}
+render();
+comp.probEl = document.getElementById('problem');
+if (comp.componentDidMount) comp.componentDidMount();
+</script>
+</body>
+</html>
