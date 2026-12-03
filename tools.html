@@ -9,8 +9,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=09700bd1">
+<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=08c02d88">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
+<script>window.ER_FIELDS = [{"slug":"law","name":"Law","imm":14.6,"born":4.9,"note":"This field is regulated in Ontario for many roles."},{"slug":"teaching","name":"Teaching","imm":12.6,"born":3,"note":"This field is regulated in Ontario for many roles."},{"slug":"medicine","name":"Medicine","imm":9,"born":0.6,"note":"This field is regulated in Ontario for many roles."},{"slug":"architecture","name":"Architecture","imm":11.5,"born":4.2,"note":"This field is regulated in Ontario for many roles."},{"slug":"health-professions","name":"Health professions","imm":10,"born":4.5,"note":"This field is regulated in Ontario for many roles."},{"slug":"business-marketing","name":"Business and marketing","imm":10.3,"born":5.9,"note":"Most jobs in this field don’t need a licence."},{"slug":"engineering","name":"Engineering","imm":7.9,"born":3.8,"note":"This field is regulated in Ontario for many roles."},{"slug":"computer-science","name":"Computer science","imm":7.3,"born":5.8,"note":"Most jobs in this field don’t need a licence."},{"slug":"construction-trades","name":"Construction trades","imm":9.1,"born":8.1,"note":"This field is regulated in Ontario for many roles."}];</script><script src="/site-tools.js?v=e380f6fa" defer></script>
 <style>
 header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;border-radius:0}footer.gf{margin-top:40px;font-size:inherit;color:inherit}
 .gh{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg,#F3F6F8) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line,rgba(11,27,43,.08));font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
@@ -39,21 +40,263 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 
 <p class="kicker">Free tools</p>
 <h1>Free tools for your job search</h1>
-<p class="lede">Free, and no sign-up to start. The resume, cover letter and job market tools run in your browser, so nothing you type is sent anywhere. We list a tool here only once it works.</p>
-<div class="grid">
-<a class="card" href="/tools/posting-check"><b>Is this posting legit?</b><span>Paste a job link or the text. See the red flags, whether the job is on the employer’s own board, and what we read from the posting.</span></a>
-<a class="card" href="/tools/resume-check"><b>Canadian resume check</b><span>Paste your resume. See what Canadian employers don’t expect, from a date of birth to US spelling.</span></a>
-<a class="card" href="/tools/cover-letter-check"><b>Cover letter check</b><span>Length, opening line, stock phrases, the company’s name and a clear close.</span></a>
-<a class="card" href="/tools/job-market"><b>Your job market</b><span>Unemployment, competition per opening and how employers hire, by province, city and field.</span></a>
-<a class="card" href="/guides/fields/"><b>Licence rules for your field</b><span>Nine fields: the unemployment gap for recent immigrants, whether you need a licence in Ontario, and where to start.</span></a>
+<p class="lede">Pick a tool and use it right here. Free, no sign-up to start, and the resume, cover letter and job market tools run in your browser, so nothing you type is sent anywhere.</p>
+<div class="toolpick" role="tablist" aria-label="Free tools">
+<button type="button" role="tab" id="tb-posting" aria-controls="tp-posting" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true">🛡</span><b>Is this posting legit?</b><span class="ts">Paste a job link or text. See red flags, and whether the job is on the employer’s own board.</span></button>
+<button type="button" role="tab" id="tb-resume" aria-controls="tp-resume" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">📄</span><b>Canadian resume check</b><span class="ts">What Canadian employers don’t expect, from a date of birth to US spelling.</span></button>
+<button type="button" role="tab" id="tb-letter" aria-controls="tp-letter" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">✉</span><b>Cover letter check</b><span class="ts">Length, opening line, stock phrases, the company’s name and a clear close.</span></button>
+<button type="button" role="tab" id="tb-market" aria-controls="tp-market" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">📊</span><b>Your job market</b><span class="ts">Unemployment and competition per opening, by province, city and field.</span></button>
+<button type="button" role="tab" id="tb-licence" aria-controls="tp-licence" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">🎓</span><b>Licence rules for your field</b><span class="ts">Nine fields: the newcomer gap, whether you need a licence in Ontario, first steps.</span></button>
 </div>
-<div class="stats">
-<div class="stat"><span class="num alert" data-count="49" data-pre="$" data-suf="M" data-dec="0">$49M</span><p class="lbl2">reported lost to job scams in Canada in 2024, up from $7.3M in 2022.</p><p class="src">Source: <a href="https://www.londonpolice.ca/media/tzld0o0a/20251216-employment-frauds-new-variation-en.pdf" rel="noopener">Canadian Anti-Fraud Centre, Dec 2025</a></p></div>
-<div class="stat"><span class="num">1 in <span style="font:inherit;color:inherit" class="" data-count="7" data-pre="" data-suf="" data-dec="0">7</span></span><p class="lbl2">job postings is a “ghost job”, open with no real plan to hire.</p><p class="src">Source: <a href="https://clarifycapital.com/ghost-jobs-2026" rel="noopener">Clarify Capital, 175,000+ Indeed listings</a></p></div>
-<div class="stat"><span class="num ok" data-count="0" data-pre="$" data-suf="" data-dec="0">$0</span><p class="lbl2">is what a real employer or recruiter charges you to get a job. An LMIA is never paid by the worker.</p><p class="src">Sources: <a href="https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html" rel="noopener">ESDC</a> · <a href="https://www.ontario.ca/page/employment-rights-and-obligations-foreign-nationals" rel="noopener">Ontario</a></p></div>
+<section class="toolpanel" role="tabpanel" id="tp-posting" aria-labelledby="tb-posting">
+<div class="tphead"><h2>Is this posting legit?</h2><a href="/tools/posting-check">Open on its own page →</a></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-link" aria-selected="true" aria-controls="m-link">Check a link</button><button type="button" role="tab" id="t-text" aria-selected="false" aria-controls="m-text">Paste the text</button></div>
+<section id="m-link" role="tabpanel" aria-labelledby="t-link">
+<label for="url" class="src">Link to the job posting</label>
+<div class="row"><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://…"><button class="btn" id="goLink" type="button">Check the link</button></div>
+<p class="src" id="quota"></p>
+<form id="reg" hidden novalidate>
+<h2 style="margin-top:8px">Keep checking, free</h2>
+<p>Add your name and email to keep checking links and to see company size and headcount trends where we have them. It’s free, and pasting text stays free without an account.</p>
+<label for="rname">Name</label><input id="rname" name="name" autocomplete="name" required>
+<label for="remail">Email</label><input id="remail" name="email" type="email" autocomplete="email" required>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="tick"><input type="checkbox" id="rnews"> Send me occasional EvenRole news (optional)</label>
+<p class="src">We keep your name and email to give you more checks. We only send news if you tick the box. See <a href="/privacy" rel="noopener">privacy</a>.</p>
+<p class="err" id="rerr" role="alert"></p>
+<button class="btn" id="goReg" type="submit">Create free account and check</button>
+</form>
+<p class="src">What we check: the page itself, whether the job is on the employer’s own Greenhouse, Lever or Ashby board, how many jobs that board lists and how that changes over time, how long the posting has been open, how new the website and email domains are, scam reports online and copies of the job on other sites. We don’t keep your link. We never read LinkedIn, Indeed or Glassdoor pages: paste their text instead.</p>
+</section>
+<section id="m-text" role="tabpanel" aria-labelledby="t-text" hidden>
+<label for="post" class="src">Job posting or message</label>
+<textarea id="post" placeholder="Paste the full posting or message here…"></textarea>
+<p style="margin:12px 0"><button class="btn" id="go" type="button">Check it</button> <button class="btn ghost" id="clear" type="button">Clear</button></p>
+<p class="src">Text checks run in your browser. Nothing is stored or sent.</p>
+</section>
+<div id="out" aria-live="polite"></div>
+<p class="note">This is a first check, not a verdict. A clean result doesn’t prove a job is real, and a flag doesn’t prove it’s fake. Always verify the company on its official website. Read the <a href="/guides/job-scams" rel="noopener">job scam guide</a> for more.</p>
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwfuQkc7cSTXCx0YrAhmMigvYumQrF5VFPQ5MZ-Fi7IY-UH0km4hrhyZPrIa-rd0RX2rg/exec', FREE = 3;
+  var cafc = 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm', ircc = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/newcomers.html', lmia = 'https://www.canada.ca/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html', fees = 'https://www.ontario.ca/page/employment-rights-and-obligations-foreign-nationals', pay = 'https://www.ontario.ca/ESAjobpostings';
+  var rules = [
+    { lvl: 'bad', re: /((make|send|pay|transfer) (a |an |the )?(small |initial |refundable |security |one-time )?deposit|deposit (is |of )?(required|needed|\$)|upgrade (fee|your account)|unlock (payment|fee|level|task|commission)|starter kit|you (must|will|need to|have to) pay|pay (a |an |the |your )?(small |one-time |refundable )?(\w+ )?fee|fee (is |of )?(required|needed|\$)|(activation|registration|training|processing|application|equipment) fee (of |is )?\$|activation fee)/i, t: 'Asks you to pay', d: 'Real employers don’t charge you to work. The CAFC lists deposits and “unlock” or “upgrade” fees as a warning sign.', src: cafc },
+    { lvl: 'bad', re: /(bitcoin|crypto|usdt|tether|ethereum|wallet address|gift ?cards?)/i, t: 'Crypto or gift cards', d: 'Crypto and gift cards are common in job scams, and crypto payments usually can’t be reversed.', src: cafc },
+    { lvl: 'bad', re: /(deposit (the|a|this) cheque|cash (the|a|this) cheque|mobile deposit|send (the|back) (the )?(rest|remaining|balance|difference)|forward (the )?(funds|money|payments?)|receive (funds|payments|transfers) (in|into|on behalf)|financial agent|payment processor|money transfer agent)/i, t: 'Moving money through your account', d: 'Being asked to deposit a cheque or receive money and send it on is a classic fake-cheque or money-mule scam.', src: cafc },
+    { lvl: 'bad', re: /(boost(ing)? (products|apps|videos)|rate (products|hotels|apps)|like (videos|posts)|complete (simple )?(tasks|orders)|optimi[sz]e (products|apps)|daily tasks)/i, t: 'Task or “boosting” job', d: 'Paid tasks like rating products or liking videos, followed by deposits to unlock more, match the CAFC’s crypto job fraud pattern.', src: cafc },
+    { lvl: 'bad', re: /(recruit (others|friends|people|members)|refer (friends|others) to earn|build your team|downline)/i, t: 'Asks you to recruit people', d: 'Being paid to recruit others is a warning sign, and pyramid selling is illegal in Canada.', src: cafc },
+    { lvl: 'bad', re: /(guarantee(d)? (job|visa|work permit|pr\b|permanent residen|lmia|placement|employment)|lmia.{0,40}(fee|cost|pay|\$)|(buy|purchase|sell).{0,20}lmia)/i, t: 'Guaranteed job, visa or paid LMIA', d: 'No one can guarantee you a job or visa (IRCC). Workers never pay for an LMIA (ESDC). In Ontario, recruiters can’t charge foreign nationals hiring fees.', src: ircc, src2: lmia, src3: fees },
+    { lvl: 'bad', re: /(social insurance number|\bSIN\b|bank (account|details|login)|void cheque|passport (copy|number|scan)|driver'?s licen[cs]e (copy|scan|photo)).{0,80}(before|to (start|proceed|apply|begin)|send|email|whatsapp|text)/i, t: 'Wants ID or bank details too early', d: 'Don’t share personal information or ID documents with contacts you can’t verify. Real employers ask for your SIN and banking only after a written offer.', src: cafc },
+    { lvl: 'warn', re: /(whatsapp|telegram|signal app|text me at|wechat|instagram dm|dm me)/i, t: 'Moves you to a messaging app', d: 'The CAFC reports many fake offers arriving through WhatsApp, Telegram, texts and social media messages.', src: cafc },
+    { lvl: 'warn', re: /@(gmail|yahoo|hotmail|outlook|live|icloud|aol|proton(mail)?|gmx)\.(com|ca|me)/i, t: 'Free email address', d: 'A company using a web-based email address instead of its own domain is a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(you (have been|were|are) (selected|shortlisted|hired)|congratulations.{0,40}(position|job|offer)|no interview (needed|required)|hired immediately|start (today|immediately) without)/i, t: 'Offer without a real process', d: 'An offer for a job you didn’t apply for, or with no interview, is a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(easy money|work from (your )?phone|no experience (needed|required).{0,60}\$|earn \$?\d[\d,]*\s*(\+\s*)?(per|a|\/)\s*(day|hour|hr)|\$\d{3,}\s*(per|a|\/)\s*day|flexible hours.{0,40}high pay)/i, t: 'High pay for little work', d: 'Promises of high pay for minimal work are a CAFC warning sign.', src: cafc },
+    { lvl: 'warn', re: /(act (now|fast|quickly)|limited (spots|positions|time)|respond within (24|48) hours|urgent(ly)? hiring.{0,30}(today|now))/i, t: 'Pressure to act fast', d: 'Scammers push you to decide quickly. The CAFC advises taking your time before responding.', src: cafc }
+  ];
+  var payRe = /(\$\s?\d|\d[\d,.]*\s?(k|K)\b|per hour|\/hour|\/hr|per year|annually|salary|compensation|pay range|wage)/i;
+  function $(id) { return document.getElementById(id); }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function link(u, t) { return /^https?:\/\//i.test(String(u)) ? '<a href="' + esc(u) + '" rel="noopener" target="_blank">' + t + '</a>' : t; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function textFlags(txt, hasPayKnown) {
+    var hits = rules.filter(function (r) { return r.re.test(txt); }).map(function (h) {
+      var srcs = link(h.src, 'Source'); if (h.src2) srcs += ' · ' + link(h.src2, 'ESDC'); if (h.src3) srcs += ' · ' + link(h.src3, 'Ontario');
+      return { lvl: h.lvl, t: h.t, d: h.d, srcHtml: srcs };
+    });
+    if (!hasPayKnown && !payRe.test(txt)) hits.push({ lvl: 'warn', t: 'No pay shown', d: 'Since 1 January 2026, Ontario employers with 25 or more employees must show expected pay in public postings (with exceptions). Worth asking about.', srcHtml: link(pay, 'Source') });
+    return hits;
+  }
+  function flag(f) {
+    var lbl = f.label || { bad: 'Alert', warn: 'Caution', ok: 'Verified', info: 'Note' }[f.lvl], ic = f.lvl === 'ok' ? '✓' : f.lvl === 'info' ? 'i' : '!';
+    var src = f.srcHtml || (f.src ? '<p class="src">' + link(f.src, 'Source') + '</p>' : '');
+    if (f.srcHtml) src = '<p class="src">' + f.srcHtml + '</p>';
+    return el('div', 'flag ' + (f.lvl === 'info' ? 'info' : f.lvl), '<span class="ic">' + ic + '</span><div><b class="lbl">' + lbl + '</b><p><b>' + esc(f.t) + '.</b> ' + esc(f.d) + '</p>' + src + '</div>');
+  }
+  // ---- Text mode
+  function runText() {
+    var txt = $('post').value, out = $('out'); out.innerHTML = '';
+    if (txt.trim().length < 40) { out.appendChild(el('p', 'src', 'Paste the full posting or message (at least a few sentences).')); return; }
+    var hits = textFlags(txt, false), bad = hits.some(function (h) { return h.lvl === 'bad'; }), warn = hits.some(function (h) { return h.lvl === 'warn'; });
+    out.appendChild(el('h2', '', bad ? 'Stop and verify before you reply' : warn ? 'A few things to check' : 'No common warning signs found'));
+    hits.forEach(function (h) { out.appendChild(flag(h)); });
+    if (!hits.length) out.appendChild(flag({ lvl: 'ok', label: 'No flags found', t: 'Looks ordinary', d: 'We didn’t find the common warning signs. Still check the company’s official website and apply through it.' }));
+  }
+  $('go').addEventListener('click', runText);
+  $('clear').addEventListener('click', function () { $('post').value = ''; $('out').innerHTML = ''; });
+  if (!ENDPOINT) return;
+  // ---- Tabs
+  function tab(which) {
+    var link = which === 'link'; $('m-link').hidden = !link; $('m-text').hidden = link;
+    $('t-link').setAttribute('aria-selected', link); $('t-text').setAttribute('aria-selected', !link); $('out').innerHTML = '';
+  }
+  $('t-link').addEventListener('click', function () { tab('link'); }); $('t-text').addEventListener('click', function () { tab('text'); });
+  // ---- Link mode
+  var lastUrl = '';
+  function used() { return parseInt(store('erLinkUsed') || '0', 10) || 0; }
+  function quota() {
+    var tok = store('erToken'), left = Math.max(0, FREE - used());
+    $('quota').textContent = tok ? 'Signed in for free link checks.' : left ? left + ' free link check' + (left === 1 ? '' : 's') + ' left. After that, a free account with your name and email.' : 'Free link checks used. Add your name and email to keep going.';
+  }
+  function call(params) {
+    return fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(params) }).then(function (r) { return r.json(); });
+  }
+  function busy(on) { $('goLink').disabled = on; $('goLink').textContent = on ? 'Checking…' : 'Check the link'; }
+  function runLink() {
+    var url = $('url').value.trim(), out = $('out'); out.innerHTML = ''; $('reg').hidden = true; lastUrl = url;
+    if (!/^https?:\/\/\S+\.\S+/.test(url)) { out.appendChild(el('p', 'err', 'Paste the full link, starting with https://')); return; }
+    busy(true);
+    call({ action: 'check', url: url, used: String(used()), token: store('erToken') || '' }).then(function (j) {
+      busy(false);
+      if (!j || j.ok === false) { out.appendChild(el('p', 'err', esc((j && j.error) || 'That didn’t work. Please try again.'))); return; }
+      if (j.needRegister) { $('reg').hidden = false; $('rname').focus(); quota(); return; }
+      if (j.blocked) { out.appendChild(flag({ lvl: 'info', t: 'We don’t read ' + j.blocked + ' pages', d: 'EvenRole never automates LinkedIn, Indeed or Glassdoor. Copy the job text from the page and paste it into “Paste the text”.' })); return; }
+      if (!j.registered) store('erLinkUsed', String(used() + 1));
+      quota(); render(j);
+    }).catch(function () { busy(false); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
+  }
+  function niceDate(d) { if (!d) return ''; var t = new Date(String(d).slice(0, 10) + 'T12:00:00Z'); if (isNaN(t)) return esc(d); var days = Math.floor((Date.now() - t) / 864e5); return t.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }) + (days >= 0 ? ' (' + (days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago') + ')' : ''); }
+  function factsCard(j, url) {
+    var F = j.facts || { company: j.company, position: j.title, posted: j.datePosted, closes: j.validThrough, source: j.host };
+    var miss = '<span class="src">Not stated</span>';
+    ['company', 'position', 'location', 'workplace', 'employmentType', 'department', 'pay'].forEach(function (k) { F[k] = String(F[k] || '').replace(/\s+/g, ' ').trim(); });
+    F.employmentType = F.employmentType.split(/\s*,\s*/).filter(function (x) { return x && !/^other$/i.test(x); }).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(', ');
+    var rows = [
+      ['Company', F.company ? esc(F.company) : miss],
+      ['Position', F.position ? esc(F.position) : miss],
+      ['Location', F.location || F.workplace ? esc([F.location, F.workplace].filter(Boolean).join(' · ')) : miss],
+      ['Job type', F.employmentType ? esc(F.employmentType) : miss],
+      F.department ? ['Team', esc(F.department)] : null,
+      ['Posted', F.posted ? niceDate(F.posted) : miss],
+      ['Closes', F.closes ? niceDate(F.closes) : miss],
+      ['Salary', F.pay ? esc(F.pay) + (F.payFrom ? ' <span class="src">(from the ' + esc(F.payFrom) + ')</span>' : '') : miss + ' <span class="src">· Ontario employers with 25+ staff must show pay in public postings</span>'],
+      ['Read from', link(url, esc(F.source || j.host || 'the page')) + (F.system ? ' · ' + esc(F.system) : '') + (F.readAt ? ' <span class="src">· ' + new Date(F.readAt).toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' }) + '</span>' : '')]
+    ];
+    var box = el('div', 'card facts', '<h3 style="margin-top:0">What we read from this posting</h3><p class="src" style="margin-top:-4px">If something here looks wrong, the posting may be unclear or the page hard to read. Check it against the original.</p>');
+    var tb = el('table', 'plain'); tb.innerHTML = rows.filter(Boolean).map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('');
+    box.appendChild(tb); return box;
+  }
+  function render(j, pasted) {
+    var out = $('out'); out.innerHTML = '';
+    var f = (j.findings || []).slice();
+    var txt = (j.text || '') + (pasted ? ' ' + pasted : '');
+    var readable = !!pasted || txt.replace(/\s+/g, ' ').length > 200;
+    if (readable) f = f.concat(textFlags(txt, j.hasPay));
+    var bad = f.some(function (x) { return x.lvl === 'bad'; }), warn = f.some(function (x) { return x.lvl === 'warn'; }), ok = f.some(function (x) { return x.lvl === 'ok'; });
+    var level = bad ? ['High concern', 'bad', 'Stop and verify before you reply or share anything.'] : warn ? ['Some concern', 'warn', 'A few things to check before you apply.'] : ok ? ['Low concern', 'ok', readable ? 'The job is on the employer’s own board and we found no warning signs.' : 'The job is on the employer’s own board. We couldn’t read the text to check it for warning signs.'] : ['Not enough to tell', 'info', 'We found no warning signs, but we couldn’t confirm the job either.'];
+    var head = el('div', 'card verdict ' + level[1]);
+    head.innerHTML = '<p class="kicker" style="margin:0">' + level[0] + '</p><h2 style="margin:4px 0 6px">' + esc(j.title || 'This posting') + '</h2><p style="margin:6px 0 0">' + level[2] + '</p>';
+    out.appendChild(head);
+    out.appendChild(factsCard(j, lastUrl));
+    var order = { bad: 0, warn: 1, ok: 2, info: 3 }; f.sort(function (a, b) { return order[a.lvl] - order[b.lvl]; });
+    f.forEach(function (x) { out.appendChild(flag(x)); });
+    if (!readable) {
+      var pb = el('div', 'card', '<h3 style="margin-top:0">Finish the check with the text</h3><p class="src">We couldn’t read the job text on this page. Paste it here and we’ll check it too. It stays in your browser.</p>');
+      var ta = el('textarea'); ta.id = 'post2'; ta.placeholder = 'Paste the posting text here…'; ta.style.minHeight = '140px';
+      var go2 = el('button', 'btn', 'Check this text too'); go2.type = 'button';
+      go2.addEventListener('click', function () { if (ta.value.trim().length >= 40) render(j, ta.value); });
+      pb.appendChild(ta); var pp = el('p'); pp.appendChild(go2); pb.appendChild(pp); out.appendChild(pb);
+    }
+    companyPanel(j);
+    var who = j.company || j.host, title = j.title || '';
+    var q = function (s) { return encodeURIComponent(s); };
+    var box = el('div', 'card', '<h3 style="margin-top:0">Look further yourself</h3><p class="src">These open in your own browser. We don’t run them or see the results.</p>');
+    var row = el('p', 'btnrow');
+    row.innerHTML = link('https://ised-isde.canada.ca/cbr-rec/en', 'Is it a registered business?') + link('https://www.linkedin.com/search/results/companies/?keywords=' + q(who), 'Find ' + esc(who) + ' on LinkedIn') + link('https://www.glassdoor.ca/Search/results.htm?keyword=' + q(who), 'Read ' + esc(who) + ' reviews') + link('https://www.reddit.com/search/?q=' + q('"' + who + '" scam'), 'Search Reddit for “' + esc(who) + ' scam”') + link('https://duckduckgo.com/?q=' + q((title ? '"' + title + '" ' : '') + '"' + who + '"'), 'Find this job posted elsewhere') + link('https://duckduckgo.com/?q=' + q(who + ' careers'), 'Find ' + esc(who) + '’s careers page');
+    box.appendChild(row); out.appendChild(box);
+  }
+  function yrs(days) { var y = days / 365.25; return y >= 2 ? Math.floor(y) + ' years ago' : y >= 1 ? 'over a year ago' : Math.max(1, Math.round(days / 30)) + ' months ago'; }
+  function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%'; }
+  function companyPanel(j) {
+    var c = j.companyInfo; if (!c) return;
+    var rows = [];
+    if (c.name) rows.push(['Company', esc(c.name)]);
+    if (c.domain) rows.push(['Website', esc(c.domain) + (c.domainAge != null ? ' · registered ' + yrs(c.domainAge) : '')]);
+    if (c.board) {
+      rows.push(['Employer job board', link(c.board.url, c.board.open + ' open job' + (c.board.open === 1 ? '' : 's') + ' on ' + esc(c.board.system)) + (c.board.sameTitle > 1 ? ' · ' + c.board.sameTitle + ' with this title' : '')]);
+      var t = c.board.trend;
+      if (t && t.then != null) rows.push(['Hiring trend', 'Open jobs: ' + t.then + ' on ' + esc(t.since) + ', ' + t.now + ' today (' + (t.now - t.then >= 0 ? '+' : '−') + Math.abs(t.now - t.then) + ')']);
+      else if (t) rows.push(['Hiring trend', 'We started tracking this company on ' + esc(t.since) + '. A trend appears after a week of checks.']);
+    }
+    if (c.web && c.web.searched) {
+      rows.push(['Scam reports online', c.web.reports.length ? c.web.reports.map(function (r) { return link(r.url, esc(r.title)) + ' <span class="src">(' + esc(r.host) + (r.age ? ', ' + esc(r.age) : '') + ')</span>'; }).join('<br>') : 'None found in a web search. That isn’t proof either way.']);
+      var e = c.web.elsewhere;
+      if (e) rows.push(['Same job elsewhere', e.count ? 'Found on ' + e.count + ' other site' + (e.count === 1 ? '' : 's') + ': ' + e.sites.map(function (s) { return link(s.url, esc(s.host)); }).join(', ') + '. Some may be job boards that copy postings automatically.' : 'Not found on other sites.']);
+    } else if (c.web && c.web.capped) rows.push(['Scam reports online', 'Web search has reached this month’s limit. Use the buttons below.']);
+    var p = c.profile;
+    if (p && p.gated) rows.push(['Size and headcount', 'Free with an account. <a href="#" id="unlock">Show company size and headcount trend</a>']);
+    else if (p && p.employees) rows.push(['Size and headcount', 'About ' + Number(p.employees).toLocaleString('en-CA') + ' employees' + (p.founded ? ' · founded ' + esc(p.founded) : '') + (p.growth12 != null ? ' · headcount ' + pct(p.growth12) + ' over 12 months' : '') + (p.growth6 != null ? ', ' + pct(p.growth6) + ' over 6 months' : '') + (p.linkedin && /^https?:\/\//.test(p.linkedin) ? ' · ' + link(p.linkedin.replace(/^http:/, 'https:'), 'LinkedIn page') : '') + ' <span class="src">(source: Apollo, estimates)</span>']);
+    else if (p && p.found === false) rows.push(['Size and headcount', 'No company profile found for ' + esc(c.domain) + '.']);
+    if (!rows.length) return;
+    var box = el('div', 'card', '<h3 style="margin-top:0">About the company</h3>');
+    var tb = el('table', 'plain'); tb.innerHTML = rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('');
+    box.appendChild(tb); $('out').appendChild(box);
+    var un = $('unlock'); if (un) un.addEventListener('click', function (ev) { ev.preventDefault(); $('reg').hidden = false; $('rname').focus(); });
+  }
+  $('goLink').addEventListener('click', runLink);
+  $('url').addEventListener('keydown', function (e) { if (e.key === 'Enter') runLink(); });
+  $('reg').addEventListener('submit', function (e) {
+    e.preventDefault(); var err = $('rerr'); err.textContent = '';
+    var name = $('rname').value.trim(), email = $('remail').value.trim();
+    if (!name) { err.textContent = 'Please add your name.'; $('rname').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please check your email address.'; $('remail').focus(); return; }
+    $('goReg').disabled = true;
+    call({ action: 'register', name: name, email: email, updates: $('rnews').checked ? 'yes' : 'no', source: 'posting-check', website: $('website').value }).then(function (j) {
+      $('goReg').disabled = false;
+      if (!j || !j.ok) { err.textContent = (j && j.error) || 'That didn’t go through. Please try again.'; return; }
+      store('erToken', j.token); $('reg').hidden = true; quota(); runLink();
+    }).catch(function () { $('goReg').disabled = false; err.textContent = 'That didn’t go through. Please try again.'; });
+  });
+  quota();
+})();
+</script>
+</section>
+<section class="toolpanel" role="tabpanel" id="tp-resume" aria-labelledby="tb-resume" hidden>
+<div class="tphead"><h2>Canadian resume check</h2><a href="/tools/resume-check">Open on its own page →</a></div>
+<label for="resume" class="src">Your resume (copy all the text from your file)</label>
+<textarea id="resume" placeholder="Paste your full resume here…"></textarea>
+<p style="margin:12px 0"><button class="btn" id="goResume" type="button">Check my resume</button> <button class="btn ghost" id="clearResume" type="button">Clear</button></p>
+<div id="outResume" aria-live="polite"></div>
+</section>
+<section class="toolpanel" role="tabpanel" id="tp-letter" aria-labelledby="tb-letter" hidden>
+<div class="tphead"><h2>Cover letter check</h2><a href="/tools/cover-letter-check">Open on its own page →</a></div>
+<label for="company" class="src">Company name (optional)</label>
+<input id="company" type="text" autocomplete="off" style="font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:360px;box-sizing:border-box;margin:4px 0 12px">
+<label for="letter" class="src">Your cover letter</label>
+<textarea id="letter" placeholder="Paste your cover letter here…"></textarea>
+<p style="margin:12px 0"><button class="btn" id="goLetter" type="button">Check my letter</button> <button class="btn ghost" id="clearLetter" type="button">Clear</button></p>
+<div id="outLetter" aria-live="polite"></div>
+</section>
+<section class="toolpanel" role="tabpanel" id="tp-market" aria-labelledby="tb-market" hidden>
+<div class="tphead"><h2>Your job market</h2><a href="/tools/job-market">Open on its own page →</a></div>
+<div class="row" style="gap:12px;align-items:end">
+<label class="src" style="flex:1 1 200px">Province<br><select id="jmProv" style="width:100%;font:16px Inter,sans-serif;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option>Ontario</option><option>Quebec</option><option>British Columbia</option><option>Alberta</option><option>Manitoba</option><option>Saskatchewan</option><option>Nova Scotia</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Prince Edward Island</option></select></label>
+<label class="src" style="flex:1 1 200px">City<br><select id="jmCity" style="width:100%;font:16px Inter,sans-serif;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></select></label>
+<label class="src" style="flex:1 1 200px">What you studied<br><select id="jmField" style="width:100%;font:16px Inter,sans-serif;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="">Choose a field (optional)</option><option value="law">Law</option><option value="teaching">Teaching</option><option value="medicine">Medicine</option><option value="architecture">Architecture</option><option value="health-professions">Health professions</option><option value="business-marketing">Business and marketing</option><option value="engineering">Engineering</option><option value="computer-science">Computer science</option><option value="construction-trades">Construction trades</option></select></label>
 </div>
-<p class="note">More tools are coming as the pilot grows. Ideas or requests? Write to <a href="mailto:hello@evenrole.ca" rel="noopener">hello@evenrole.ca</a>.</p>
+<div id="jmOut" aria-live="polite"><noscript><p>This tool needs JavaScript. The same figures are in <a href="/guides/fields/" rel="noopener">our field pages</a>.</p></noscript></div>
+</section>
+<section class="toolpanel" role="tabpanel" id="tp-licence" aria-labelledby="tb-licence" hidden>
+<div class="tphead"><h2>Licence rules for your field</h2><a href="/guides/fields/">Open on its own page →</a></div>
+<div class="grid"><a class="card" href="/guides/fields/law"><b>Law</b><span>Licence needed for many roles · recent immigrants 14.6% unemployed, born in Canada 4.9%</span></a><a class="card" href="/guides/fields/teaching"><b>Teaching</b><span>Licence needed for many roles · recent immigrants 12.6% unemployed, born in Canada 3.0%</span></a><a class="card" href="/guides/fields/medicine"><b>Medicine</b><span>Licence needed for many roles · recent immigrants 9.0% unemployed, born in Canada 0.6%</span></a><a class="card" href="/guides/fields/architecture"><b>Architecture</b><span>Licence needed for many roles · recent immigrants 11.5% unemployed, born in Canada 4.2%</span></a><a class="card" href="/guides/fields/health-professions"><b>Health professions</b><span>Licence needed for many roles · recent immigrants 10.0% unemployed, born in Canada 4.5%</span></a><a class="card" href="/guides/fields/business-marketing"><b>Business and marketing</b><span>No licence needed for most jobs · recent immigrants 10.3% unemployed, born in Canada 5.9%</span></a><a class="card" href="/guides/fields/engineering"><b>Engineering</b><span>Licence needed for many roles · recent immigrants 7.9% unemployed, born in Canada 3.8%</span></a><a class="card" href="/guides/fields/computer-science"><b>Computer science</b><span>No licence needed for most jobs · recent immigrants 7.3% unemployed, born in Canada 5.8%</span></a><a class="card" href="/guides/fields/construction-trades"><b>Construction trades</b><span>Licence needed for many roles · recent immigrants 9.1% unemployed, born in Canada 8.1%</span></a></div><p class="src"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810044201" rel="noopener">Statistics Canada, Census 2021, Table 98-10-0442-01</a>. Licence notes are for Ontario.</p>
+</section>
+<p class="note">We list a tool here only once it works. Ideas or requests? Write to <a href="mailto:hello@evenrole.ca" rel="noopener">hello@evenrole.ca</a>.</p>
 <div class="cta"><h2>Want help with this in your own search?</h2><p>EvenRole is in a small pilot for newcomers to Canada. Join the waitlist and we’ll be in touch.</p><a class="btn" href="/waitlist">Get early access</a></div>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.toolpick [role=tab]'));
+  function show(id, focus) {
+    tabs.forEach(function (b) { var on = b.id === 'tb-' + id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; if (on && focus) b.focus(); });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(b.id.slice(3)); var p = document.getElementById('tp-' + b.id.slice(3)); if (innerWidth < 800) p.scrollIntoView({ block: 'start' }); });
+    b.addEventListener('keydown', function (e) { var k = e.key, n = k === 'ArrowRight' || k === 'ArrowDown' ? 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? -1 : 0; if (n) { e.preventDefault(); show(tabs[(i + n + tabs.length) % tabs.length].id.slice(3), true); } });
+  });
+  var h = location.hash.slice(1); if (document.getElementById('tb-' + h)) show(h);
+})();
+</script>
 </main>
 <footer class="gf"><div class="gi">
 <div><b>Product</b><a href="/how-it-works">How it works</a><a href="/compare">Compare</a><a href="/pilot-notes">Pilot notes</a><a href="/waitlist">Get early access</a></div>

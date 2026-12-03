@@ -87,3 +87,16 @@ input[type="url"], #reg input:not([type="checkbox"]) { font: 16px Inter, sans-se
 .myth .fact b.tag2 { color: var(--ok); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; display: block; margin-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .stat, .myth .fact { opacity: 1; transform: none; transition: none; } .myth .claim { background-size: 100% 2px; transition: none; } .bar .fill[data-grow], .chart .fill { transition: none; } }
 #outResume, #outLetter, #out, #jmOut { scroll-margin-top: 110px; }
+/* Free tools hub: a button per tool; the chosen tool opens below */
+.toolpick { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0 22px; }
+.toolpick button { height: auto; display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px; cursor: pointer; transition: transform .15s ease-out, border-color .15s, box-shadow .15s; }
+.toolpick button:hover { transform: translateY(-2px); border-color: var(--accent); }
+.toolpick button[aria-selected="true"] { border: 2px solid var(--even); padding: 15px 15px 13px; box-shadow: 0 8px 24px rgba(11,27,43,.10); }
+.toolpick .ti { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tint-ok); font-size: 18px; margin-bottom: 10px; }
+.toolpick button[aria-selected="true"] .ti { background: var(--even); }
+.toolpick b { display: block; font-family: 'Inter Tight', Inter, sans-serif; font-size: 17px; letter-spacing: -.01em; margin-bottom: 4px; }
+.toolpick .ts { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.toolpanel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px 18px; margin-bottom: 18px; scroll-margin-top: 110px; }
+.tphead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tphead h2 { margin: 0; } .tphead a { font-size: 14px; }
+@media (max-width: 560px) { .toolpick { grid-template-columns: 1fr 1fr; gap: 8px; } .toolpick .ts { display: none; } .toolpick button { padding: 12px; } .toolpick button[aria-selected="true"] { padding: 11px; } .toolpanel { padding: 16px; } }

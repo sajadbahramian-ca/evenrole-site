@@ -9,7 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=09700bd1">
+<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=08c02d88">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
 <script src="/site-tools.js?v=e380f6fa" defer></script>
 <style>
@@ -41,12 +41,12 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <p class="kicker">Free tool</p>
 <h1>Cover letter check</h1>
 <p class="lede">Paste your letter and, if you like, the company’s name. We check it against <a href="/guides/cover-letter" rel="noopener">our cover letter guide</a>. It runs in your browser: nothing is stored or sent anywhere.</p>
-<label for="company" class="src">Company name (optional)</label>
+<!--tool:letter--><label for="company" class="src">Company name (optional)</label>
 <input id="company" type="text" autocomplete="off" style="font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:360px;box-sizing:border-box;margin:4px 0 12px">
 <label for="letter" class="src">Your cover letter</label>
 <textarea id="letter" placeholder="Paste your cover letter here…"></textarea>
 <p style="margin:12px 0"><button class="btn" id="goLetter" type="button">Check my letter</button> <button class="btn ghost" id="clearLetter" type="button">Clear</button></p>
-<div id="outLetter" aria-live="polite"></div>
+<div id="outLetter" aria-live="polite"></div><!--/tool-->
 <h2>What it checks</h2>
 <ul>
 <li>Under 250 words, and an opening that isn’t “I am writing to…”.</li>
