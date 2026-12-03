@@ -430,17 +430,17 @@ html{scroll-behavior:smooth}
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px">
 <template data-for="rivals" data-as="r"><button type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}">{{r.name}}</button></template></div>
 <div class="glass" style="border-radius: 26px; overflow: hidden">
-<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 16px 24px; background: #FAFAFC; font-size: 13px; font-weight: 700; color: #5B6B78"><span>Feature</span><span style="color: #147A34">EvenRole</span><span><span data-bind="rivalName"></span></span></div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; background: #FAFAFC; font-size: 13px; font-weight: 700; color: #5B6B78"><span>Feature</span><span style="color: #147A34">EvenRole</span><span><span data-bind="rivalName"></span></span></div>
 <template data-for="rows" data-as="row">
-<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">{{row.f}}</b><span style="color: #147A34; font-weight: 600">{{row.us}}</span><span style="color: {{row.themColor}}">{{row.them}}</span></div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">{{row.f}}</b><span style="color: #147A34; font-weight: 600">{{row.us}}</span><span style="color: {{row.themColor}}">{{row.them}}</span></div>
 </template></div>
-<p style="font-size: 13px; color: #5B6B78; margin: 14px 0 0">From each vendor's pages and 2026 reviews, checked Oct–Nov 2026. "Not found" means it wasn't in what we checked, not that it can't exist.</p>
+<p style="font-size: 13px; color: #5B6B78; margin: 14px 0 0">From each vendor's pages and 2026 reviews, checked Oct–Dec 2026 (Simplify and Teal re-checked on their own pages, 3 Dec 2026). Jobright and AIApply show prices only after sign-up, so theirs come from reviews. "Not found" means it wasn't in what we checked, not that it can't exist.</p>
 </section>
 
 <section id="numbers" style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 110px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
-<div class="glass" style="border-radius: 26px; padding: 28px"><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em">1.6<span style="font-size: 28px"> min</span></div><div style="color: #5B6B78; font-size: 15px">per tailored application, measured in our pilot (34 timed, one user)</div></div>
-<div class="glass" style="border-radius: 26px; padding: 28px"><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em">38</div><div style="color: #5B6B78; font-size: 15px">applications sent automatically on the first full day. 31 more stopped to ask a human instead of guessing.</div></div>
+<div class="glass" style="border-radius: 26px; padding: 28px"><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: #5B6B78">Soon</div><div style="color: #5B6B78; font-size: 15px">Time per tailored application. We'll publish it once it's measured on real applications.</div></div>
+<div class="glass" style="border-radius: 26px; padding: 28px"><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em">31</div><div style="color: #5B6B78; font-size: 15px">times on our first full day the app stopped and asked instead of guessing. If an answer isn't in your profile, it waits for you.</div></div>
 <div class="glass" style="border-radius: 26px; padding: 28px"><div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: #5B6B78">Soon</div><div style="color: #5B6B78; font-size: 15px">Interview rate. We'll publish it with the number of applications behind it once there's enough data.</div></div>
 </div></section>
 
@@ -470,11 +470,11 @@ class Component extends DCLogic {
   renderVals() {
     const R = {
       AIApply: ['$29/mo + auto-apply credits', 'Yes', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found'],
-      Jobright: ['$39.99/mo', 'Partial', 'Not found', 'Not found', 'Not found', 'Yes', 'Not found'],
-      Simplify: ['About $39.99/mo (reported)', 'Autofill, you submit', 'Not found', 'Not found', 'Not found', 'Not found', 'Not found'],
+      Jobright: ['$39.99/mo (reported)', 'Partial', 'Not found', 'Not found', 'Not found', 'Yes', 'Not found'],
+      Simplify: ['$39.99/mo', 'Yes (Autopilot, no review step)', 'Not found', 'Partial (Gmail suggests updates)', 'Partial (AI follow-up drafts)', 'Partial (referral tool)', 'Not found'],
       Teal: ['$29/mo', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found', 'Not found']
     };
-    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes, in your Chrome'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Yes'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
+    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes, and it stops to ask when unsure'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Yes'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
     const r = this.state.rival; const them = R[r];
     const t = this.state.t; const fx = (v) => (v * t).toFixed(1);
     const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored, fact-checked and filled in your own Chrome. Anything uncertain waits for you.'], ['Reach out', 'The hiring manager, your connections for a referral, and events worth your evening.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
