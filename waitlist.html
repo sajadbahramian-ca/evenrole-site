@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head>
+<script>window.ER_PAGE_TYPE = 'signup'; window.dataLayer = window.dataLayer || []; dataLayer.push({ page_type: window.ER_PAGE_TYPE });</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NS6HDH2G"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
+<script src="/er-events.js?v=9f4e9eef" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join the waitlist · EvenRole</title>
 <meta name="description" content="Join the EvenRole pilot waitlist. Checked job matches and honest applications for newcomers to Canada.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -127,6 +129,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
   if (q.get('email')) f.email.value = q.get('email');
   var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function done(already) {
+    if (window.erTrack) erTrack('generate_lead', { tool: 'waitlist', result: already ? 'already_on_list' : 'joined', choice: f.updates.checked ? 'news_yes' : 'news_no', mode: document.getElementById('fieldSel').value ? 'field_given' : 'no_field' });
     f.hidden = true; document.getElementById('done').hidden = false;
     if (already) { document.getElementById('doneTitle').textContent = 'You’re already on the list.'; document.getElementById('doneText').textContent = 'No need to sign up again. We’ll email you when your spot opens.'; }
   }

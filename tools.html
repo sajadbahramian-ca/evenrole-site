@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-CA"><head>
+<script>window.ER_PAGE_TYPE = 'tools_hub'; window.dataLayer = window.dataLayer || []; dataLayer.push({ page_type: window.ER_PAGE_TYPE });</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NS6HDH2G"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
+<script src="/er-events.js?v=9f4e9eef" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free tools for newcomers job hunting in Canada · EvenRole</title>
 <meta name="description" content="Free tools for your job search in Canada: check a job posting for scams, check your resume and cover letter against Canadian norms, and see the job market by province, city and field.">
 <link rel="canonical" href="https://evenrole.ca/tools">
@@ -13,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=61d0cf05">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
-<script>window.ER_FIELDS = [{"slug":"law","name":"Law","imm":14.6,"born":4.9,"note":"This field is regulated in Ontario for many roles."},{"slug":"teaching","name":"Teaching","imm":12.6,"born":3,"note":"This field is regulated in Ontario for many roles."},{"slug":"medicine","name":"Medicine","imm":9,"born":0.6,"note":"This field is regulated in Ontario for many roles."},{"slug":"architecture","name":"Architecture","imm":11.5,"born":4.2,"note":"This field is regulated in Ontario for many roles."},{"slug":"health-professions","name":"Health professions","imm":10,"born":4.5,"note":"This field is regulated in Ontario for many roles."},{"slug":"business-marketing","name":"Business and marketing","imm":10.3,"born":5.9,"note":"Most jobs in this field don’t need a licence."},{"slug":"engineering","name":"Engineering","imm":7.9,"born":3.8,"note":"This field is regulated in Ontario for many roles."},{"slug":"computer-science","name":"Computer science","imm":7.3,"born":5.8,"note":"Most jobs in this field don’t need a licence."},{"slug":"construction-trades","name":"Construction trades","imm":9.1,"born":8.1,"note":"This field is regulated in Ontario for many roles."}];</script><script>window.ER_CHECK = "https://script.google.com/macros/s/AKfycbwfuQkc7cSTXCx0YrAhmMigvYumQrF5VFPQ5MZ-Fi7IY-UH0km4hrhyZPrIa-rd0RX2rg/exec";</script><script src="/site-tools.js?v=4d6137b6" defer></script>
+<script>window.ER_FIELDS = [{"slug":"law","name":"Law","imm":14.6,"born":4.9,"note":"This field is regulated in Ontario for many roles."},{"slug":"teaching","name":"Teaching","imm":12.6,"born":3,"note":"This field is regulated in Ontario for many roles."},{"slug":"medicine","name":"Medicine","imm":9,"born":0.6,"note":"This field is regulated in Ontario for many roles."},{"slug":"architecture","name":"Architecture","imm":11.5,"born":4.2,"note":"This field is regulated in Ontario for many roles."},{"slug":"health-professions","name":"Health professions","imm":10,"born":4.5,"note":"This field is regulated in Ontario for many roles."},{"slug":"business-marketing","name":"Business and marketing","imm":10.3,"born":5.9,"note":"Most jobs in this field don’t need a licence."},{"slug":"engineering","name":"Engineering","imm":7.9,"born":3.8,"note":"This field is regulated in Ontario for many roles."},{"slug":"computer-science","name":"Computer science","imm":7.3,"born":5.8,"note":"Most jobs in this field don’t need a licence."},{"slug":"construction-trades","name":"Construction trades","imm":9.1,"born":8.1,"note":"This field is regulated in Ontario for many roles."}];</script><script>window.ER_CHECK = "https://script.google.com/macros/s/AKfycbwfuQkc7cSTXCx0YrAhmMigvYumQrF5VFPQ5MZ-Fi7IY-UH0km4hrhyZPrIa-rd0RX2rg/exec";</script><script src="/site-tools.js?v=4eb1f960" defer></script>
 <style>
 header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;border-radius:0}footer.gf{margin-top:40px;font-size:inherit;color:inherit}
 .gh{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg,#F3F6F8) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line,rgba(11,27,43,.08));font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
@@ -119,10 +121,12 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
   // ---- Text mode
   function runText() {
     var txt = $('post').value, out = $('out'); out.innerHTML = '';
+    if (window.erTrack) erTrack('tool_run', { tool: 'posting_check', mode: 'text' });
     if (txt.trim().length < 40) { out.appendChild(el('p', 'src', 'Paste the full posting or message (at least a few sentences).')); return; }
     var hits = textFlags(txt, false), bad = hits.some(function (h) { return h.lvl === 'bad'; }), warn = hits.some(function (h) { return h.lvl === 'warn'; });
     out.appendChild(el('h2', '', bad ? 'Stop and verify before you reply' : warn ? 'A few things to check' : 'No common warning signs found'));
     hits.forEach(function (h) { out.appendChild(flag(h)); });
+    if (window.erTrack) erTrack('tool_result', { tool: 'posting_check', mode: 'text', result: bad ? 'stop' : warn ? 'check' : 'no_signs' });
     if (!hits.length) out.appendChild(flag({ lvl: 'ok', label: 'No flags found', t: 'Looks ordinary', d: 'We didn’t find the common warning signs. Still check the company’s official website and apply through it.' }));
   }
   $('go').addEventListener('click', runText);
@@ -148,15 +152,16 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
   function runLink() {
     var url = $('url').value.trim(), out = $('out'); out.innerHTML = ''; $('reg').hidden = true; lastUrl = url;
     if (!/^https?:\/\/\S+\.\S+/.test(url)) { out.appendChild(el('p', 'err', 'Paste the full link, starting with https://')); return; }
-    busy(true); if (window.ER_POST) ER_POST.start(out);
+    busy(true); if (window.ER_POST) ER_POST.start(out); if (window.erTrack) erTrack('tool_run', { tool: 'posting_check', mode: 'link' });
     call({ action: 'check', url: url, used: String(used()), token: store('erToken') || '' }).then(function (j) {
       busy(false); if (window.ER_POST) ER_POST.stop();
-      if (!j || j.ok === false) { out.appendChild(el('p', 'err', esc((j && j.error) || 'That didn’t work. Please try again.'))); return; }
-      if (j.needRegister) { $('reg').hidden = false; $('rname').focus(); quota(); return; }
-      if (j.blocked) { out.appendChild(flag({ lvl: 'info', t: 'We don’t read ' + j.blocked + ' pages', d: 'EvenRole never automates LinkedIn, Indeed or Glassdoor. Copy the job text from the page and paste it into “Paste the text”.' })); return; }
+      if (!j || j.ok === false) { if (window.erTrack) erTrack('tool_result', { tool: 'posting_check', mode: 'link', result: 'error' }); out.appendChild(el('p', 'err', esc((j && j.error) || 'That didn’t work. Please try again.'))); return; }
+      if (j.needRegister) { if (window.erTrack) erTrack('register_prompt', { tool: 'posting_check' }); $('reg').hidden = false; $('rname').focus(); quota(); return; }
+      if (j.blocked) { if (window.erTrack) erTrack('tool_result', { tool: 'posting_check', mode: 'link', result: 'blocked_site' }); out.appendChild(flag({ lvl: 'info', t: 'We don’t read ' + j.blocked + ' pages', d: 'EvenRole never automates LinkedIn, Indeed or Glassdoor. Copy the job text from the page and paste it into “Paste the text”.' })); return; }
       if (!j.registered) store('erLinkUsed', String(used() + 1));
       quota(); if (window.ER_POST) ER_POST.clean(j); render(j); if (window.ER_POST) ER_POST.after(j, $('out'));
-    }).catch(function () { busy(false); if (window.ER_POST) ER_POST.stop(); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
+      var vk = $('out').querySelector('.verdict .kicker'); if (window.erTrack) erTrack('tool_result', { tool: 'posting_check', mode: 'link', result: vk ? vk.textContent : 'shown' });
+    }).catch(function () { if (window.erTrack) erTrack('tool_result', { tool: 'posting_check', mode: 'link', result: 'unreachable' }); busy(false); if (window.ER_POST) ER_POST.stop(); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
   }
   function niceDate(d) { if (!d) return ''; var t = new Date(String(d).slice(0, 10) + 'T12:00:00Z'); if (isNaN(t)) return esc(d); var days = Math.floor((Date.now() - t) / 864e5); return t.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }) + (days >= 0 ? ' (' + (days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago') + ')' : ''); }
   function factsCard(j, url) {
@@ -247,7 +252,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
     call({ action: 'register', name: name, email: email, updates: $('rnews').checked ? 'yes' : 'no', source: 'posting-check', website: $('website').value }).then(function (j) {
       $('goReg').disabled = false;
       if (!j || !j.ok) { err.textContent = (j && j.error) || 'That didn’t go through. Please try again.'; return; }
-      store('erToken', j.token); $('reg').hidden = true; quota(); runLink();
+      if (window.erTrack) erTrack('sign_up', { tool: 'posting_check', mode: 'link_check_account', result: $('rnews').checked ? 'news_yes' : 'news_no' }); store('erToken', j.token); $('reg').hidden = true; quota(); runLink();
     }).catch(function () { $('goReg').disabled = false; err.textContent = 'That didn’t go through. Please try again.'; });
   });
   quota();

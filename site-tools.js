@@ -104,7 +104,7 @@
   }
   function wire(boxId, goId, clearId, outId, run, noun) {
     var go = $(goId); if (!go) return;
-    go.addEventListener('click', function () { var out = $(outId); out.innerHTML = verdict(run(), noun); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+    go.addEventListener('click', function () { var out = $(outId), r = run(); out.innerHTML = verdict(r, noun); if (window.erTrack) erTrack('tool_result', { tool: boxId === 'resume' ? 'resume_check' : 'letter_check', mode: META[boxId] ? 'file' : 'pasted', result: r.bad.length ? 'to_remove' : (r.warn.length ? 'to_improve' : 'ready'), choice: (r.bad.length + r.warn.length) + ' flags' }); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
     $(clearId).addEventListener('click', function () { META[boxId] = null; $(boxId).value = ''; $(outId).innerHTML = ''; var c = $('company'); if (c) c.value = ''; $(boxId).focus(); });
   }
   wire('resume', 'goResume', 'clearResume', 'outResume', function () { return checkResume($('resume').value, META.resume); }, 'resume');
@@ -176,13 +176,14 @@
     var st = wrap.querySelector('.st'), file = wrap.querySelector('input[type=file]');
     var say = function (msg, bad) { st.innerHTML = msg; st.style.color = bad ? 'var(--alert)' : ''; };
     var done = function (r, label) {
-      if (!r.text || r.text.replace(/\s/g, '').length < 40) { say('We couldn’t find text in ' + esc(label) + '. If it’s a scanned image, export it again from Word or Google Docs, or paste the text below.', true); return; }
-      box.value = r.text; META[boxId] = { pages: r.pages };
+      if (!r.text || r.text.replace(/\s/g, '').length < 40) { if (window.erTrack) erTrack('file_upload', { tool: noun, result: 'no_text' }); say('We couldn’t find text in ' + esc(label) + '. If it’s a scanned image, export it again from Word or Google Docs, or paste the text below.', true); return; }
+      box.value = r.text; META[boxId] = { pages: r.pages }; if (window.erTrack) erTrack('file_upload', { tool: noun, file_type: /\.(\w+)$/.test(label) ? RegExp.$1.toLowerCase() : 'link', result: 'read' });
       say('Read ' + esc(label) + (r.pages ? ' (' + r.pages + ' page' + (r.pages > 1 ? 's' : '') + ')' : '') + '. The text is below; your results follow.');
       $(goId).click();
     };
     var fail = function (e, label) {
       var m = e && e.message;
+      if (window.erTrack) erTrack('file_upload', { tool: noun, file_type: /\.(\w+)$/.test(label || '') ? RegExp.$1.toLowerCase() : '', result: m || 'error' });
       say(m === 'olddoc' ? 'That’s an older Word file (.doc). Save it as .docx or PDF and try again.' : m === 'big' ? 'That file is over 5 MB. Try a PDF or Word export of just your ' + noun + '.' : 'We couldn’t read ' + esc(label) + '. Try a PDF or Word (.docx) file, or paste the text below.', true);
     };
     var takeFile = function (f) {
@@ -200,7 +201,7 @@
         var u = url.value.trim();
         if (!/^https:\/\//i.test(u)) return say('Paste a full link starting with https://', true);
         if (/linkedin\.com/i.test(u)) return say('We never open LinkedIn pages. Download your resume as a PDF and upload it instead.', true);
-        btn.disabled = true; say('Opening the link…');
+        btn.disabled = true; say('Opening the link…'); if (window.erTrack) erTrack('doc_link', { tool: noun, result: 'tried' });
         fetch(window.ER_CHECK, { method: 'POST', body: new URLSearchParams({ action: 'doc', url: u }) }).then(function (r) { return r.json(); }).then(function (j) {
           btn.disabled = false;
           if (!j.ok) { var er = j.error || 'We couldn’t open that link.'; return say(esc(er) + (/download/i.test(er) ? '' : ' You can also download the file and upload it.'), true); }
