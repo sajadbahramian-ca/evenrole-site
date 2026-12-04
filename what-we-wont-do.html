@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=58f9850f">
+<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=026053fe">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://evenrole.ca/#org","name":"EvenRole","url":"https://evenrole.ca/","logo":{"@type":"ImageObject","url":"https://evenrole.ca/apple-touch-icon.png","width":180,"height":180},"email":"hello@evenrole.ca","slogan":"The role that’s even with you.","description":"A quality-first job search platform for newcomers to Canada, in a pilot.","areaServed":"CA"},{"@type":"WebSite","@id":"https://evenrole.ca/#website","url":"https://evenrole.ca/","name":"EvenRole","inLanguage":"en-CA","publisher":{"@id":"https://evenrole.ca/#org"}},{"@type":"WebPage","@id":"https://evenrole.ca/what-we-wont-do#page","url":"https://evenrole.ca/what-we-wont-do","name":"What EvenRole won’t do","description":"Our promises: no invented experience, no fees in the pilot, no automating LinkedIn, Indeed or Glassdoor, no guaranteed interviews, and no selling your data.","inLanguage":"en-CA","isPartOf":{"@id":"https://evenrole.ca/#website"},"publisher":{"@id":"https://evenrole.ca/#org"},"breadcrumb":{"@id":"https://evenrole.ca/what-we-wont-do#crumbs"}},{"@type":"BreadcrumbList","@id":"https://evenrole.ca/what-we-wont-do#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://evenrole.ca/"},{"@type":"ListItem","position":2,"name":"What EvenRole won’t do","item":"https://evenrole.ca/what-we-wont-do"}]}]}</script>
 <style>
@@ -42,7 +42,10 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 .crumbs a{color:inherit;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .answer{border-left:4px solid var(--brand,#30D158);background:var(--card,#fff);border-radius:12px;padding:14px 18px;margin:18px 0 22px;box-shadow:0 1px 2px rgba(11,27,43,.06)}
 .answer .kicker{margin:0 0 4px}.answer p{margin:0}.answer .src{margin-top:8px}
-.faq h3{font-size:17px;margin:18px 0 4px}.faq p{margin:0 0 8px}
+.faq h3{font-size:17px;margin:0;display:inline}.faqi{border:1px solid var(--line,#e3e8ee);border-radius:14px;background:var(--card,#fff);margin:8px 0;padding:0 16px}
+.faqi summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;position:relative}.faqi summary::-webkit-details-marker{display:none}
+.faqi summary::after{content:'+';position:absolute;right:0;top:10px;font:600 22px/1 Inter,sans-serif;color:var(--muted,#5b6470)}.faqi[open] summary::after{content:'–'}
+.faqi p{margin:0 0 14px;color:var(--ink)}
 </style>
 </head><body>
 <header class="gh"><div class="gi"><a class="gl" href="/" aria-label="EvenRole home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 46A36 36 0 0 1 86 46Z" fill="currentColor"/><path d="M13.5 54A36.5 36.5 0 0 0 86.5 54Z" fill="#30D158"/></svg>EvenRole</a>

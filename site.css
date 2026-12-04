@@ -194,3 +194,19 @@ textarea.drop { outline: 2px dashed var(--even); outline-offset: 2px; }
 .rbrec { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 16px; } .rbrec > b { font-size: 16px; } .rbhit:disabled { opacity: .5; cursor: default; }
 .rbdoc[contenteditable="true"] { outline: none; cursor: text; } .rbdoc[contenteditable="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--even) 45%, transparent), 0 6px 24px rgba(11,27,43,.08); }
 .rbf input[type="checkbox"], .rbdates input[type="checkbox"] { width: auto; padding: 0; } .rbdates .tick { margin-top: 6px; }
+/* resume editor: font, size, accent colour from the toolbar */
+.rbdoc { font-family: var(--rbfont, Calibri, Carlito, 'Segoe UI', Arial, sans-serif); font-size: var(--rbsize, 10.5pt); line-height: 1.4; }
+.rbdoc h1 { color: var(--rbaccent, #111); font-size: 1.75em; } .rbdoc h3 { color: var(--rbaccent, #111); border-bottom-color: var(--rbaccent, #444); font-size: 1.02em; } .rbdoc .hl { font-size: 1.08em; } .rbdoc .ct, .rbdoc .cx { font-size: .92em; }
+.rbtool { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 14px rgba(11,27,43,.08); }
+.rbtool select { font: 14px Inter, sans-serif; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.rbtool button { font: 600 14px Inter, sans-serif; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; } .rbtool button:hover { border-color: var(--even); }
+.rbsw { display: inline-flex; gap: 4px; } .rbsw button { min-width: 24px; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); } .rbsw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--even); }
+.rbsep { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
+.rbcolor { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font: 700 15px Inter, sans-serif; cursor: pointer; text-decoration: underline; text-decoration-color: #1f3864; text-decoration-thickness: 3px; } .rbcolor input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rbtool + .rbdoc { margin-top: 10px; }
+/* suggestion and search results: name on top, details below, never overlapping */
+.rbhit { display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 2px !important; height: auto !important; min-height: 0; line-height: 1.35; white-space: normal; text-align: left; }
+.rbhit b { font-size: 16px; } .rbhit small { display: block; }
+@media (max-width: 760px) { .rbtool { position: static; } }
+.rbdoc h1, .rbdoc h3, .rbdoc p, .rbdoc li, .rbdoc span, .rbdoc b { font-family: inherit; letter-spacing: 0; } .rbsrc { margin: 8px 0 14px; } .rbsrc pre { white-space: pre-wrap; max-height: 260px; overflow: auto; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }

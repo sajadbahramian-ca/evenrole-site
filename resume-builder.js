@@ -21,11 +21,12 @@
     have: {}, own: { skills: '', tools: '', certs: '' },
     jobs: [{ title: '', org: '', place: '', start: '', end: '', now: false, context: '', bullets: '' }],
     edu: [{ degree: '', school: '', place: '', year: '', assess: '' }], projects: [], other: '',
-    certs: {}, langs: [{ lang: 'English', level: 'Fluent' }], summary: '', summaryTouched: false, docHtml: '', docEdited: false, docBase: '' });
+    certs: {}, langs: [], summary: '', summaryTouched: false, docHtml: '', docEdited: false, docBase: '', style: { font: 'Calibri', size: 10.5, color: '#111111' } });
   let S;
   let saved = null; try { saved = JSON.parse(store(KEY) || 'null'); } catch (e) { saved = null; }
   S = Object.assign(blank(), saved || {});
   if (saved && saved.v !== 2) { S.v = 0; }
+  S.style = Object.assign({ font: 'Calibri', size: 10.5, color: '#111111' }, S.style || {});
   if (!Array.isArray(S.target.roles)) S.target.roles = S.target.role && S.target.role !== '_other' ? [S.target.role] : [];
   if (S.v !== 2) { S.v = 2; S.step = Math.min(S.step || 0, 1); S.projects = S.projects || []; S.other = S.other || ''; S.src = S.src || ''; }
   const save = () => store(KEY, JSON.stringify(S));
@@ -143,12 +144,13 @@
   const blankJob = () => ({ title: '', org: '', place: '', start: '', end: '', now: false, context: '', bullets: '' });
   const blankEdu = () => ({ degree: '', school: '', place: '', year: '', assess: '' });
   const blankProj = () => ({ name: '', org: '', dates: '', bullets: '' });
-  const listOf = (txt) => String(txt || '').split(/[,;\n•|·]+/).map((x) => x.replace(/^[\s\-*–·▪●]+/, '').trim()).filter((x) => x && x.length < 80);
+  function splitTop(str, sep) { const out = []; let depth = 0, cur = ''; for (const ch of String(str)) { if (ch === '(' || ch === '[') depth++; if ((ch === ')' || ch === ']') && depth) depth--; if (!depth && sep.test(ch)) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map((x) => x.trim()).filter(Boolean); }
+  const listOf = (txt) => splitTop(String(txt || ''), /[,;\n•|·]/).map((x) => x.replace(/^[\s\-*–·▪●]+/, '').trim()).filter((x) => x && x.length < 80);
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const uniq = (a) => a.filter((x, i) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
   const ownList = (k) => listOf(S.own[k]).map(cap);
   const realJobs = () => S.jobs.filter((j) => j.title.trim() || j.org.trim());
-  const profileText = () => [S.src, S.summary, S.own.skills, S.own.tools, S.own.certs, S.other,
+  const profileText = () => [String(S.src || '').replace(/\S+@\S+|\S*(linkedin|github|https?:|www\.)\S*/gi, ' '), S.summary, S.own.skills, S.own.tools, S.own.certs, S.other,
     ...S.jobs.map((j) => [j.title, j.org, j.bullets, j.context].join(' ')), ...S.projects.map((p) => [p.name, p.org, p.bullets].join(' ')),
     ...S.edu.map((e) => [e.degree, e.school].join(' '))].join('\n');
 
@@ -156,7 +158,7 @@
   let ptCache = null, ptKey = '';
   function inProfile(item) {
     const raw = profileText(); if (raw !== ptKey) { ptKey = raw; const n = ' ' + norm(raw) + ' '; ptCache = { n, c: n.replace(/ /g, '') }; }
-    const base = norm(item), cands = [base, norm(item.replace(/^MS /, '')), norm(item.replace(/\s*\(.*?\)\s*/g, ' '))];
+    const base = norm(item), cands = [base, norm(item.replace(/^MS /, '')), norm(item.replace(/\s*\(.*?\)\s*/g, ' ')), norm(item.replace(/\s+(certificate|certification|licen[cs]e|course|training)$/i, ''))].filter((c) => c.split(' ').length >= 2 || /^[a-z0-9]{2,6}$/.test(c) && /^[A-Z0-9]{2,6}$/.test(item.replace(/\s+(Certificate|Certification|Licen[cs]e|Course|Training)$/, '')) || c === base);
     const par = /\(([^)]+)\)/.exec(item); if (par && /^[A-Z0-9 .&-]{2,12}$/.test(par[1])) cands.push(norm(par[1]));
     if (cands.some((c) => c.length >= 2 && ptCache.n.includes(' ' + c + ' '))) return true;
     const compact = base.replace(/ /g, ''); return compact.length >= 6 && base.split(' ').length <= 3 && ptCache.c.includes(compact);
@@ -221,27 +223,36 @@
     if (mm) { const k = mm[1].normalize('NFD').replace(/[̀-ͯ]/g, ''); m = MONTHS[k.slice(0, 4)] || MONTHS[k.slice(0, 3)] || 0; } else if (nm && +nm[1] <= 12) m = +nm[1];
     return m ? y + '-' + String(m).padStart(2, '0') : y;
   }
-  const HEADS = [['summary', /^(professional )?(summary|profile|about( me)?|objective|career summary|profil|résumé professionnel|sommaire)$/],
-    ['exp', /^((professional|work|relevant|career) )?(experience|employment( history)?|work history|career history)|^expérience/],
-    ['edu', /^(education|academic|formation|études|scolarité)/],
-    ['tools', /^(technical skills|tools|software|technologies|tech stack|systems|outils|logiciels|computer skills)/],
-    ['certs', /^(certifications?|certificates?|licen[cs]es?|courses|training|professional development|accreditations?|certifications et)/],
-    ['skills', /^((core |key )?(skills|competencies|expertise|strengths|capabilities)|compétences|areas of expertise)/],
-    ['langs', /^(languages?|langues)/],
-    ['projects', /^(projects?|selected projects|projets)/],
-    ['other', /^(volunteer|volunteering|bénévolat|awards|honou?rs|achievements|interests|publications|affiliations|memberships|activities)/]];
+  const SFX = '(\\s*(&|and|et)\\s*[a-z ]{3,25})?$';
+  const HEADS = [['summary', new RegExp('^((professional|executive|career|personal) )?(summary|profile|about( me)?|objective|career objective|highlights|summary of qualifications|qualifications summary|profil|profil professionnel|resume professionnel|sommaire|objectif)$')],
+    ['exp', new RegExp('^([a-z]+ ){0,2}(experience|employment|employment history|work history|career history|experience professionnelle|experiences professionnelles)' + SFX)],
+    ['edu', new RegExp('^(education|academic background|academic qualifications|education and training|formation|formation academique|etudes|scolarite)' + SFX)],
+    ['tools', new RegExp('^(technical skills|tools|tools and technology|tools technology|software|technologies|tech stack|systems|outils|logiciels|computer skills|it skills|technical)' + SFX)],
+    ['certs', new RegExp('^(certifications?|certificates?|licen[cs]es?|licen[cs]es and certifications|courses|training|professional development|accreditations?|certifications et formations|tickets)' + SFX)],
+    ['skills', new RegExp('^((core |key |professional )?(skills|competencies|expertise|strengths|capabilities)|competences|competences cles|areas of expertise|skills summary)' + SFX)],
+    ['langs', new RegExp('^(languages?|langues|language skills)$')],
+    ['projects', new RegExp('^((selected |key |academic |personal )?projects?|projets)$')],
+    ['other', new RegExp('^(volunteer|volunteering|volunteer experience|community involvement|benevolat|awards|honou?rs|achievements|interests|publications|affiliations|memberships|activities|references)' + SFX)]];
   function parseResume(text) {
     const out = { me: {}, jobs: [], edu: [], projects: [], skills: [], tools: [], certs: [], langs: [], other: [], summary: '' };
-    const lines = String(text || '').replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+/g, ' ').trim());
+    let lines = String(text || '').replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+/g, ' ').trim())
+      .filter((l) => !/^\d{1,2}\/\d{1,2}\/\d{2,4},?\s+\d{1,2}:\d{2}/.test(l) && !/(localhost|127\.0\.0\.1|file:\/\/|^https?:\/\/\S+\s+\d+\/\d+$)/i.test(l) && !/^(page \d+( of \d+)?|\d+\s*\/\s*\d+|-\s*\d+\s*-)$/i.test(l) && !/^(portfolio|website)\s*[↗→]?$/i.test(l));
+    // a date range broken over two lines ("Dec 2020 – Sep" / "2022", "Jun 2016 –" / "Aug 2019")
+    for (let i = 0; i < lines.length - 1; i++) {
+      const a = lines[i], b = lines[i + 1];
+      if ((/(?:19|20)\d{2}\s*(?:-|–|—|to)\s*$/i.test(a) && /^((?:[A-Za-zéû]{3,9}\.?\s*)?(?:19|20)\d{2}|present|current|now)\b/i.test(b)) || (new RegExp('(?:-|–|—|to)\\s*' + MON_RE + '$', 'i').test(a) && /^(19|20)\d{2}\b/.test(b))) { lines[i] = a + ' ' + b; lines.splice(i + 1, 1); }
+    }
     const all = lines.join('\n');
     out.me.email = (/[\w.+-]+@[\w-]+\.[\w.-]{2,}/.exec(all) || [''])[0];
     out.me.phone = (/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.exec(all) || [''])[0];
     out.me.linkedin = (/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[\w%-]+\/?/i.exec(all) || [''])[0];
-    const web = /(?:https?:\/\/)?(?:www\.)?\b[a-z0-9-]+\.(?:com|ca|io|net|org|me|design|art)(?:\/[\w/-]*)?/i.exec(lines.slice(0, 8).join(' ').replace(out.me.email, '').replace(/\S*linkedin\S*/gi, ''));
+    const web = /(?:https?:\/\/)?(?:www\.)?\b[a-z0-9-]+\.(?:com|ca|io|net|org|me|design|art)(?:\/[\w/-]*)?/i.exec(lines.slice(0, 8).join(' ').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '').replace(/\S*linkedin\S*/gi, ''));
     if (web) out.me.web = web[0];
-    for (const l of lines.slice(0, 10)) { const m = new RegExp('([A-Z][A-Za-zÀ-ÿ .\'-]{1,30}),\\s*' + PROV_RE.source).exec(l); if (m) { out.me.city = m[1].trim(); const p = PROV.find(([c, n]) => c === m[2] || n === m[2] || (m[2] === 'Québec' && c === 'QC') || (m[2] === 'PEI' && c === 'PE') || (/^Newfoundland/.test(m[2]) && c === 'NL')); if (p) out.me.prov = p[0]; break; } }
-    const first = lines.find((l) => l && !/[@\d]|linkedin|http/i.test(l) && l.split(' ').length <= 5 && l.length < 45);
-    if (first && /^[A-ZÀ-Ý]/.test(first)) { const nm = first.replace(/\s*\|.*$/, ''); out.me.name = nm === nm.toUpperCase() ? nm.toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g, (m0, a, b) => a + b.toUpperCase()) : nm; }
+    for (const l of lines.slice(0, 12).concat(lines.slice(-4))) { const m = new RegExp('([A-Z][A-Za-zÀ-ÿ.\'-]+(?: [A-Z][A-Za-zÀ-ÿ.\'-]+){0,2}),?\\s*\\(?' + PROV_RE.source + '\\)?').exec(l.replace(/^.*\b(?:in|à)\s+(?=[A-Z])/, '')); if (m) { out.me.city = m[1].trim(); const p = PROV.find(([c, n]) => c === m[2] || n === m[2] || ((m[2] === 'Québec' || m[2] === 'Quebec') && c === 'QC') || (m[2] === 'PEI' && c === 'PE') || (/^Newfoundland/.test(m[2]) && c === 'NL')); if (p) out.me.prov = p[0]; break; } }
+    const first = lines.find((l) => l && !/[@\d]|linkedin|http|^(my name|i am|i came|curriculum|resume|cv)\b/i.test(l) && l.split(' ').length <= 5 && l.length < 45 && !HEADS.some(([, re]) => re.test(norm(l))));
+    const named = /\b(?:my name is|je m’appelle|je m'appelle)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]+(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'-]+){0,3})/i.exec(all);
+    if (named) out.me.name = named[1];
+    else if (first && /^[A-Za-zÀ-ÿ]/.test(first)) { const nm = first.replace(/\s*[|,].*$/, ''); out.me.name = nm === nm.toUpperCase() || /(^|\s)[a-zà-ÿ]/.test(nm) ? nm.toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g, (m0, a, b) => a + b.toUpperCase()) : nm; }
     // sections
     let sec = 'top'; const buckets = { top: [] };
     const INLINE = [['tools', /^(software|tools|technical skills|technologies|tech stack|computer skills|logiciels|outils)\s*:\s*(.+)$/i], ['skills', /^(skills|core skills|key skills|competencies|compétences)\s*:\s*(.+)$/i], ['langs', /^(languages?|langues)\s*:\s*(.+)$/i], ['certs', /^(certifications?|certificates?|licen[cs]es?)\s*:\s*(.+)$/i]];
@@ -257,33 +268,51 @@
     // experience entries: a line with a date range starts an entry
     const entries = (ls, mk) => {
       const res = []; let cur = null, pending = [], gap = true;
-      const headerish = (l) => !isBullet(l) && l.length < 75 && !/[.;]$/.test(l) && !/\d+%|\$\d/.test(l);
+      const headerish = (l) => !isBullet(l) && l.length < 95 && !/[.;]$/.test(l) && !/\d+%|\$\d|\b\d{2,}\b(?! ?[–-])/.test(l.replace(DATE_RE, ''));
+      const ends = (t) => /[.!?]["”’)]?$/.test(t);
       ls.forEach((l) => {
         if (!l) { gap = true; return; }
-        const d = DATE_RE.exec(l);
+        let d = DATE_RE.exec(l);
+        if (!d && mk.single && !isBullet(l)) { const y1 = new RegExp('[,–—\\-(\\s]\\s*((?:' + MON_RE + '\\s*)?(?:19|20)\\d{2})\\)?$', 'i').exec(l); if (y1) d = [y1[0], y1[1], '']; }
         if (d && !isBullet(l)) {
-          const rest = l.replace(d[0], '').replace(/[|,–—\-()\s]+$/g, '').replace(/^[|,–—\-\s]+/, '').trim();
+          const rest = l.replace(d[0], '').replace(/\(\s*\)/g, '').replace(/[|,–—\-(\s]+$/g, '').replace(/^[|,–—\-\s]+/, '').trim();
           let head = pending.splice(0);
           if (!head.length && cur) { // header lines sat at the end of the previous entry
             while (cur.bullets.length && head.length < 2 && cur._hdr.length && cur._hdr[cur._hdr.length - 1] === cur.bullets.length - 1) { head.unshift(cur.bullets.pop()); cur._hdr.pop(); }
           }
           if (rest) head = [rest].concat(head);
-          cur = mk(head, toMonth(d[1]), toMonth(d[2])); cur._hdr = []; res.push(cur); gap = false; return;
+          cur = mk(head, toMonth(d[1]), d[2] ? toMonth(d[2]) : ''); cur._hdr = []; res.push(cur); gap = false; return;
         }
         if (!cur || (gap && headerish(l) && pending.length < 3 && res.length && cur.bullets.length)) {
           if (!cur || gap || pending.length) { if (headerish(l)) { pending.push(l); return; } }
         }
         if (pending.length) { if (cur) pending.forEach((x) => cur.bullets.push(x)); pending = []; }
         if (!cur) return;
+        const last = cur.bullets[cur.bullets.length - 1];
+        // a wrapped line: no bullet mark, and the line before didn't end a sentence
+        const lower = /^[a-zà-ÿ0-9(&]/.test(l), joiner = /[,&:\-–(]$|\b(and|or|of|the|to|by|for|in|with|a|an|at|from|on|et|de|des|du|la|le|les|pour)$/i.test(last || '');
+        if (last !== undefined && !isBullet(l) && !ends(last) && (cur._marked ? lower : (lower || joiner || !/^[A-ZÀ-Ý][^,]{0,40}$/.test(l))) && !(/\s[|—]\s/.test(l) && !lower) && !(last.length < 50 && l.length < 70 && /^[A-ZÀ-Ý]/.test(l) && !joiner)) {
+          const merged = last + ' ' + l; cur.bullets[cur.bullets.length - 1] = merged; gap = false;
+          if (ends(merged) || merged.length > 170) cur._hdr = cur._hdr.filter((ix) => ix !== cur.bullets.length - 1);
+          return;
+        }
+        if (isBullet(l)) cur._marked = true;
         cur.bullets.push(clean(l)); if (headerish(l)) cur._hdr.push(cur.bullets.length - 1); else cur._hdr = [];
         gap = false;
       });
       return res;
     };
     const splitHead = (head) => {
+      head = head.map((h) => h.replace(/\(\s*$/, '').trim());
       let parts = head.join(' | ').split(/\s*(?:\||·|—|–| - | at | chez )\s*/).map((x) => x.trim()).filter(Boolean);
-      if (parts.length === 2 && /,/.test(parts[1])) { const c = parts[1].split(/,\s*/); parts = [parts[0], c[0], c.slice(1).join(', ')]; }
-      if (parts.length === 1) { const c = parts[0].split(/,\s*/); parts = c.length >= 4 ? [c[0], c[1], c.slice(2).join(', ')] : c.length === 3 && !PROV_RE.test(c[2]) && !/^[A-Z][a-z]+$/.test(c[2]) ? c : c.length === 3 ? [c[0], c[1], c[2]] : c; }
+      if (parts.length === 2 && /,/.test(parts[1])) { const c = splitTop(parts[1], /,/); parts = [parts[0], c[0], c.slice(1).join(', ')]; }
+      if (parts.length === 1 && splitTop(parts[0], /,/).length >= 3) {
+        const c = splitTop(parts[0], /,/), placeLike = (x) => PROV_RE.test(x) || /^[A-ZÀ-Ý][\wÀ-ÿ.'-]*(?: [A-ZÀ-Ý][\wÀ-ÿ.'-]*){0,2}$/.test(x);
+        let k = c.length; if (placeLike(c[k - 1])) { k--; if (k > 2 && placeLike(c[k - 1]) && c[k - 1].split(' ').length <= 2 && !/\b(inc|ltd|llc|corp|group|bank|university|college|hospital|company)\b/i.test(c[k - 1])) k--; }
+        if (k < 2) k = 2;
+        return [c.slice(0, k - 1).join(', '), c[k - 1], c.slice(k).join(', ')].filter((x, i) => i < 2 || x);
+      }
+      if (parts.length === 1) { const c = splitTop(parts[0], /,/); parts = c.length >= 4 ? [c[0], c[1], c.slice(2).join(', ')] : c.length === 3 && !PROV_RE.test(c[2]) && !/^[A-Z][a-z]+$/.test(c[2]) ? c : c.length === 3 ? [c[0], c[1], c[2]] : c; }
       return parts;
     };
     const jobs = entries(buckets.exp || [], (head, s, e) => {
@@ -291,15 +320,17 @@
       const rest = p.filter((x) => x !== place);
       return { title: rest[0] || '', org: rest[1] || '', place, start: s === 'now' ? '' : s, end: e === 'now' ? '' : e, now: e === 'now', context: '', bullets: [] };
     });
-    out.jobs = jobs.map((j) => { delete j._hdr; j.bullets = j.bullets.join('\n'); return j; });
+    const breaks = [];
+    out.jobs = jobs.map((j) => { delete j._hdr; j.bullets = j.bullets.join('\n'); return j; }).filter((j) => { if (/^(career break|parental leave|family (care|leave)|caregiving|sabbatical|congé)/i.test(j.title)) { breaks.push(j.title + (j.start ? ', ' + [fmtMonth(j.start), j.now ? 'Present' : fmtMonth(j.end)].filter(Boolean).join(' – ') : '')); return false; } return true; });
     // education: group by degree words or years
     const DEG = /\b(bachelor|master|m\.?sc|b\.?sc|b\.?a\.?|m\.?a\.?|mba|ph\.?d|doctorate|diploma|certificate|associate|b\.?eng|m\.?eng|b\.?com|licence|maîtrise|baccalauréat|diplôme|dess|dec|degree)\b/i;
     let e = null;
-    (buckets.edu || []).forEach((l) => {
+    (buckets.edu || []).forEach((l0) => { let l = l0; const exp1 = new RegExp('\\b(expected|anticipated|prévu)\\s*((?:' + MON_RE + '\\s*)?(?:19|20)\\d{2})', 'i').exec(l); if (exp1) l = l.replace(exp1[0], '').replace(/[\s—–-]+$/, '');
       if (!l) return; const yr = (/(19|20)\d{2}(?!.*(19|20)\d{2})/.exec(l) || [])[0] || '';
       const txt = clean(l.replace(DATE_RE, '').replace(/(19|20)\d{2}/g, '')).replace(/[|,–—\-\s]+$/, '');
-      if (/\b(WES|ICAS|IQAS|ICES|comparative education|credential assessment|équivalen|assessed as)/i.test(l)) { if (e) e.assess = clean(l); return; }
+      if (/\b(WES|ICAS|IQAS|ICES|NNAS|comparative education|credential assessment|équivalen|assessed as|advisory report)/i.test(l)) { if (e) e.assess = clean(l); return; }
       if (DEG.test(l) || !e) { e = { degree: '', school: '', place: '', year: yr, assess: '' }; out.edu.push(e); }
+      if (exp1) e.year = 'Expected ' + exp1[2];
       if (yr && !e.year) e.year = yr;
       const SCH = /univers|college|collège|institute|school|école|polytechn|academy|cégep|faculty|faculté/i;
       txt.split(/\s*(?:\||·|—|–| - |,)\s*/).filter(Boolean).forEach((part) => {
@@ -310,14 +341,19 @@
         else e.degree = part;
       });
     });
-    out.projects = entries(buckets.projects || [], (head, s, e2) => ({ name: splitHead(head)[0] || '', org: splitHead(head)[1] || '', dates: [s, e2].filter(Boolean).map((v) => v === 'now' ? 'Present' : fmtMonth(v)).join(' – '), bullets: [] })).map((p) => { delete p._hdr; p.bullets = p.bullets.join('\n'); return p; });
+    const mkProj = (head, s, e2) => ({ name: splitHead(head)[0] || '', org: splitHead(head)[1] || '', dates: [s, e2].filter(Boolean).map((v) => v === 'now' ? 'Present' : fmtMonth(v)).join(' – '), bullets: [] }); mkProj.single = true;
+    out.projects = entries(buckets.projects || [], mkProj).map((p) => { delete p._hdr; p.bullets = p.bullets.join('\n'); return p; });
     if (!out.projects.length && (buckets.projects || []).length) out.projects = [{ name: '', org: '', dates: '', bullets: (buckets.projects || []).map(clean).filter(Boolean).join('\n') }];
-    const listSec = (k) => (buckets[k] || []).flatMap((l) => listOf(clean(l.replace(/^[^:]{2,30}:\s*/, (m0) => /skills|tools|software|languages|platforms/i.test(m0) ? '' : m0))));
+    // a list section: one item per line, or items separated by commas or dots across wrapped lines
+    const listSec = (k) => { const ls = (buckets[k] || []).map((l) => clean(l.replace(/^[^:]{2,30}:\s*/, (m0) => /skills|tools|software|languages|platforms|frameworks|cloud|devops|databases|logiciels|outils/i.test(m0) ? '' : m0))).filter(Boolean); const all1 = ls.join(''), hasSep = /[·,|;•]/.test(all1), dots = /[·|•]/.test(all1); const joined = !hasSep ? ls.join('\n') : ls.reduce((acc, l) => !acc ? l : acc + (dots || /[·,|;•&]\s*$/.test(acc) || /^[a-z(&]/.test(l) ? ' ' : ', ') + l, '').replace(/\s+([·,|;])/g, '$1'); return listOf(joined.replace(/&\s+(?=[A-Z])/g, '& ')); };
+    const PROG = /^(python|java|javascript|typescript|sql|c\+\+|c#|c|go|golang|rust|ruby|php|kotlin|swift|r|scala|html|css|bash|matlab|dart|perl|vba)$/i;
+    if (buckets.langs && listSec('langs').some((x) => PROG.test(x.replace(/\s*\(.*$/, '')))) { buckets.tools = (buckets.tools || []).concat(buckets.langs.filter((l) => listOf(l).some((x) => PROG.test(x)))); buckets.langs = buckets.langs.filter((l) => !listOf(l).some((x) => PROG.test(x))); }
     out.skills = listSec('skills'); out.tools = listSec('tools'); out.certs = (buckets.certs || []).map(clean).filter(Boolean);
-    out.langs = listSec('langs').map((x) => { const m = /^([A-Za-zÀ-ÿ]+)\s*[(:\-–]?\s*([A-Za-zÀ-ÿ ]+)?\)?$/.exec(x); const lvl = m && m[2] ? m[2].trim() : ''; const L = LEVELS.find((v) => new RegExp(v, 'i').test(lvl)) || (/mother|native|maternelle/i.test(lvl) ? 'Native' : /bilingual|fluent|courant/i.test(lvl) ? 'Fluent' : /advanced|professional/i.test(lvl) ? 'Professional' : /intermediate|interm/i.test(lvl) ? 'Intermediate' : lvl ? 'Basic' : 'Fluent'); return { lang: m ? cap(m[1]) : x, level: L }; }).filter((l) => l.lang.length < 25);
-    out.other = (buckets.other || []).map(clean).filter(Boolean);
+    out.langs = listSec('langs').map((x) => { const m = /^([A-Za-zÀ-ÿ]+)\s*[(:\-–]?\s*([A-Za-zÀ-ÿ ’']+)?\)?$/.exec(x); const lvl = m && m[2] ? m[2].trim() : ''; const L = /mother|native|maternelle|first language/i.test(lvl) ? 'Native' : /bilingual|fluent|courant|bilingue/i.test(lvl) ? 'Fluent' : /advanced|professional|avancé|professionnel/i.test(lvl) ? 'Professional' : /intermediate|interm|good|moyen/i.test(lvl) ? 'Intermediate' : /basic|beginner|débutant|notions|elementary/i.test(lvl) ? 'Basic' : ''; const FR = { francais: 'French', français: 'French', anglais: 'English', arabe: 'Arabic', espagnol: 'Spanish', allemand: 'German', italien: 'Italian', portugais: 'Portuguese', chinois: 'Chinese', mandarin: 'Mandarin', russe: 'Russian', persan: 'Persian', farsi: 'Farsi', creole: 'Creole', créole: 'Creole', wolof: 'Wolof' }; const nm0 = m ? m[1] : x; return { lang: FR[nm0.toLowerCase()] || cap(nm0), level: L }; }).filter((l) => l.lang.length < 25 && !PROG.test(l.lang));
+    out.other = (buckets.other || []).map(clean).filter(Boolean).concat(breaks);
     out.summary = (buckets.summary || []).map(clean).join(' ').trim();
     // free notes with no headings: keep them, and let the dictionary step find tools and certificates
+    if (!out.langs.length) { const sp = /\b(?:i speak|speak|languages?:|je parle)\s+([^.\n]+)/i.exec(all); if (sp) out.langs = sp[1].split(/,|\band\b|\bet\b/).map((x) => x.trim()).map((x) => { const m = /^([A-Z][a-zà-ÿ]+)\s*(?:\(([^)]+)\))?/.exec(x); return m ? { lang: m[1], level: m[2] && /interm/i.test(m[2]) ? 'Intermediate' : m[2] && /fluent/i.test(m[2]) ? 'Fluent' : m[2] && /native/i.test(m[2]) ? 'Native' : m[2] && /basic/i.test(m[2]) ? 'Basic' : '' } : null; }).filter(Boolean); }
     if (!jobs.length && !out.edu.length && !out.skills.length && !out.tools.length) out.notesOnly = true;
     return out;
   }
@@ -462,6 +498,7 @@ ${field(id('b'), 'What you did and achieved (one per line)', j.bullets, { wide: 
   function stepProfile() {
     const found = foundInText(), certs = certNames();
     return `<h2>Your profile</h2><p class="src">This is everything your resume can draw on. Check what we read, fix it, and add what’s missing. Canadian resumes leave out your photo, date of birth, marital status, nationality and SIN, so we don’t ask for them.</p>
+${S.src.trim() ? `<details class="rbsrc"><summary>Show the text you gave us</summary><p class="src">For reference while you check the boxes. Copy anything we missed into the right box.</p><pre>${esc(S.src)}</pre></details>` : ''}
 <h3>Contact</h3><div class="rbgrid">${field('rbName', 'Full name', S.me.name, { ac: 'name' })}${field('rbEmail', 'Email', S.me.email, { type: 'email', ac: 'email' })}${field('rbPhone', 'Phone', S.me.phone, { type: 'tel', ac: 'tel', opt: true })}${field('rbCity', 'City', S.me.city, { ac: 'address-level2', ph: 'Toronto' })}
 <label class="rbf"><span>Province</span><select id="rbProv">${PROV.map(([c, n]) => `<option value="${c}"${S.me.prov === c ? ' selected' : ''}>${n}</option>`).join('')}</select><small>Used for licence rules in step 4.</small></label>
 ${field('rbLinkedin', 'LinkedIn profile', S.me.linkedin, { opt: true, ph: 'linkedin.com/in/yourname' })}${field('rbWeb', 'Portfolio or website', S.me.web, { opt: true })}</div>
@@ -487,8 +524,10 @@ ${profileCheck()}`;
     const bs = js.flatMap((j) => bulletsOf(j.bullets)), num = bs.filter((b) => /\d/.test(b)).length;
     if (bs.length >= 4 && num / bs.length < 0.3) t.push(num + ' of ' + bs.length + ' lines show a number');
     if (!S.edu.some((e) => e.degree.trim() || e.school.trim())) t.push('no education yet');
+    const starts = js.map((j) => toN(j.start)).filter((v) => v != null), now = new Date().getFullYear() * 12;
+    if (starts.length && (now - Math.min(...starts)) / 12 > 16) t.push('your experience goes back more than 15 years: Canadian resumes usually show the last 10 to 15 years in detail, with older roles in a line or left off');
     if (!listOf(S.own.skills).length && !listOf(S.own.tools).length) t.push('no skills or tools yet (you can also pick them in step 4)');
-    return t.length ? `<div class="flag warn"><span class="ic">!</span><div><b class="lbl">Still missing</b><p>${esc(cap(t.join('; ')))}.</p></div></div>` : '<div class="flag ok"><span class="ic">✓</span><div><b class="lbl">Profile looks complete</b><p>Next, pick the jobs you’re aiming for.</p></div></div>';
+    return t.length ? `<div class="flag warn"><span class="ic">!</span><div><b class="lbl">Worth checking</b><p>${esc(cap(t.join('; ')))}.</p></div></div>` : '<div class="flag ok"><span class="ic">✓</span><div><b class="lbl">Profile looks complete</b><p>Next, pick the jobs you’re aiming for.</p></div></div>';
   }
   function lintBox(kind, i) {
     const o = kind === 'proj' ? S.projects[i] : S.jobs[i], out = document.getElementById((kind === 'proj' ? 'p' : 'j') + 'l' + i); if (!out || !o) return;
@@ -518,17 +557,27 @@ ${profileCheck()}`;
   }
 
   // Step 3: targets, with recommendations from the profile
+  const STOPW = new Set(['and', 'of', 'the', 'senior', 'junior', 'jr', 'sr', 'lead', 'head', 'i', 'ii', 'iii', 'chief', 'principal', 'assistant', 'associate', 'staff', '&', 'de', 'des', 'et', 'en', 'la', 'le', 'du', 'contract', 'temporary', 'part', 'time', 'full', 'intern', 'interim']);
+  const toks = (t) => norm(t).replace(/[/,&()|-]+/g, ' ').split(' ').filter((w) => w && !STOPW.has(w));
+  // How well one of the person's titles fits a job (its name or the titles people use for it): 1 = every word of that title is there.
+  function titleFit(title, r) {
+    const tt = new Set(toks(title)); if (!tt.size) return 0;
+    return [r.n].concat((ALIASES[r.n] || '').split(',')).reduce((best, nm) => { const nt = norm(nm).replace(/[/,&()|-]+/g, ' ').split(' ').filter((w) => w && !/^(and|of|the|de|des|et|en|la|le|du|a|l)$/.test(w)); if (!nt.length) return best; const hit = nt.filter((w) => tt.has(w)).length; return Math.max(best, hit / nt.length * (hit >= 2 || nt.length === 1 ? 1 : 0.6)); }, 0);
+  }
+  const GENERIC = /^(first aid.*|cpr.*|whmis.*|workplace hazardous.*|.*class 5.*|emergency child care first aid and cpr|cloud|development|testing|strategy|marketing|communications|construction|leadership|analytical|troubleshooting|internet|networks|servers|accounting|advertising|e-commerce|spreadsheet|linkedin|social media|technical support|human resources|retail store|customs services|expedition|financial statements|contracts|invoices|correspondence|reports and records)$/i;
   function recommend() {
     if (!DATA) return [];
-    const titles = realJobs().map((j) => j.title).filter(Boolean);
+    const titles = realJobs().map((j) => j.title).filter(Boolean).concat(S.target.other ? [S.target.other] : []);
     return DATA.roles.map((r) => {
       let sc = 0; const why = [];
-      titles.forEach((t) => { const hit = findRoles(t).find((x) => x.r.n === r.n); if (hit) { sc += hit.sc >= 80 ? 60 : 30; if (why.length < 1) why.push('your title “' + t + '”'); } });
+      let bestT = 0, bestTitle = '';
+      titles.forEach((t, i) => { const f = titleFit(t, r) * (i === 0 ? 1 : 0.8); if (f > bestT) { bestT = f; bestTitle = t; } });
+      if (bestT >= 0.5) { sc += Math.round(bestT * 60); why.push('your title “' + bestTitle + '”'); }
       let n = 0; const items = [];
-      ['tools', 'certs', 'spec'].forEach((cat) => (r[cat] || []).forEach(([it, c]) => { if (OFFICE.test(it)) return; if (inProfile(it)) { n += c / r.N; items.push(it); } }));
-      if (items.length) { sc += Math.min(40, n * 40 + items.length * 4); why.push(items.length + ' of what its postings ask for (' + items.slice(0, 3).join(', ') + ')'); }
+      ['tools', 'certs', 'spec'].forEach((cat) => (r[cat] || []).forEach(([it, c]) => { if (OFFICE.test(it) || GENERIC.test(it)) return; if (inProfile(it)) { n += c / r.N; items.push(it); } }));
+      if (items.length) { sc += Math.min(35, n * 35 + items.length * 3); why.push(items.length + ' of what its postings ask for (' + items.slice(0, 3).join(', ') + ')'); }
       return { r, sc, why };
-    }).filter((x) => x.sc >= 12 && S.target.roles.indexOf(x.r.n) < 0).sort((a, b) => b.sc - a.sc).slice(0, 5);
+    }).filter((x) => (x.why.length > 1 || /title/.test(x.why[0] || '') ? x.sc >= 14 : x.sc >= 22) && S.target.roles.indexOf(x.r.n) < 0).sort((a, b) => b.sc - a.sc).slice(0, 5);
   }
   function stepTarget() {
     const rec = recommend();
@@ -665,9 +714,22 @@ ${stale ? `<div class="flag info"><span class="ic">i</span><div><b class="lbl">Y
 <div class="rbactions"><button type="button" class="btn" id="rbDocx">Download Word (.docx)</button><button type="button" class="btn ghost" id="rbPdf">Save as PDF</button><button type="button" class="btn ghost" id="rbTxt">Plain text (.txt)</button>${S.docEdited && !stale ? '<button type="button" class="linkbtn" id="rbRebuild">Undo my edits</button>' : ''}</div>
 <p class="src" id="rbQuota">${esc(note)}</p>
 ${regForm()}
-<div class="rbdoc" id="rbDoc" contenteditable="true" spellcheck="true" lang="en-CA" aria-label="Your resume, editable">${S.docHtml}</div>
+<div class="rbtool" role="toolbar" aria-label="Formatting">
+<label><span class="sr">Font</span><select id="rbFont" title="Font">${FONTS.map(([f]) => `<option${S.style.font === f ? ' selected' : ''}>${f}</option>`).join('')}</select></label>
+<label><span class="sr">Size</span><select id="rbSize" title="Text size">${[10, 10.5, 11, 11.5, 12].map((z) => `<option value="${z}"${+S.style.size === z ? ' selected' : ''}>${z} pt</option>`).join('')}</select></label>
+<span class="rbsw" role="group" aria-label="Name and heading colour">${ACCENTS.map(([c, n]) => `<button type="button" data-accent="${c}" title="${n}" aria-label="${n}" aria-pressed="${S.style.color === c}" style="background:${c}"></button>`).join('')}</span>
+<span class="rbsep"></span>
+<button type="button" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button><button type="button" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button><button type="button" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+<label class="rbcolor" title="Text colour for the selected words"><span>A</span><input type="color" id="rbFore" value="#1f3864"></label>
+<button type="button" data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+<button type="button" data-cmd="undo" title="Undo">↶</button><button type="button" data-cmd="redo" title="Redo">↷</button>
+</div>
+<div class="rbdoc" id="rbDoc" contenteditable="true" spellcheck="true" lang="en-CA" aria-label="Your resume, editable" style="${docStyle()}">${S.docHtml}</div>
 <p class="note">Check every line before you send it: it’s your resume, and only you know it’s all true. Want a second opinion? Run it through <a href="/tools/resume-check">the resume check</a>.</p>`;
   }
+  const FONTS = [['Calibri', "Calibri, Carlito, 'Segoe UI', Arial, sans-serif"], ['Arial', 'Arial, Helvetica, sans-serif'], ['Helvetica', 'Helvetica, Arial, sans-serif'], ['Verdana', 'Verdana, Geneva, sans-serif'], ['Georgia', 'Georgia, serif'], ['Garamond', "Garamond, 'EB Garamond', Georgia, serif"], ['Times New Roman', "'Times New Roman', Times, serif"]];
+  const ACCENTS = [['#111111', 'Black'], ['#1F3864', 'Navy'], ['#0F5257', 'Teal'], ['#1E5631', 'Green'], ['#7B1E2B', 'Burgundy'], ['#444444', 'Grey']];
+  const docStyle = () => `--rbfont:${(FONTS.find((f) => f[0] === S.style.font) || FONTS[0])[1]};--rbsize:${S.style.size}pt;--rbaccent:${S.style.color}`;
   const regForm = () => ENDPOINT ? `<form id="rbReg" hidden novalidate><h3>Keep editing, free</h3><p>Add your name and email to download more versions. It’s free.</p>
 <label for="rbRname">Name</label><input id="rbRname" autocomplete="name" required><label for="rbRemail">Email</label><input id="rbRemail" type="email" autocomplete="email" required>
 <div class="hp" aria-hidden="true"><label for="rbWebsite">Leave this empty</label><input id="rbWebsite" tabindex="-1" autocomplete="off"></div>
@@ -681,7 +743,14 @@ ${regForm()}
     const el = docEl();
     el.addEventListener('input', () => { S.docHtml = el.innerHTML; S.docEdited = true; save(); });
     el.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); });
-    el.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key) && e.key.toLowerCase() !== 'b') e.preventDefault(); });
+    try { document.execCommand('styleWithCSS', false, true); } catch (e) {}
+    const restyle = () => { el.setAttribute('style', docStyle()); save(); track('tool_run', { mode: 'style_changed', choice: S.style.font + ' ' + S.style.size }); };
+    $('#rbFont').addEventListener('change', (e) => { S.style.font = e.target.value; restyle(); });
+    $('#rbSize').addEventListener('change', (e) => { S.style.size = +e.target.value; restyle(); });
+    $$('[data-accent]').forEach((b) => b.addEventListener('click', () => { S.style.color = b.dataset.accent; $$('[data-accent]').forEach((x) => x.setAttribute('aria-pressed', x === b)); restyle(); }));
+    $$('.rbtool [data-cmd]').forEach((b) => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', () => { el.focus(); document.execCommand(b.dataset.cmd, false, null); S.docHtml = el.innerHTML; S.docEdited = true; save(); }); });
+    let sel = null; document.addEventListener('selectionchange', () => { const r = window.getSelection(); if (r.rangeCount && el.contains(r.anchorNode)) sel = r.getRangeAt(0).cloneRange(); });
+    $('#rbFore').addEventListener('input', (e) => { if (!sel) return; const r = window.getSelection(); r.removeAllRanges(); r.addRange(sel); document.execCommand('foreColor', false, e.target.value); S.docHtml = el.innerHTML; S.docEdited = true; save(); });
     const rb = $('#rbRebuild'); if (rb) rb.addEventListener('click', () => { S.docHtml = ''; S.docEdited = false; save(); render(); });
     const runDl = (kind) => {
       if (!allowed()) { pending = kind; const f = $('#rbReg'); if (f) { f.hidden = false; $('#rbRname').focus(); } track('register_prompt'); return; }
@@ -709,7 +778,7 @@ ${regForm()}
     });
   }
   function printPdf() {
-    const box = document.createElement('div'); box.id = 'rbPrint'; box.innerHTML = '<div class="rbdoc">' + docEl().innerHTML + '</div>'; document.body.appendChild(box);
+    const box = document.createElement('div'); box.id = 'rbPrint'; box.innerHTML = '<div class="rbdoc" style="' + docStyle() + '">' + docEl().innerHTML + '</div>'; document.body.appendChild(box);
     document.documentElement.classList.add('rbprint');
     const done = () => { document.documentElement.classList.remove('rbprint'); box.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done); setTimeout(() => window.print(), 50); setTimeout(done, 60000);
@@ -720,12 +789,13 @@ ${regForm()}
   // Read the edited document back into a simple structure: [{kind, runs:[{t,b,i,tab}]}]
   function docBlocks(el) {
     const out = [], txt = (n) => n.textContent.replace(/\s+/g, ' ');
-    const runs = (node, st = {}) => { const r = []; node.childNodes.forEach((c) => { if (c.nodeType === 3) { if (c.textContent) r.push({ t: c.textContent.replace(/\s+/g, ' '), b: st.b, i: st.i }); } else if (c.nodeType === 1) { const tag = c.tagName; if (tag === 'BR') r.push({ t: ' ' }); else if (c.classList && c.classList.contains('dt')) r.push({ tab: true, t: txt(c).trim() }); else r.push(...runs(c, { b: st.b || tag === 'B' || tag === 'STRONG', i: st.i || tag === 'I' || tag === 'EM' })); } }); return r; };
+    const hex = (c) => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? [m[1], m[2], m[3]].map((n) => (+n).toString(16).padStart(2, '0')).join('').toUpperCase() : /^#([0-9a-f]{6})$/i.test(c || '') ? c.slice(1).toUpperCase() : ''; };
+    const runs = (node, st = {}) => { const r = []; node.childNodes.forEach((c) => { if (c.nodeType === 3) { if (c.textContent) r.push({ t: c.textContent.replace(/\s+/g, ' '), b: st.b, i: st.i, u: st.u, color: st.color }); } else if (c.nodeType === 1) { const tag = c.tagName, cs = c.style || {}; if (tag === 'BR') r.push({ t: ' ' }); else if (c.classList && c.classList.contains('dt')) r.push({ tab: true, t: txt(c).trim() }); else r.push(...runs(c, { b: st.b || tag === 'B' || tag === 'STRONG' || /bold|[6-9]00/.test(cs.fontWeight || ''), i: st.i || tag === 'I' || tag === 'EM' || cs.fontStyle === 'italic', u: st.u || tag === 'U' || /underline/.test(cs.textDecoration || cs.textDecorationLine || ''), color: hex(cs.color || c.getAttribute('color')) || st.color })); } }); return r; };
     const walk = (parent) => parent.childNodes.forEach((n) => {
       if (n.nodeType === 3) { if (n.textContent.trim()) out.push({ kind: 'p', runs: [{ t: n.textContent.trim() }] }); return; }
       if (n.nodeType !== 1) return; const tag = n.tagName, cls = n.className || '';
       if (tag === 'H1') out.push({ kind: 'name', runs: runs(n) });
-      else if (tag === 'H2' || tag === 'H3') out.push({ kind: 'head', runs: [{ t: txt(n).trim() }] });
+      else if (tag === 'H2' || tag === 'H3') out.push({ kind: 'head', runs: runs(n).filter((r) => r.t.trim()) });
       else if (tag === 'UL' || tag === 'OL') n.querySelectorAll('li').forEach((li) => { if (li.textContent.trim()) out.push({ kind: 'li', runs: runs(li) }); });
       else if (tag === 'DIV' && !/rbdoc/.test(cls)) { if (n.querySelector('p,ul,h3,div')) walk(n); else if (n.textContent.trim()) out.push({ kind: 'p', runs: runs(n) }); }
       else if (n.textContent.trim()) out.push({ kind: /\bhl\b/.test(cls) ? 'hl' : /\bct\b/.test(cls) ? 'ct' : /\bjh\b/.test(cls) ? 'jh' : /\bcx\b/.test(cls) ? 'cx' : 'p', runs: runs(n) });
@@ -735,13 +805,14 @@ ${regForm()}
   }
   function documentXml(blocks) {
     const P = blocks.map((b) => {
-      const rr = (o = {}) => b.runs.map((r) => (r.tab ? '<w:r><w:tab/></w:r>' : '') + run(r.t, { b: r.b || o.b, i: r.i || o.i, sz: o.sz })).join('');
-      if (b.kind === 'name') return para(rr({ b: true, sz: 36 }), { center: true, after: 40 });
-      if (b.kind === 'hl') return para(rr({ sz: 23 }), { center: true, after: 40 });
-      if (b.kind === 'ct') return para(rr({ sz: 19 }), { center: true, after: 120 });
-      if (b.kind === 'head') return para(run(b.runs.map((r) => r.t).join('').toUpperCase(), { b: true, sz: 22 }), { style: 'ERHead' });
+      const base = Math.round(S.style.size * 2), acc = S.style.color.replace('#', '').toUpperCase();
+      const rr = (o = {}) => b.runs.map((r) => (r.tab ? '<w:r><w:tab/></w:r>' : '') + run(r.t, { b: r.b || o.b, i: r.i || o.i, u: r.u, color: r.color || o.color, sz: o.sz })).join('');
+      if (b.kind === 'name') return para(rr({ b: true, sz: Math.round(base * 1.75), color: acc }), { center: true, after: 40 });
+      if (b.kind === 'hl') return para(rr({ sz: base + 2 }), { center: true, after: 40 });
+      if (b.kind === 'ct') return para(rr({ sz: base - 2 }), { center: true, after: 120 });
+      if (b.kind === 'head') return para(run(b.runs.map((r) => r.t).join('').toUpperCase(), { b: true, u: b.runs.length && b.runs.every((r) => r.u), i: b.runs.length && b.runs.every((r) => r.i), sz: base + 1, color: b.runs.find((r) => r.color) ? b.runs.find((r) => r.color).color : acc }), { style: 'ERHead' });
       if (b.kind === 'jh') return para(rr(), { tab: true, before: 80, after: 20 });
-      if (b.kind === 'cx') return para(rr({ i: true, sz: 20 }), { after: 40 });
+      if (b.kind === 'cx') return para(rr({ i: true, sz: base - 1 }), { after: 40 });
       if (b.kind === 'li') return para(run('•  ') + rr(), { ind: true, after: 40 });
       return para(rr(), { after: 60 });
     });
@@ -770,9 +841,9 @@ ${regForm()}
     return new Blob(parts.concat(cparts, [end]), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }
   const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.i ? '<w:i/>' : ''}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.i ? '<w:i/>' : ''}${o.u ? '<w:u w:val="single"/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}${o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : ''}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
   const para = (runs, o = {}) => `<w:p><w:pPr>${o.style ? `<w:pStyle w:val="${o.style}"/>` : ''}${o.tab ? '<w:tabs><w:tab w:val="right" w:pos="10080"/></w:tabs>' : ''}${o.after != null ? `<w:spacing w:before="${o.before || 0}" w:after="${o.after}"/>` : ''}${o.ind ? '<w:ind w:left="360" w:hanging="220"/>' : ''}${o.center ? '<w:jc w:val="center"/>' : ''}</w:pPr>${runs}</w:p>`;
-  const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="ERHead"><w:name w:val="Resume Heading"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="444444"/></w:pBdr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="22"/></w:rPr></w:style></w:styles>`;
+  const stylesXml = () => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${x(S.style.font)}" w:hAnsi="${x(S.style.font)}" w:cs="${x(S.style.font)}" w:eastAsia="${x(S.style.font)}"/><w:sz w:val="${Math.round(S.style.size * 2)}"/><w:szCs w:val="${Math.round(S.style.size * 2)}"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="ERHead"><w:name w:val="Resume Heading"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="${S.style.color.replace('#', '')}"/></w:pBdr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="22"/></w:rPr></w:style></w:styles>`;
   function downloadDocx() {
     const name = S.me.name.trim() || 'Resume';
     save1(zip([
@@ -780,13 +851,13 @@ ${regForm()}
       ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'],
       ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
       ['word/document.xml', documentXml(docBlocks(docEl()))],
-      ['word/styles.xml', STYLES],
+      ['word/styles.xml', stylesXml()],
       ['docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(name + ' Resume')}</dc:title><dc:creator>${x(name)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`],
     ]), '.docx');
   }
   // Compact file: strings live once in d.s; each list is a flat [stringIndex, count, …] array.
   function decode(d) { if (d.s) d.roles.forEach((r) => ['certs', 'tools', 'spec', 'soft', 'tasks', 'edu', 'exp', 'lang'].forEach((k) => { const a = r[k] || [], o = []; for (let i = 0; i < a.length; i += 2) o.push([d.s[a[i]], a[i + 1]]); r[k] = o; })); delete d.s; return d; }
-  window.ER_RB_TEST = { findRoles: (q) => findRoles(q), setData: (d) => { DATA = decode(d); }, lintBullet, parseResume, documentXml, docBlocks, blocksText, docHTML, resumeModel: () => resumeModel(), zip, state: () => S, recommend: () => recommend() };
+  window.ER_RB_TEST = { findRoles: (q) => findRoles(q), setData: (d) => { DATA = decode(d); }, lintBullet, parseResume, documentXml, docBlocks, blocksText, docHTML, resumeModel: () => resumeModel(), zip, state: () => S, recommend: () => recommend(), loadText: (t, roles) => { S = blank(); S.src = t; mergeParsed(parseResume(t)); if (roles) S.target.roles = roles; return S; }, resumeModel2: () => resumeModel(), merged: (c) => merged(c), haveState: (c, i) => haveState(c, i) };
 
   root.innerHTML = '<p class="src">Loading…</p>';
   fetch(root.dataset.src || '/resume-builder-data.json').then((r) => r.json()).then((d) => { DATA = decode(d); render(); }).catch(() => { DATA = { roles: [], meta: {} }; render(); });
