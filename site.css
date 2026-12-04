@@ -185,3 +185,12 @@ textarea.drop { outline: 2px dashed var(--even); outline-offset: 2px; }
 .rbchips { display: flex; gap: 8px; flex-wrap: wrap; } .rbchip { display: inline-flex; align-items: center; gap: 6px; background: var(--tint-ok); color: var(--ink); font: 600 14px Inter, sans-serif; padding: 6px 6px 6px 12px; border-radius: 999px; } .rbchip button { border: 0; background: var(--card); border-radius: 50%; width: 22px; height: 22px; cursor: pointer; color: var(--ink); }
 .rbin { display: block; font-weight: 600; } .rbin.all { color: var(--ok) !important; }
 .rbmore { margin: 10px 0; } .rbmore > summary { cursor: pointer; font-weight: 600; padding: 8px 0; } details.rbcat > summary { font: 700 18px Inter, sans-serif; }
+.rbstart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; } .rbopt.wide { grid-column: 1 / -1; order: 2; }
+@media (max-width: 640px) { .rbstart { grid-template-columns: 1fr; } }
+.rbopt { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--bg); } .rbopt > b { display: block; font-size: 16px; } .rbopt textarea { min-height: 0; background: var(--card); }
+.rbfile { position: relative; overflow: hidden; } .rbfile input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.rbfound { margin: 6px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--tint-ok); } .rbfound > b { display: block; }
+.rbchipadd { font: 600 14px Inter, sans-serif; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; margin: 4px 6px 0 0; cursor: pointer; } .rbchipadd:hover { border-color: var(--even); }
+.rbrec { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 16px; } .rbrec > b { font-size: 16px; } .rbhit:disabled { opacity: .5; cursor: default; }
+.rbdoc[contenteditable="true"] { outline: none; cursor: text; } .rbdoc[contenteditable="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--even) 45%, transparent), 0 6px 24px rgba(11,27,43,.08); }
+.rbf input[type="checkbox"], .rbdates input[type="checkbox"] { width: auto; padding: 0; } .rbdates .tick { margin-top: 6px; }

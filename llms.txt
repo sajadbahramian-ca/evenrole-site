@@ -6,7 +6,7 @@ EvenRole never automates LinkedIn, Indeed or Glassdoor, never invents experience
 
 ## Free tools
 - [Free Canadian resume checker](https://evenrole.ca/tools/resume-check): Upload or paste your resume and check it against Canadian norms from Job Bank and Ontario’s Human Rights Commission. Runs in your browser; nothing is stored.
-- [Free Canadian resume builder (Word and PDF)](https://evenrole.ca/tools/resume-builder): Build a Canadian resume free: see what real Canadian job postings ask for in your target job, say what you have, and download Word and PDF. Runs in your browser.
+- [Free Canadian resume builder (Word and PDF)](https://evenrole.ca/tools/resume-builder): Build a Canadian resume free: upload or paste your resume, see what real Canadian job postings ask for, edit it on the page and download Word, PDF or text. Runs in your browser.
 - [Free cover letter checker for Canadian jobs](https://evenrole.ca/tools/cover-letter-check): Paste your cover letter: we check length, the opening line, stock phrases, whether it names the company, results and a clear close. Runs in your browser.
 - [Your job market in Canada, by province, city and field](https://evenrole.ca/tools/job-market): Pick your province, city and field to see unemployment, competition for each opening, jobs added or lost, and how employers hire. Statistics Canada data.
 - [Is this job posting legit? Free scam checker for Canada](https://evenrole.ca/tools/posting-check): Paste a job link or the posting text. We check scam warning signs, the employer’s own job board, the federal corporation registry, Job Bank and scam reports. Free.
