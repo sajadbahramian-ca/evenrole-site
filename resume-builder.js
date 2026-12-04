@@ -23,7 +23,9 @@
     edu: [{ degree: '', school: '', place: '', year: '', assess: '' }], projects: [], other: '',
     certs: {}, langs: [{ lang: 'English', level: 'Fluent' }], summary: '', summaryTouched: false, docHtml: '', docEdited: false, docBase: '' });
   let S;
-  try { S = Object.assign(blank(), JSON.parse(store(KEY) || 'null') || {}); } catch (e) { S = blank(); }
+  let saved = null; try { saved = JSON.parse(store(KEY) || 'null'); } catch (e) { saved = null; }
+  S = Object.assign(blank(), saved || {});
+  if (saved && saved.v !== 2) { S.v = 0; }
   if (!Array.isArray(S.target.roles)) S.target.roles = S.target.role && S.target.role !== '_other' ? [S.target.role] : [];
   if (S.v !== 2) { S.v = 2; S.step = Math.min(S.step || 0, 1); S.projects = S.projects || []; S.other = S.other || ''; S.src = S.src || ''; }
   const save = () => store(KEY, JSON.stringify(S));
