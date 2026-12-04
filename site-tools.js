@@ -203,7 +203,7 @@
         btn.disabled = true; say('Opening the link…');
         fetch(window.ER_CHECK, { method: 'POST', body: new URLSearchParams({ action: 'doc', url: u }) }).then(function (r) { return r.json(); }).then(function (j) {
           btn.disabled = false;
-          if (!j.ok) return say(esc(j.error || 'We couldn’t open that link.') + ' You can also download the file and upload it.', true);
+          if (!j.ok) { var er = j.error || 'We couldn’t open that link.'; return say(esc(er) + (/download/i.test(er) ? '' : ' You can also download the file and upload it.'), true); }
           if (j.kind === 'txt') return done({ text: j.text, pages: null }, 'your linked document');
           var bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
           readBuffer(u8.buffer, j.kind === 'pdf' ? 'file.pdf' : 'file.docx').then(function (r) { done(r, 'your linked file'); }, function (e) { fail(e, 'that file'); });
