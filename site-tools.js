@@ -216,6 +216,89 @@
   sourcePicker('resume', 'goResume', 'resume');
   sourcePicker('letter', 'goLetter', 'cover letter');
 
+
+  // ---------- Posting check (link mode): live stages while it works, then what each stage found, and every source it searched
+  var STAGES = [
+    ['page', 'Reading the job posting', 'Opening the page and reading the job details'],
+    ['company', 'Checking the company and its website', 'Employer job board, website age, contact emails'],
+    ['web', 'Searching forums, reports and reposts', 'Scam reports, Reddit and other forums, copies of the job'],
+    ['official', 'Checking official sources', 'Federal corporation registry, Job Bank, government websites']
+  ];
+  var stBox = null, stTimers = [];
+  function stStop() { stTimers.forEach(clearTimeout); stTimers = []; if (stBox && stBox.parentNode) stBox.parentNode.removeChild(stBox); stBox = null; }
+  function stStart(out) {
+    stStop(); stBox = document.createElement('div'); stBox.className = 'card stages'; stBox.setAttribute('role', 'status');
+    stBox.innerHTML = '<h3 style="margin-top:0">Checking this posting…</h3><ol class="stagelist">' + STAGES.map(function (x) { return '<li data-k="' + x[0] + '" class="wait"><span class="dot" aria-hidden="true"></span><div><b>' + x[1] + '</b><span class="sd">' + x[2] + '</span></div></li>'; }).join('') + '</ol><p class="src" style="margin:8px 0 0">This usually takes 5 to 20 seconds.</p>';
+    out.appendChild(stBox);
+    STAGES.forEach(function (x, i) { stTimers.push(setTimeout(function () { var li = stBox && stBox.querySelector('[data-k="' + x[0] + '"]'); if (li) li.className = 'run'; }, i * 900)); });
+  }
+  var yearsAgo = function (d) { var y = d / 365.25; return y >= 2 ? Math.floor(y) + ' years ago' : y >= 1 ? 'over a year ago' : Math.max(1, Math.round(d / 30)) + ' months ago'; };
+  var lnk = function (u, t) { return /^https:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + t + '</a>' : t; };
+  var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+  function stSummary(j) {
+    var c = j.companyInfo || {}, w = c.web || {}, o = c.official || {}, fed = o.federal, jb = o.jobBank, who = j.company || 'the company';
+    var page = j.status === 200 ? 'Read “' + esc(j.title || 'the posting') + '”' + (j.company ? ' at ' + esc(j.company) : '') + '.' : j.status ? 'The site answered with an error (HTTP ' + j.status + '), so we read what we could.' : 'The page didn’t load.';
+    var comp = c.board ? 'Listed on ' + esc(who) + '’s own ' + esc(c.board.system) + ' job board (' + plural(c.board.open, 'open job') + ').' : j.jobSite ? 'Posted on ' + esc(j.jobSite) + ', a job site, not the employer’s own site.' : 'Not on a Greenhouse, Lever or Ashby employer board.';
+    comp += c.domain ? ' Company website: ' + esc(c.domain) + (c.domainAge != null ? ', registered ' + yearsAgo(c.domainAge) : '') + '.' : ' We couldn’t confirm the company’s own website.';
+    var web = w.searched ? plural((w.reports || []).length, 'scam report') + ', ' + (Array.isArray(w.forums) ? plural(w.forums.length, 'forum post') + ' and ' : '') + plural(w.elsewhere ? w.elsewhere.count : 0, 'repost') + ' found.' : w.capped ? 'Web search has reached this month’s limit.' : 'Web search wasn’t available for this check.';
+    var off = [];
+    if (fed) off.push(fed.matches && fed.matches.length ? 'Federal registry: ' + esc(fed.matches[0].name) + ' (' + esc(fed.matches[0].status) + ')' : 'Not in the federal registry (it may be registered in a province)');
+    if (jb) off.push(jb.matches ? 'Job Bank: ' + plural(jb.matches, 'job') + ' from this employer' : 'No jobs from this employer on Job Bank');
+    if (w.searched && Array.isArray(w.gov)) off.push(w.gov.length ? plural(w.gov.length, 'government page') + ' name the company' : 'no government pages name the company');
+    if (!off.length) off.push(j.company ? 'Official sources couldn’t be reached for this check.' : 'We couldn’t read a company name to look up.');
+    return { page: page, company: comp, web: web, official: off.join(' · ') + '.' };
+  }
+  function listOf(items, empty) {
+    if (!items || !items.length) return '<p class="src" style="margin:4px 0 0">' + empty + '</p>';
+    return '<ul class="srclist">' + items.map(function (r) { return '<li>' + lnk(r.url, esc(r.title || r.host)) + (r.scam ? ' <span class="pill bad">scam words</span>' : '') + (r.direct ? ' <span class="pill ok">posted by the employer</span>' : '') + '<span class="src"> · ' + esc(r.host || 'jobbank.gc.ca') + (r.age || r.date ? ' · ' + esc(String(r.age || r.date).slice(0, 10)) : '') + '</span>' + (r.snippet ? '<br><span class="snip">' + esc(r.snippet) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+  }
+  function stAfter(j, out) {
+    stStop(); if (!out) return;
+    var sm = stSummary(j), c = j.companyInfo || {}, w = c.web || {}, o = c.official || {}, who = esc(j.company || 'this company');
+    var done = document.createElement('div'); done.className = 'card stages done';
+    done.innerHTML = '<h3 style="margin-top:0">What we checked</h3><ol class="stagelist">' + STAGES.map(function (x) { return '<li class="ok"><span class="dot" aria-hidden="true">✓</span><div><b>' + x[1] + '</b><span class="sd">' + sm[x[0]] + '</span></div></li>'; }).join('') + '</ol>';
+    var kids = out.children; out.insertBefore(done, kids[1] || null);
+    var sec = document.createElement('div'); sec.className = 'card';
+    var html = '<h3 style="margin-top:0">What people and official sources say</h3>';
+    if (w.searched) {
+      html += '<h4>Scam reports</h4>' + listOf(w.reports, 'No scam reports found that name ' + who + '. That isn’t proof either way.');
+      if (Array.isArray(w.forums)) html += '<h4>Forums and discussions</h4>' + listOf(w.forums, 'No posts found on Reddit, RedFlagDeals or Quora that name ' + who + '.');
+      html += '<h4>The same job on other sites</h4>' + listOf(w.elsewhere && w.elsewhere.sites, 'We didn’t find this job, from this company, on other sites.') + (w.elsewhere && w.elsewhere.count ? '<p class="src" style="margin:4px 0 0">Job sites often copy postings automatically, so a copy isn’t a warning sign by itself.</p>' : '');
+    } else {
+      html += '<p class="src">' + (w.capped ? 'Web search has reached this month’s limit, so forums and reposts weren’t searched. Use the buttons below.' : 'Forums and reposts weren’t searched for this check. Use the buttons below.') + '</p>';
+    }
+    html += '<h4>Official sources</h4>';
+    var fed = o.federal, jb = o.jobBank, rows = [];
+    if (fed) rows.push('<li><b>Federal corporation registry</b> (Corporations Canada): ' + (fed.matches && fed.matches.length ? fed.matches.map(function (m) { return esc(m.name) + ' · <span class="pill ' + (/^active/i.test(m.status) ? 'ok' : 'bad') + '">' + esc(m.status) + '</span> · corporation number ' + esc(m.number); }).join('<br>') : 'no federal corporation with this exact name. Many companies are registered in a province instead; check ' + lnk('https://ised-isde.canada.ca/cbr-rec/en', 'Canada’s Business Registries') + '.') + ' <span class="src">' + lnk(fed.url, 'Search it yourself') + '</span></li>');
+    if (jb) rows.push('<li><b>Job Bank</b> (Government of Canada): ' + (jb.matches ? plural(jb.matches, 'job') + ' from this employer' + (jb.direct ? ', ' + jb.direct + ' posted directly by the employer' : '') + '.' + listOf(jb.items, '') : 'no jobs from this employer right now. Many real employers don’t use Job Bank.') + ' <span class="src">' + lnk(jb.searchUrl, 'Search it yourself') + '</span></li>');
+    if (w.searched && Array.isArray(w.gov)) rows.push('<li><b>Government websites</b>: ' + ((w.gov || []).length ? listOf(w.gov, '') : 'none of the canada.ca, gc.ca, Ontario or Canadian Anti-Fraud Centre pages we searched name ' + who + '.') + '</li>');
+    if (!rows.length) rows.push('<li class="src">' + (j.company ? 'The official sources didn’t answer this time. Try again in a minute.' : 'We couldn’t read a company name from the posting, so there was nothing to look up.') + '</li>');
+    html += '<ul class="official">' + rows.join('') + '</ul>';
+    sec.innerHTML = html;
+    out.insertBefore(sec, out.lastElementChild);
+  }
+  function payFromText(text) {
+    var t = String(text || ''), re = /\$\s?\d[\d,]*(?:\.\d+)?\s?[kK]?(?:\s?(?:-|–|—|to)\s?\$?\s?\d[\d,]*(?:\.\d+)?\s?[kK]?)?(?:\s?(?:CAD|USD))?(?:\s?(?:per|\/|an?|a)\s?(?:hour|hr|day|year|yr|annum|month|week))?/g, m;
+    while ((m = re.exec(t))) {
+      var s2 = m[0].replace(/\s+/g, ' ').trim(), ctx = t.slice(Math.max(0, m.index - 90), m.index + m[0].length + 40).toLowerCase();
+      var payWord = /(salary|wage|pay\b|pay rate|compensation|remuneration|hourly|per hour|an hour|per year|a year|annually|per annum|base)/.test(ctx);
+      if (/(cost|costs|price|pricing|fee\b|fees|plan\b|plans|subscription|per post|per listing|discount|purchase|buy\b|order|shipping|credit)/.test(ctx) && !payWord) continue;
+      var per = /hour|hr/i.test(s2) ? 'h' : /\bday\b/i.test(s2) ? 'd' : /month/i.test(s2) ? 'm' : /week/i.test(s2) ? 'w' : /year|yr|annum/i.test(s2) ? 'y' : '';
+      var nums = (s2.match(/\d[\d,]*(?:\.\d+)?\s?[kK]?/g) || []).map(function (x) { var n = parseFloat(x.replace(/[,kK\s]/g, '')); return /k/i.test(x) ? n * 1000 : n; });
+      if (!nums.length) continue;
+      if (!payWord && !per && !nums.every(function (n) { return n >= 20000 && n <= 600000; })) continue;
+      var fits = function (n) { return per === 'h' ? n >= 15 && n <= 250 : per === 'd' ? n >= 50 && n <= 2500 : per === 'y' ? n >= 20000 && n <= 600000 : per === 'm' ? n >= 1500 && n <= 50000 : per === 'w' ? n >= 500 && n <= 12000 : (n >= 15 && n <= 250) || (n >= 20000 && n <= 600000); };
+      if (nums.every(fits)) return s2;
+    }
+    return '';
+  }
+  // Re-check pay that was found in the page text, so a site's own prices ("posting costs $299") never show as salary.
+  function stClean(j) {
+    if (j && j.facts && j.facts.payFrom === 'posting text') { var p2 = payFromText(j.text); j.facts.pay = p2; if (!p2) { j.facts.payFrom = ''; j.hasPay = false; } }
+    return j;
+  }
+  window.ER_POST = { start: stStart, stop: stStop, after: stAfter, clean: stClean };
+
   // ---------- Job market (Statistics Canada, figures as published in October 2026 releases)
   var PROV = {
     'Ontario': { u: 7.3, jobs: 25400, share: 43.0, per: 3.6 }, 'Quebec': { u: 5.7, jobs: -105500, share: 18.1, per: 2.3 },

@@ -9,9 +9,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=73020d08">
+<link rel="stylesheet" href="/legal.css?v=0b093f22"><link rel="stylesheet" href="/site.css?v=61d0cf05">
 <script>try { const t = localStorage.getItem("jpTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch {}</script>
-<script>window.ER_FIELDS = [{"slug":"law","name":"Law","imm":14.6,"born":4.9,"note":"This field is regulated in Ontario for many roles."},{"slug":"teaching","name":"Teaching","imm":12.6,"born":3,"note":"This field is regulated in Ontario for many roles."},{"slug":"medicine","name":"Medicine","imm":9,"born":0.6,"note":"This field is regulated in Ontario for many roles."},{"slug":"architecture","name":"Architecture","imm":11.5,"born":4.2,"note":"This field is regulated in Ontario for many roles."},{"slug":"health-professions","name":"Health professions","imm":10,"born":4.5,"note":"This field is regulated in Ontario for many roles."},{"slug":"business-marketing","name":"Business and marketing","imm":10.3,"born":5.9,"note":"Most jobs in this field don’t need a licence."},{"slug":"engineering","name":"Engineering","imm":7.9,"born":3.8,"note":"This field is regulated in Ontario for many roles."},{"slug":"computer-science","name":"Computer science","imm":7.3,"born":5.8,"note":"Most jobs in this field don’t need a licence."},{"slug":"construction-trades","name":"Construction trades","imm":9.1,"born":8.1,"note":"This field is regulated in Ontario for many roles."}];</script><script>window.ER_CHECK = "https://script.google.com/macros/s/AKfycbwfuQkc7cSTXCx0YrAhmMigvYumQrF5VFPQ5MZ-Fi7IY-UH0km4hrhyZPrIa-rd0RX2rg/exec";</script><script src="/site-tools.js?v=2724b0b8" defer></script>
+<script>window.ER_FIELDS = [{"slug":"law","name":"Law","imm":14.6,"born":4.9,"note":"This field is regulated in Ontario for many roles."},{"slug":"teaching","name":"Teaching","imm":12.6,"born":3,"note":"This field is regulated in Ontario for many roles."},{"slug":"medicine","name":"Medicine","imm":9,"born":0.6,"note":"This field is regulated in Ontario for many roles."},{"slug":"architecture","name":"Architecture","imm":11.5,"born":4.2,"note":"This field is regulated in Ontario for many roles."},{"slug":"health-professions","name":"Health professions","imm":10,"born":4.5,"note":"This field is regulated in Ontario for many roles."},{"slug":"business-marketing","name":"Business and marketing","imm":10.3,"born":5.9,"note":"Most jobs in this field don’t need a licence."},{"slug":"engineering","name":"Engineering","imm":7.9,"born":3.8,"note":"This field is regulated in Ontario for many roles."},{"slug":"computer-science","name":"Computer science","imm":7.3,"born":5.8,"note":"Most jobs in this field don’t need a licence."},{"slug":"construction-trades","name":"Construction trades","imm":9.1,"born":8.1,"note":"This field is regulated in Ontario for many roles."}];</script><script>window.ER_CHECK = "https://script.google.com/macros/s/AKfycbwfuQkc7cSTXCx0YrAhmMigvYumQrF5VFPQ5MZ-Fi7IY-UH0km4hrhyZPrIa-rd0RX2rg/exec";</script><script src="/site-tools.js?v=4d6137b6" defer></script>
 <style>
 header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;border-radius:0}footer.gf{margin-top:40px;font-size:inherit;color:inherit}
 .gh{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg,#F3F6F8) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line,rgba(11,27,43,.08));font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
@@ -66,7 +66,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <p class="err" id="rerr" role="alert"></p>
 <button class="btn" id="goReg" type="submit">Create free account and check</button>
 </form>
-<p class="src">What we check: the page itself, whether the job is on the employer’s own Greenhouse, Lever or Ashby board, how many jobs that board lists and how that changes over time, how long the posting has been open, how new the website and email domains are, scam reports online and copies of the job on other sites. We don’t keep your link. We never read LinkedIn, Indeed or Glassdoor pages: paste their text instead.</p>
+<p class="src">What we check: the page itself, whether the job is on the employer’s own Greenhouse, Lever or Ashby board, how many jobs that board lists and how that changes over time, how long the posting has been open, how new the website and email domains are, scam reports, forum posts and copies of the job on other sites, the federal corporation registry, Job Bank and government websites. We don’t keep your link. We never read LinkedIn, Indeed or Glassdoor pages: paste their text instead.</p>
 </section>
 <section id="m-text" role="tabpanel" aria-labelledby="t-text" hidden>
 <label for="post" class="src">Job posting or message</label>
@@ -146,15 +146,15 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
   function runLink() {
     var url = $('url').value.trim(), out = $('out'); out.innerHTML = ''; $('reg').hidden = true; lastUrl = url;
     if (!/^https?:\/\/\S+\.\S+/.test(url)) { out.appendChild(el('p', 'err', 'Paste the full link, starting with https://')); return; }
-    busy(true);
+    busy(true); if (window.ER_POST) ER_POST.start(out);
     call({ action: 'check', url: url, used: String(used()), token: store('erToken') || '' }).then(function (j) {
-      busy(false);
+      busy(false); if (window.ER_POST) ER_POST.stop();
       if (!j || j.ok === false) { out.appendChild(el('p', 'err', esc((j && j.error) || 'That didn’t work. Please try again.'))); return; }
       if (j.needRegister) { $('reg').hidden = false; $('rname').focus(); quota(); return; }
       if (j.blocked) { out.appendChild(flag({ lvl: 'info', t: 'We don’t read ' + j.blocked + ' pages', d: 'EvenRole never automates LinkedIn, Indeed or Glassdoor. Copy the job text from the page and paste it into “Paste the text”.' })); return; }
       if (!j.registered) store('erLinkUsed', String(used() + 1));
-      quota(); render(j);
-    }).catch(function () { busy(false); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
+      quota(); if (window.ER_POST) ER_POST.clean(j); render(j); if (window.ER_POST) ER_POST.after(j, $('out'));
+    }).catch(function () { busy(false); if (window.ER_POST) ER_POST.stop(); out.appendChild(el('p', 'err', 'We couldn’t reach the checker. Please try again, or paste the text instead.')); });
   }
   function niceDate(d) { if (!d) return ''; var t = new Date(String(d).slice(0, 10) + 'T12:00:00Z'); if (isNaN(t)) return esc(d); var days = Math.floor((Date.now() - t) / 864e5); return t.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }) + (days >= 0 ? ' (' + (days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago') + ')' : ''); }
   function factsCard(j, url) {
@@ -184,7 +184,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
     var readable = !!pasted || txt.replace(/\s+/g, ' ').length > 200;
     if (readable) f = f.concat(textFlags(txt, j.hasPay));
     var bad = f.some(function (x) { return x.lvl === 'bad'; }), warn = f.some(function (x) { return x.lvl === 'warn'; }), ok = f.some(function (x) { return x.lvl === 'ok'; });
-    var level = bad ? ['High concern', 'bad', 'Stop and verify before you reply or share anything.'] : warn ? ['Some concern', 'warn', 'A few things to check before you apply.'] : ok ? ['Low concern', 'ok', readable ? 'The job is on the employer’s own board and we found no warning signs.' : 'The job is on the employer’s own board. We couldn’t read the text to check it for warning signs.'] : ['Not enough to tell', 'info', 'We found no warning signs, but we couldn’t confirm the job either.'];
+    var level = bad ? ['High concern', 'bad', 'Stop and verify before you reply or share anything.'] : warn ? ['Some concern', 'warn', 'A few things to check before you apply.'] : ok ? ['Low concern', 'ok', (f.some(function (x) { return x.lvl === 'ok' && /own job board/.test(x.t); }) ? 'The job is on the employer’s own board' : 'The company is an active federal corporation') + (readable ? ' and we found no warning signs.' : '. We couldn’t read the text to check it for warning signs.')] : ['Not enough to tell', 'info', 'We found no warning signs, but we couldn’t confirm the job either.'];
     var head = el('div', 'card verdict ' + level[1]);
     head.innerHTML = '<p class="kicker" style="margin:0">' + level[0] + '</p><h2 style="margin:4px 0 6px">' + esc(j.title || 'This posting') + '</h2><p style="margin:6px 0 0">' + level[2] + '</p>';
     out.appendChild(head);
@@ -195,7 +195,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
       var pb = el('div', 'card', '<h3 style="margin-top:0">Finish the check with the text</h3><p class="src">We couldn’t read the job text on this page. Paste it here and we’ll check it too. It stays in your browser.</p>');
       var ta = el('textarea'); ta.id = 'post2'; ta.placeholder = 'Paste the posting text here…'; ta.style.minHeight = '140px';
       var go2 = el('button', 'btn', 'Check this text too'); go2.type = 'button';
-      go2.addEventListener('click', function () { if (ta.value.trim().length >= 40) render(j, ta.value); });
+      go2.addEventListener('click', function () { if (ta.value.trim().length >= 40) { render(j, ta.value); if (window.ER_POST && j.companyInfo) ER_POST.after(j, $('out')); } });
       pb.appendChild(ta); var pp = el('p'); pp.appendChild(go2); pb.appendChild(pp); out.appendChild(pb);
     }
     companyPanel(j);
@@ -219,11 +219,11 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
       if (t && t.then != null) rows.push(['Hiring trend', 'Open jobs: ' + t.then + ' on ' + esc(t.since) + ', ' + t.now + ' today (' + (t.now - t.then >= 0 ? '+' : '−') + Math.abs(t.now - t.then) + ')']);
       else if (t) rows.push(['Hiring trend', 'We started tracking this company on ' + esc(t.since) + '. A trend appears after a week of checks.']);
     }
-    if (c.web && c.web.searched) {
+    if (false && c.web && c.web.searched) {
       rows.push(['Scam reports online', c.web.reports.length ? c.web.reports.map(function (r) { return link(r.url, esc(r.title)) + ' <span class="src">(' + esc(r.host) + (r.age ? ', ' + esc(r.age) : '') + ')</span>'; }).join('<br>') : 'None found in a web search. That isn’t proof either way.']);
       var e = c.web.elsewhere;
       if (e) rows.push(['Same job elsewhere', e.count ? 'Found on ' + e.count + ' other site' + (e.count === 1 ? '' : 's') + ': ' + e.sites.map(function (s) { return link(s.url, esc(s.host)); }).join(', ') + '. Some may be job boards that copy postings automatically.' : 'Not found on other sites.']);
-    } else if (c.web && c.web.capped) rows.push(['Scam reports online', 'Web search has reached this month’s limit. Use the buttons below.']);
+    }
     var p = c.profile;
     if (p && p.gated) rows.push(['Size and headcount', 'Free with an account. <a href="#" id="unlock">Show company size and headcount trend</a>']);
     else if (p && p.employees) rows.push(['Size and headcount', 'About ' + Number(p.employees).toLocaleString('en-CA') + ' employees' + (p.founded ? ' · founded ' + esc(p.founded) : '') + (p.growth12 != null ? ' · headcount ' + pct(p.growth12) + ' over 12 months' : '') + (p.growth6 != null ? ', ' + pct(p.growth6) + ' over 6 months' : '') + (p.linkedin && /^https?:\/\//.test(p.linkedin) ? ' · ' + link(p.linkedin.replace(/^http:/, 'https:'), 'LinkedIn page') : '') + ' <span class="src">(source: Apollo, estimates)</span>']);
