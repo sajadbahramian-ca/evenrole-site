@@ -25,9 +25,12 @@ ul.gets li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;bo
 .card .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
 label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 label .opt{font-weight:400;color:var(--muted)}
-.field{margin:0 0 16px}
-input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-input:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(48,209,88,.28)}
+.field{margin:0 0 16px;min-width:0}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6B78' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 15px center;padding-right:38px!important;cursor:pointer}
+select.empty{color:var(--muted)}select option{color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:520px){.row2{grid-template-columns:1fr}}
+input[type=text],input[type=email],select{width:100%;font:16px Inter,sans-serif;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(48,209,88,.28)}
 input[aria-invalid=true]{border-color:var(--alert)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 20px;font-weight:400}
 .check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--deep);flex:none}
@@ -87,7 +90,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
       <p class="sub">Takes 20 seconds.</p>
       <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-      <div class="field"><label for="field">Your field and city <span class="opt">(optional)</span></label><input id="field" name="field" type="text" maxlength="160" placeholder="e.g. Marketing, Toronto"></div>
+      <div class="row2"><div class="field"><label for="fieldSel">Your field <span class="opt">(optional)</span></label><select id="fieldSel" name="fieldSel"><option value="">Choose your field</option><option>Marketing and communications</option><option>Sales and business development</option><option>Business, management and operations</option><option>Project and program management</option><option>Finance and accounting</option><option>Human resources</option><option>IT and software</option><option>Data and analytics</option><option>Engineering</option><option>Architecture</option><option>Construction and skilled trades</option><option>Supply chain and logistics</option><option>Customer service and retail</option><option>Hospitality and food service</option><option>Nursing</option><option>Medicine (physicians)</option><option>Other health professions</option><option>Law and legal services</option><option>Education and teaching</option><option>Science and research</option><option>Arts, design and media</option><option>Other</option></select></div><div class="field"><label for="citySel">Your city <span class="opt">(optional)</span></label><select id="citySel" name="citySel"><option value="">Choose your city</option><optgroup label="Ontario"><option>Toronto, ON</option><option>Mississauga, ON</option><option>Brampton, ON</option><option>Markham, ON</option><option>Vaughan, ON</option><option>Ottawa, ON</option><option>Hamilton, ON</option><option>Kitchener-Waterloo, ON</option><option>London, ON</option><option>Windsor, ON</option><option>Oshawa and Durham, ON</option><option>Other Ontario</option></optgroup><optgroup label="Quebec"><option>Montréal, QC</option><option>Québec City, QC</option><option>Gatineau, QC</option><option>Other Quebec</option></optgroup><optgroup label="British Columbia"><option>Vancouver, BC</option><option>Surrey, BC</option><option>Victoria, BC</option><option>Kelowna, BC</option><option>Other British Columbia</option></optgroup><optgroup label="Alberta"><option>Calgary, AB</option><option>Edmonton, AB</option><option>Other Alberta</option></optgroup><optgroup label="Prairies"><option>Winnipeg, MB</option><option>Saskatoon, SK</option><option>Regina, SK</option><option>Other Manitoba or Saskatchewan</option></optgroup><optgroup label="Atlantic Canada"><option>Halifax, NS</option><option>Moncton, NB</option><option>Fredericton, NB</option><option>Saint John, NB</option><option>St. John’s, NL</option><option>Charlottetown, PE</option><option>Other Atlantic Canada</option></optgroup><optgroup label="Elsewhere"><option>Northern Canada (YT, NT, NU)</option><option>Open to anywhere in Canada</option><option>Not in Canada yet</option></optgroup></select></div></div>
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <label class="check"><input type="checkbox" name="updates" value="yes"> Also send me occasional EvenRole news. You can unsubscribe at any time.</label>
       <p class="err" id="err" role="alert"></p>
@@ -116,6 +119,9 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
   var CONTACT = 'hello@evenrole.ca';
   var f = document.getElementById('wl'), err = document.getElementById('err'), go = document.getElementById('go');
   var q = new URLSearchParams(location.search);
+  // One Sheet column, two fixed lists: "Field | City" (split later with Data → Split text to columns, separator |).
+  ['fieldSel', 'citySel'].forEach(function (id) { var el = document.getElementById(id); var t = function () { el.classList.toggle('empty', !el.value); }; el.addEventListener('change', t); t(); });
+  function fieldCity() { var fs = document.getElementById('fieldSel').value, cs = document.getElementById('citySel').value; return fs || cs ? (fs || 'Not given') + ' | ' + (cs || 'Not given') : ''; }
   if (q.get('email')) f.email.value = q.get('email');
   var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function done(already) {
@@ -129,9 +135,9 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
     if (!name) { err.textContent = 'Please add your name.'; f.name.focus(); return; }
     if (!ok.test(email)) { err.textContent = 'Please check your email address.'; f.email.focus(); return; }
     if (f.website.value) { done(); return; }   // bots fill the hidden field
-    var data = new URLSearchParams({ name: name, email: email, field: f.field.value.trim(), updates: f.updates.checked ? 'yes' : 'no', source: q.get('from') || document.referrer || 'direct', website: '' });
+    var data = new URLSearchParams({ name: name, email: email, field: fieldCity(), updates: f.updates.checked ? 'yes' : 'no', source: q.get('from') || document.referrer || 'direct', website: '' });
     if (ENDPOINT.indexOf('https://') !== 0) {   // no form service set up yet: fall back to an email
-      location.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('EvenRole waitlist') + '&body=' + encodeURIComponent('Please add me to the EvenRole waitlist.\n\nName: ' + name + '\nEmail: ' + email + '\nField and city: ' + f.field.value.trim());
+      location.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('EvenRole waitlist') + '&body=' + encodeURIComponent('Please add me to the EvenRole waitlist.\n\nName: ' + name + '\nEmail: ' + email + '\nField and city: ' + fieldCity());
       return;
     }
     go.disabled = true; go.textContent = 'Adding you…';
