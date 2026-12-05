@@ -69,8 +69,9 @@ a{color:#147A34}a:hover{color:#0F5E28}
 :focus-visible{outline:3px solid #147A34;outline-offset:3px;border-radius:10px}
 #em::placeholder{color:rgba(255,255,255,.8)}
 @keyframes rot{0%,3%{opacity:0;transform:translateY(60%)}6%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-60%)}}
+.rotbox .rot{white-space:nowrap}@media (max-width:600px){.rotbox{font-size:17px!important;height:32px!important}}@media (max-width:360px){.rotbox{font-size:14px!important}}
 .rot{animation:rot 9s ease-in-out -.6s infinite;opacity:0}.rot2{animation-delay:2.4s}.rot3{animation-delay:5.4s}
-@keyframes ring{from{stroke-dashoffset:302}to{stroke-dashoffset:85}}.ring{animation:ring 2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{stroke-dashoffset:302}to{stroke-dashoffset:104}}.ring{animation:ring 2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes flip{0%,40%{opacity:1;transform:none}48%,92%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
 @keyframes flipin{0%,40%{opacity:0;transform:translateY(12px)}48%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}
 .flip{animation:flip 6s ease-in-out infinite}.flipin{animation:flipin 6s ease-in-out infinite;opacity:0}
@@ -185,15 +186,16 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <div style="flex: 1 1 480px; min-width: 0">
 <div style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E3E9EC; border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 13px; font-weight: 600; color: #0B1B2B"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #30D158"></span>Built for newcomers to Canada</div>
 <h1 style="font-size: 72px; line-height: 1.0; letter-spacing: -0.045em; font-weight: 800; margin: 22px 0 20px">The role that’s <span style="color: #147A34">even with you.</span></h1>
-<div style="position: relative; height: 40px; margin: 0 0 14px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em" aria-label="Every job checked. Every word true. Every reply filed.">
-<span class="rot" style="position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 9px; background: #D70015; color: #fff; display: grid; place-items: center; font-size: 16px">✕</span>Scams and ghost jobs, blocked.</span>
-<span class="rot rot2" style="position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 9px; background: #0B1B2B; color: #30D158; display: grid; place-items: center; font-size: 16px">✓</span>Every word on your resume, true.</span>
+<div class="rotbox" style="position: relative; height: 40px; margin: 0 0 14px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em" aria-label="Scams and ghost jobs, flagged. Fewer, better-aimed applications. Every employer reply, filed.">
+<span class="rot" style="position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 9px; background: #D70015; color: #fff; display: grid; place-items: center; font-size: 16px">✕</span>Scams and ghost jobs, flagged.</span>
+<span class="rot rot2" style="position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 9px; background: #0B1B2B; color: #30D158; display: grid; place-items: center; font-size: 16px">✓</span>Fewer, better-aimed applications.</span>
 <span class="rot rot3" style="position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 9px; background: #30D158; color: #0B1B2B; display: grid; place-items: center; font-size: 16px">✉</span>Every employer reply, filed.</span></div>
-<p style="font-size: 19px; line-height: 1.5; color: #5B6B78; margin: 0 0 30px; max-width: 520px">For engineers, IT and finance professionals, health workers, teachers and everyone whose experience was earned outside Canada.</p>
+<p style="font-size: 21px; line-height: 1.45; color: #0B1B2B; font-weight: 600; margin: 0 0 12px; max-width: 540px">Finds the few jobs worth your time, checks they’re real, and helps you reach a person there.</p>
+<p style="font-size: 17px; line-height: 1.5; color: #5B6B78; margin: 0 0 30px; max-width: 520px">For engineers, IT and finance professionals, health workers, teachers and everyone whose experience was earned outside Canada.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
 <a class="btn" href="/waitlist" style="background: #30D158; color: #0B1B2B; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px">Get early access</a>
 <a class="btn" href="/how-it-works#watch" style="background: #fff; color: #0B1B2B; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px; border: 1px solid #C9D3DA">Watch it work · 40s</a></div>
-<p style="font-size: 13px; color: #5B6B78; margin: 18px 0 0">Free during the pilot · Never posts on LinkedIn, Indeed or Glassdoor · Your data stays on your computer</p>
+<p style="font-size: 13px; color: #5B6B78; margin: 18px 0 0">Free during the pilot · Never posts on LinkedIn, Indeed or Glassdoor · Your data goes only to the services you switch on</p>
 </div>
 
 <div style="flex: 1 1 460px; min-width: 0; position: relative; height: 520px">
@@ -202,25 +204,25 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <div class="fl glass hm-mc" style="position: absolute; left: 0; top: 20px; width: 360px; border-radius: 22px; padding: 20px;" aria-label="New job matches, found one after another">
 <div class="hm-stack">
 <div class="hm-s hm-s1" aria-hidden="false">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 92</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">EXAMPLE · NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 92</span></div>
 <div style="font-size: 19px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -0.02em">Project Engineer, Civil</div>
 <div style="font-size: 14px; color: #5B6B78">Harbour Builders · Toronto, ON · $85–105k</div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px"><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Pay range posted</span><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Real vacancy</span><span style="font-size: 12px; background: rgba(11,27,43,.07); color: #0B1B2B; padding: 4px 9px; border-radius: 8px; font-weight: 600">Posted 6 h ago</span></div>
 </div>
 <div class="hm-s hm-s2" aria-hidden="true">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">NEW MATCH</span><span style="background: #123352; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">B · 84</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">EXAMPLE · NEW MATCH</span><span style="background: #123352; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">B · 84</span></div>
 <div style="font-size: 19px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -0.02em">Staff Accountant</div>
 <div style="font-size: 14px; color: #5B6B78">Northwind Credit Union · Mississauga, ON · $68–78k</div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px"><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Pay range posted</span><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Real vacancy</span><span style="font-size: 12px; background: rgba(11,27,43,.07); color: #0B1B2B; padding: 4px 9px; border-radius: 8px; font-weight: 600">Posted 2 h ago</span></div>
 </div>
 <div class="hm-s hm-s3" aria-hidden="true">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 90</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">EXAMPLE · NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 90</span></div>
 <div style="font-size: 19px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -0.02em">Registered Nurse, Emergency</div>
 <div style="font-size: 14px; color: #5B6B78">Lakeshore Health · Ottawa, ON · $42–55/h</div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px"><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Pay range posted</span><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Real vacancy</span><span style="font-size: 12px; background: rgba(11,27,43,.07); color: #0B1B2B; padding: 4px 9px; border-radius: 8px; font-weight: 600">Posted 1 d ago</span></div>
 </div>
 <div class="hm-s hm-s4" aria-hidden="true">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 88</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #5B6B78">EXAMPLE · NEW MATCH</span><span style="background: #147A34; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 4px 10px">A · 88</span></div>
 <div style="font-size: 19px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -0.02em">Data Analyst</div>
 <div style="font-size: 14px; color: #5B6B78">Maple Telecom · Remote, Canada · $75–90k</div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px"><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Pay range posted</span><span style="font-size: 12px; background: rgba(48,209,88,.15); color: #147A34; padding: 4px 9px; border-radius: 8px; font-weight: 600">Real vacancy</span><span style="font-size: 12px; background: rgba(11,27,43,.07); color: #0B1B2B; padding: 4px 9px; border-radius: 8px; font-weight: 600">Posted 3 h ago</span></div>
@@ -230,7 +232,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 </div>
 
 <div class="fl2 glass-dark hm-fc" style="position: absolute; right: 0; top: 178px; width: 340px; color: #F3F6F8; border-radius: 22px; padding: 20px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-size: 12px; font-weight: 600; color: #9FB2BF">FACT CHECK</span><span class="hm-live" style="font-size: 11px; font-weight: 600; color: #30D158">● checking</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-size: 12px; font-weight: 600; color: #9FB2BF">EXAMPLE · FACT CHECK</span><span class="hm-live" style="font-size: 11px; font-weight: 600; color: #30D158">● checking</span></div>
 <span class="hm-scan" aria-hidden="true"></span>
 <div class="hm-stack hm-flipstack">
 <div class="hm-s hm-f hm-s1" aria-hidden="false">
@@ -267,7 +269,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <div class="fl3 glass" style="position: absolute; left: 40px; bottom: 30px; width: 380px; border-radius: 22px; padding: 16px 18px;">
 <div class="rise" style="display: flex; gap: 12px; align-items: center">
 <div style="width: 40px; height: 40px; border-radius: 12px; background: #147A34; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></div>
-<div style="min-width: 0; flex: 1"><div style="font-size: 14px; font-weight: 700">Interview invite · Maple Telecom</div><div style="font-size: 13px; color: #5B6B78">To you+jobs@gmail.com · 3 free times ready</div></div>
+<div style="min-width: 0; flex: 1"><div style="font-size: 14px; font-weight: 700">Example: interview invite · Maple Telecom</div><div style="font-size: 13px; color: #5B6B78">To you+jobs@gmail.com · 3 free times ready</div></div>
 <span style="font-size: 12px; font-weight: 700; color: #147A34">Book</span></div>
 </div>
 </div>
@@ -297,23 +299,38 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <div class="glass" style="grid-column: span 2; border-radius: 28px; padding: 30px">
 <div style="font-size: 15px; font-weight: 600; color: #5B6B78">Unemployment, university graduates aged 25–64</div>
 <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 22px">
-<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Recent immigrant, degree earned abroad</span><b style="font-size: 22px"><span data-bind="c104"></span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 100%; background: #147A34; border-radius: 7px"></div></div></div>
-<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Recent immigrant, degree earned in Canada</span><b style="font-size: 22px"><span data-bind="c70"></span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 67%; background: #30D158; border-radius: 7px"></div></div></div>
-<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Born in Canada, degree earned in Canada</span><b style="font-size: 22px"><span data-bind="c43"></span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 41%; background: #C9D3DA; border-radius: 7px"></div></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Recent immigrant, degree earned abroad</span><b style="font-size: 22px"><span data-bind="c104">10.4</span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 100%; background: #147A34; border-radius: 7px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Recent immigrant, degree earned in Canada</span><b style="font-size: 22px"><span data-bind="c70">7.0</span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 67%; background: #30D158; border-radius: 7px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px"><span>Born in Canada, degree earned in Canada</span><b style="font-size: 22px"><span data-bind="c43">4.3</span>%</b></div><div style="height: 14px; background: #EEF2F5; border-radius: 7px; overflow: hidden"><div class="grow" style="height: 100%; width: 41%; background: #C9D3DA; border-radius: 7px"></div></div></div></div>
 <div style="font-size: 14px; color: #5B6B78; margin-top: 18px">A foreign degree costs more than being an immigrant does. 82% of recent immigrants with a degree earned it abroad.</div></div>
 <div class="glass-dark" style="color: #F3F6F8; border-radius: 28px; padding: 30px; display: flex; flex-direction: column">
 <div style="position: relative; width: 120px; height: 120px"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"></circle><circle class="ring" cx="60" cy="60" r="48" fill="none" stroke="#30D158" stroke-width="12" stroke-linecap="round" stroke-dasharray="302"></circle></svg>
-<div style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; color: #30D158"><span style="white-space: nowrap"><span data-bind="c72"></span>%</span></div></div>
-<div style="font-size: 18px; font-weight: 600; margin-top: 10px">of job openings are filled through personal contacts and referrals.</div>
-<div style="font-size: 14px; color: #9FB2BF; margin-top: auto; padding-top: 16px">Almost as often as job boards (78%). Newcomers start with no network.</div></div>
-<template data-for="pains" data-as="p">
+<div style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; color: #30D158"><span style="white-space: nowrap"><span data-bind="c72">65.6</span>%</span></div></div>
+<div style="font-size: 18px; font-weight: 600; margin-top: 10px">of job vacancies: employers used personal contacts, referrals or informal networks to fill them.</div>
+<div style="font-size: 14px; color: #9FB2BF; margin-top: auto; padding-top: 16px">Online job boards: 75.6%. Newcomers start with no network. Source: Statistics Canada, Job Vacancy and Wage Survey, Q3 2019.</div></div>
+<script type="text/x-template" data-for="pains" data-as="p">
 <div class="glass" style="border-radius: 28px; padding: 28px">
 <div style="font-size: 52px; font-weight: 800; letter-spacing: -0.045em; line-height: 1">{{p.n}}</div>
 <div style="font-size: 16px; font-weight: 600; margin: 10px 0 12px">{{p.t}}</div>
 <div style="position: relative; min-height: 64px">
 <div class="flip" style="position: absolute; inset: 0; font-size: 14px; color: #5B6B78; line-height: 1.5">{{p.d}}</div>
 <div class="flipin" style="position: absolute; inset: 0; display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #30D158; color: #0B1B2B; display: grid; place-items: center; font-size: 14px; font-weight: 700">→</span><span style="font-size: 15px; font-weight: 700; color: #0B1B2B; line-height: 1.4">{{p.fix}}</span></div></div></div>
-</template>
+</script><div data-gen="pains" class="glass" style="border-radius: 28px; padding: 28px">
+<div style="font-size: 52px; font-weight: 800; letter-spacing: -0.045em; line-height: 1">22.8 wk</div>
+<div style="font-size: 16px; font-weight: 600; margin: 10px 0 12px">Average time out of work</div>
+<div style="position: relative; min-height: 64px">
+<div class="flip" style="position: absolute; inset: 0; font-size: 14px; color: #5B6B78; line-height: 1.5">Up from 20.9 weeks a year ago. 23.7% of job seekers have looked for six months or more.</div>
+<div class="flipin" style="position: absolute; inset: 0; display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #30D158; color: #0B1B2B; display: grid; place-items: center; font-size: 14px; font-weight: 700">→</span><span style="font-size: 15px; font-weight: 700; color: #0B1B2B; line-height: 1.4">A few strong applications a day, tracked to the end</span></div></div></div><div data-gen="pains" class="glass" style="border-radius: 28px; padding: 28px">
+<div style="font-size: 52px; font-weight: 800; letter-spacing: -0.045em; line-height: 1">~5</div>
+<div style="font-size: 16px; font-weight: 600; margin: 10px 0 12px">Unemployed graduates per degree-level opening</div>
+<div style="position: relative; min-height: 64px">
+<div class="flip" style="position: absolute; inset: 0; font-size: 14px; color: #5B6B78; line-height: 1.5">Only 1 in 7 openings asks for a degree, so aiming well matters more than volume.</div>
+<div class="flipin" style="position: absolute; inset: 0; display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #30D158; color: #0B1B2B; display: grid; place-items: center; font-size: 14px; font-weight: 700">→</span><span style="font-size: 15px; font-weight: 700; color: #0B1B2B; line-height: 1.4">Fit grades, plus adjacent and stepping-stone roles</span></div></div></div><div data-gen="pains" class="glass" style="border-radius: 28px; padding: 28px">
+<div style="font-size: 52px; font-weight: 800; letter-spacing: -0.045em; line-height: 1">3.6</div>
+<div style="font-size: 16px; font-weight: 600; margin: 10px 0 12px">Job seekers per opening in Ontario</div>
+<div style="position: relative; min-height: 64px">
+<div class="flip" style="position: absolute; inset: 0; font-size: 14px; color: #5B6B78; line-height: 1.5">The most competition of any large province. Ontario holds 43% of Canada’s unemployed.</div>
+<div class="flipin" style="position: absolute; inset: 0; display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: #30D158; color: #0B1B2B; display: grid; place-items: center; font-size: 14px; font-weight: 700">→</span><span style="font-size: 15px; font-weight: 700; color: #0B1B2B; line-height: 1.4">Every job checked, so your time goes to real ones</span></div></div></div>
 </div>
 <p style="font-size: 12px; color: #5B6B78; margin: 16px 0 0">Source: Statistics Canada. Labour Force Survey and Job Vacancy and Wage Survey, Q2–Oct 2026; Census 2021 (Table 98-10-0442-01) for degrees.</p>
 </section>
@@ -325,9 +342,9 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <div class="hw-track"></div><div class="hw-fill"><i class="hw-head"></i></div>
 <div class="hw-grid">
 <div class="hw-s hw-s1"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="12" r="2"/><path d="M8.5 17.5c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg><b>1</b></div><div class="hw-t">Add your profile</div><div class="hw-d">Paste your resume. We put it in Canadian format and ask about anything unclear.</div></div>
-<div class="hw-s hw-s2"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="2"/><path d="m20 20-4.5-4.5"/></svg><b>2</b></div><div class="hw-t">Pick your roles</div><div class="hw-d">Titles, cities and how many applications a day. We find matches on employer sites.</div></div>
-<div class="hw-s hw-s3"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><b>3</b></div><div class="hw-t">Apply at a human pace</div><div class="hw-d">Each application is tailored and filled in your own Chrome, with caps per company.</div></div>
-<div class="hw-s hw-s4"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><b>4</b></div><div class="hw-t">Answer and book</div><div class="hw-d">Replies land in your EvenRole inbox, filed by job, with times ready to book.</div></div>
+<div class="hw-s hw-s2"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="2"/><path d="m20 20-4.5-4.5"/></svg><b>2</b></div><div class="hw-t">Aim at a few roles</div><div class="hw-d">Pick the job families your real experience fits. We find fresh matches on employers’ own career sites and check each one: registered company, reposts, how long it’s been open, missing pay.</div></div>
+<div class="hw-s hw-s3"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><b>3</b></div><div class="hw-t">Find your way in</div><div class="hw-d">Before you apply, find one person at the company and ask for advice or a referral. Our <a href="https://evenrole.ca/guides/your-way-in" style="color: inherit">guide</a> shows you how; more help in the app is coming.</div></div>
+<div class="hw-s hw-s4"><div class="hw-c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><b>4</b></div><div class="hw-t">Apply, then answer</div><div class="hw-d">Each application is tailored from your real experience and filled in your own Chrome, with caps per company. Replies land in your inbox, filed by job.</div></div>
 </div></div>
 </section>
 
@@ -339,7 +356,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 
 <section id="explore" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 110px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
-<a href="/how-it-works" class="glass" style="display: block; border-radius: 28px; padding: 30px; text-decoration: none; color: #0B1B2B"><div style="font-size: 14px; font-weight: 700; color: #147A34; letter-spacing: 0.04em">EVERY FEATURE</div><div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0">See it work, step by step.</div><div style="font-size: 15px; line-height: 1.5; color: #5B6B78">Checked matches, scam and ghost-job checks, true applications, your inbox and the people who hire.</div><div style="font-weight: 600; margin-top: 16px; color: #147A34">See more →</div></a>
+<a href="/how-it-works" class="glass" style="display: block; border-radius: 28px; padding: 30px; text-decoration: none; color: #0B1B2B"><div style="font-size: 14px; font-weight: 700; color: #147A34; letter-spacing: 0.04em">EVERY FEATURE</div><div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0">See it work, step by step.</div><div style="font-size: 15px; line-height: 1.5; color: #5B6B78">Checked matches, scam and ghost-job checks, applications from your real experience, your inbox and the people who hire.</div><div style="font-weight: 600; margin-top: 16px; color: #147A34">See more →</div></a>
 <a href="/tools" class="glass-dark" style="display: block; border-radius: 28px; padding: 30px; text-decoration: none; color: #F3F6F8"><div style="font-size: 14px; font-weight: 700; color: #30D158; letter-spacing: 0.04em">FREE TOOLS</div><div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0">Try them now, free.</div><div style="font-size: 15px; line-height: 1.5; color: #9FB2BF">Check a job posting for scams, your resume and cover letter against Canadian norms, and your job market by city and field.</div><div style="font-weight: 600; margin-top: 16px; color: #30D158">See more →</div></a>
 <a href="/compare" class="glass" style="display: block; border-radius: 28px; padding: 30px; text-decoration: none; color: #0B1B2B"><div style="font-size: 14px; font-weight: 700; color: #147A34; letter-spacing: 0.04em">COMPARE</div><div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0">See what you’d be missing.</div><div style="font-size: 15px; line-height: 1.5; color: #5B6B78">EvenRole next to AIApply, Jobright, Simplify and Teal, with where each answer came from.</div><div style="font-weight: 600; margin-top: 16px; color: #147A34">See more →</div></a>
 </div></section>
@@ -357,7 +374,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <footer class="gf"><div class="gi">
 <div><b>Product</b><a href="/how-it-works">How it works</a><a href="/compare">Compare</a><a href="/pilot-notes">Pilot notes</a><a href="/waitlist">Get early access</a></div>
 <div><b>Free tools</b><a href="/tools/posting-check">Is this posting legit?</a><a href="/tools/resume-builder">Resume builder</a><a href="/tools/resume-check">Resume check</a><a href="/tools/cover-letter-check">Cover letter check</a><a href="/tools/job-market">Your job market</a><a href="/tools">All free tools</a></div>
-<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a></div>
+<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a><a href="/guides/express-entry-high-wage">Express Entry high-wage points</a><a href="/guides/ontario-job-posting-rights">Ontario posting rights</a><a href="/guides/your-way-in">Find your way in</a></div>
 <div><b>Company</b><a href="/about">About</a><a href="/what-we-wont-do">What we won’t do</a><a href="/faq">FAQ</a><a href="/join">Join the pilot</a><a href="/partners">For partners</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
@@ -371,9 +388,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { rival: 'AIApply', tab: 0, k: 0, t: 1, field: 0 }; this.probRef = (el) => { this.probEl = el; }; }
   componentDidMount() {
     this.timer = setInterval(() => this.setState((st) => ({ tab: (st.tab + 1) % 6, k: st.k + 1 })), 7000);
-    // Numbers show their real values by default; they count up once, when the section scrolls into view.
-    const run = () => { if (this.counting) return; this.counting = true; const t0 = Date.now(); const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16); const step = () => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ t: 1 - Math.pow(1 - t, 3) }); if (t < 1) this.raf = raf(step); }; step(); };
-    if (this.probEl && typeof IntersectionObserver !== 'undefined') { this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.io.disconnect(); run(); } }, { threshold: 0.3 }); this.io.observe(this.probEl); }
+    // Numbers show their real values; they are never animated, so every reader sees the real figure.
   }
   componentWillUnmount() { clearInterval(this.timer); if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
   renderVals() {
@@ -383,10 +398,10 @@ class Component extends DCLogic {
       Simplify: ['$39.99/mo', 'Yes (Autopilot, no review step)', 'Not found', 'Partial (Gmail suggests updates)', 'Partial (AI follow-up drafts)', 'Partial (referral tool)', 'Not found'],
       Teal: ['$29/mo', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found', 'Not found']
     };
-    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes, and it stops to ask when unsure'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Yes'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
+    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes. In Review mode nothing goes out without your OK'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Partly: the hiring team from the posting; more coming'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
     const r = this.state.rival; const them = R[r];
     const t = this.state.t; const fx = (v) => (v * t).toFixed(1);
-    const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored, fact-checked and filled in your own Chrome. Anything uncertain waits for you.'], ['Reach out', 'The hiring manager, your connections for a referral, and events worth your evening.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
+    const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored from your real experience and filled in your own Chrome. In Review mode, nothing goes out without your OK.'], ['Your way in', 'Find one person at the company and ask for advice or a referral before you apply. We show you how; more help in the app is coming.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
     const tab = this.state.tab;
     const FIELDS = [
       { name: 'Law', imm: 14.6, born: 4.9, note: 'Licence: NCA review, then the Law Society of Ontario', lic: true },
@@ -401,7 +416,7 @@ class Component extends DCLogic {
     ];
     const fi = this.state.field; const fd = FIELDS[fi]; const maxU = 15;
     return {
-      c104: fx(10.4), c70: fx(7.0), c43: fx(4.3), c72: Math.round(72 * t), probRef: this.probRef,
+      c104: fx(10.4), c70: fx(7.0), c43: fx(4.3), c72: '65.6', probRef: this.probRef,
       tabs: TABS.map((x, i) => ({ n: String(i + 1), title: x[0], d: x[1], on: i === tab, key: 'k' + this.state.k, pick: () => this.setState((st) => ({ tab: i, k: st.k + 1 })), bg: i === tab ? '#fff' : 'transparent', border: i === tab ? '#E3E9EC' : 'transparent', chip: i === tab ? '#147A34' : '#B8C4CD' })),
       fields: FIELDS.map((x, i) => ({ name: x.name, pick: () => this.setState({ field: i }), bg: i === fi ? '#0B1B2B' : 'rgba(255,255,255,.6)', fg: i === fi ? '#fff' : '#0B1B2B', border: i === fi ? '#0B1B2B' : '#C9D3DA' })),
       field: { ...fd, gap: (fd.imm - fd.born).toFixed(1), immW: (fd.imm / maxU * 100).toFixed(0) + '%', bornW: (fd.born / maxU * 100).toFixed(0) + '%', noteColor: fd.lic ? '#B25000' : '#147A34' },
@@ -457,8 +472,9 @@ function fillTemplate(tpl, name, as, items) {
 // Holes outside loops ({{field.imm}} in text or attributes) keep their template and are refilled on each render.
 const holes = [];
 (function collect(root) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.closest ? n.closest('template') : n.parentElement && n.parentElement.closest('template')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.closest ? n.closest('template,script') : n.parentElement && n.parentElement.closest('template,script')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   let n; while ((n = walker.nextNode())) {
+    if (n.nodeType === 1 && n.dataset && n.dataset.tpl) { holes.push({ el: n, text: true, tpl: n.dataset.tpl }); continue; }
     if (n.nodeType === 3 && n.nodeValue.includes('{{')) holes.push({ node: n, tpl: n.nodeValue });
     else if (n.nodeType === 1) for (const at of [...n.attributes]) if (at.value.includes('{{')) holes.push({ el: n, attr: at.name, tpl: at.value });
   }
@@ -466,8 +482,8 @@ const holes = [];
 const fillHoles = (tpl) => tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => { const v = get(vals, p); return v == null ? '' : String(v); });
 function render() {
   vals = comp.renderVals();
-  for (const h of holes) { const v = fillHoles(h.tpl); if (h.node) { if (h.node.nodeValue !== v) h.node.nodeValue = v; } else if (h.el.getAttribute(h.attr) !== v) h.el.setAttribute(h.attr, v); }
-  document.querySelectorAll('template[data-for]').forEach((t) => fillTemplate(t, t.dataset.for, t.dataset.as, vals[t.dataset.for] || []));
+  for (const h of holes) { const v = fillHoles(h.tpl); if (h.text) { if (h.el.textContent !== v) h.el.textContent = v; } else if (h.node) { if (h.node.nodeValue !== v) h.node.nodeValue = v; } else if (h.el.getAttribute(h.attr) !== v) h.el.setAttribute(h.attr, v); }
+  document.querySelectorAll('[data-for]').forEach((t) => fillTemplate(t, t.dataset.for, t.dataset.as, vals[t.dataset.for] || []));
   document.querySelectorAll('[data-if]').forEach((c) => { if (!c.closest('template') && !c.dataset.if.includes('.')) c.style.display = vals[c.dataset.if] ? 'contents' : 'none'; });
   document.querySelectorAll('[data-bind]').forEach((s) => { s.textContent = vals[s.dataset.bind]; });
 }

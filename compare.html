@@ -69,8 +69,9 @@ a{color:#147A34}a:hover{color:#0F5E28}
 :focus-visible{outline:3px solid #147A34;outline-offset:3px;border-radius:10px}
 #em::placeholder{color:rgba(255,255,255,.8)}
 @keyframes rot{0%,3%{opacity:0;transform:translateY(60%)}6%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-60%)}}
+.rotbox .rot{white-space:nowrap}@media (max-width:600px){.rotbox{font-size:17px!important;height:32px!important}}@media (max-width:360px){.rotbox{font-size:14px!important}}
 .rot{animation:rot 9s ease-in-out -.6s infinite;opacity:0}.rot2{animation-delay:2.4s}.rot3{animation-delay:5.4s}
-@keyframes ring{from{stroke-dashoffset:302}to{stroke-dashoffset:85}}.ring{animation:ring 2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{stroke-dashoffset:302}to{stroke-dashoffset:104}}.ring{animation:ring 2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes flip{0%,40%{opacity:1;transform:none}48%,92%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
 @keyframes flipin{0%,40%{opacity:0;transform:translateY(12px)}48%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}
 .flip{animation:flip 6s ease-in-out infinite}.flipin{animation:flipin 6s ease-in-out infinite;opacity:0}
@@ -178,12 +179,12 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <h1 style="font-size: 52px; letter-spacing: -0.04em; line-height: 1.05; margin: 10px 0 24px">See what you'd be missing.</h1>
 <p style="font-size: 19px; color: #5B6B78; margin: -8px 0 28px; max-width: 720px">Pick a tool to see it next to EvenRole. Each answer comes from that vendor’s own pages or recent reviews, and the date we checked is below the table.</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px">
-<template data-for="rivals" data-as="r"><button type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}">{{r.name}}</button></template></div>
+<script type="text/x-template" data-for="rivals" data-as="r"><button type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}">{{r.name}}</button></script><button data-gen="rivals" type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid #0B1B2B; background: #0B1B2B; color: #fff">AIApply</button><button data-gen="rivals" type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid #C9D3DA; background: rgba(255,255,255,.6); color: #0B1B2B">Jobright</button><button data-gen="rivals" type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid #C9D3DA; background: rgba(255,255,255,.6); color: #0B1B2B">Simplify</button><button data-gen="rivals" type="button" data-click="r.pick" style="font: 600 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 1px solid #C9D3DA; background: rgba(255,255,255,.6); color: #0B1B2B">Teal</button></div>
 <div class="glass" style="border-radius: 26px; overflow: hidden">
-<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; background: #FAFAFC; font-size: 13px; font-weight: 700; color: #5B6B78"><span>Feature</span><span style="color: #147A34">EvenRole</span><span><span data-bind="rivalName"></span></span></div>
-<template data-for="rows" data-as="row">
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; background: #FAFAFC; font-size: 13px; font-weight: 700; color: #5B6B78"><span>Feature</span><span style="color: #147A34">EvenRole</span><span><span data-bind="rivalName">AIApply</span></span></div>
+<script type="text/x-template" data-for="rows" data-as="row">
 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">{{row.f}}</b><span style="color: #147A34; font-weight: 600">{{row.us}}</span><span style="color: {{row.themColor}}">{{row.them}}</span></div>
-</template></div>
+</script><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Price (USD)</b><span style="color: #147A34; font-weight: 600">Free in the pilot</span><span style="color: #5B6B78">$29/mo + auto-apply credits</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Applies for you</b><span style="color: #147A34; font-weight: 600">Yes. In Review mode nothing goes out without your OK</span><span style="color: #147A34">Yes</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Scam and ghost-job checks</b><span style="color: #147A34; font-weight: 600">Yes</span><span style="color: #5B6B78">Not found</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Tracker updated from your email</b><span style="color: #147A34; font-weight: 600">Yes, your own inbox</span><span style="color: #5B6B78">Not found</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Next steps triggered (prep kit, follow-up)</b><span style="color: #147A34; font-weight: 600">Yes</span><span style="color: #B25000">Partial</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Finds insiders and hiring managers</b><span style="color: #147A34; font-weight: 600">Partly: the hiring team from the posting; more coming</span><span style="color: #5B6B78">Not found</span></div><div data-gen="rows" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 16px 24px; border-top: 1px solid #E3E9EC; font-size: 15px; align-items: center"><b style="font-weight: 600">Newcomer help (Canadian terms, permits, rules)</b><span style="color: #147A34; font-weight: 600">Yes, more coming</span><span style="color: #5B6B78">Not found</span></div></div>
 <p style="font-size: 13px; color: #5B6B78; margin: 14px 0 0">From each vendor's pages and 2026 reviews, checked Oct–Dec 2026 (Simplify and Teal re-checked on their own pages, 3 Dec 2026). Jobright and AIApply show prices only after sign-up, so theirs come from reviews. "Not found" means it wasn't in what we checked, not that it can't exist.</p>
 </section>
 <section id="start" style="padding: 0 24px 110px">
@@ -196,7 +197,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <footer class="gf"><div class="gi">
 <div><b>Product</b><a href="/how-it-works">How it works</a><a href="/compare">Compare</a><a href="/pilot-notes">Pilot notes</a><a href="/waitlist">Get early access</a></div>
 <div><b>Free tools</b><a href="/tools/posting-check">Is this posting legit?</a><a href="/tools/resume-builder">Resume builder</a><a href="/tools/resume-check">Resume check</a><a href="/tools/cover-letter-check">Cover letter check</a><a href="/tools/job-market">Your job market</a><a href="/tools">All free tools</a></div>
-<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a></div>
+<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a><a href="/guides/express-entry-high-wage">Express Entry high-wage points</a><a href="/guides/ontario-job-posting-rights">Ontario posting rights</a><a href="/guides/your-way-in">Find your way in</a></div>
 <div><b>Company</b><a href="/about">About</a><a href="/what-we-wont-do">What we won’t do</a><a href="/faq">FAQ</a><a href="/join">Join the pilot</a><a href="/partners">For partners</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
@@ -209,9 +210,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { rival: 'AIApply', tab: 0, k: 0, t: 1, field: 0 }; this.probRef = (el) => { this.probEl = el; }; }
   componentDidMount() {
     this.timer = setInterval(() => this.setState((st) => ({ tab: (st.tab + 1) % 6, k: st.k + 1 })), 7000);
-    // Numbers show their real values by default; they count up once, when the section scrolls into view.
-    const run = () => { if (this.counting) return; this.counting = true; const t0 = Date.now(); const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16); const step = () => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ t: 1 - Math.pow(1 - t, 3) }); if (t < 1) this.raf = raf(step); }; step(); };
-    if (this.probEl && typeof IntersectionObserver !== 'undefined') { this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.io.disconnect(); run(); } }, { threshold: 0.3 }); this.io.observe(this.probEl); }
+    // Numbers show their real values; they are never animated, so every reader sees the real figure.
   }
   componentWillUnmount() { clearInterval(this.timer); if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
   renderVals() {
@@ -221,10 +220,10 @@ class Component extends DCLogic {
       Simplify: ['$39.99/mo', 'Yes (Autopilot, no review step)', 'Not found', 'Partial (Gmail suggests updates)', 'Partial (AI follow-up drafts)', 'Partial (referral tool)', 'Not found'],
       Teal: ['$29/mo', 'Not found', 'Not found', 'Partial', 'Not found', 'Not found', 'Not found']
     };
-    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes, and it stops to ask when unsure'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Yes'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
+    const F = [['Price (USD)', 'Free in the pilot'], ['Applies for you', 'Yes. In Review mode nothing goes out without your OK'], ['Scam and ghost-job checks', 'Yes'], ['Tracker updated from your email', 'Yes, your own inbox'], ['Next steps triggered (prep kit, follow-up)', 'Yes'], ['Finds insiders and hiring managers', 'Partly: the hiring team from the posting; more coming'], ['Newcomer help (Canadian terms, permits, rules)', 'Yes, more coming']];
     const r = this.state.rival; const them = R[r];
     const t = this.state.t; const fx = (v) => (v * t).toFixed(1);
-    const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored, fact-checked and filled in your own Chrome. Anything uncertain waits for you.'], ['Reach out', 'The hiring manager, your connections for a referral, and events worth your evening.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
+    const TABS = [['Find', 'Matches graded A–F against your real experience, in your field, across employer career sites.'], ['Check', 'Scams, ghost jobs and missing pay ranges caught before you spend a minute.'], ['Apply', 'Tailored from your real experience and filled in your own Chrome. In Review mode, nothing goes out without your OK.'], ['Your way in', 'Find one person at the company and ask for advice or a referral before you apply. We show you how; more help in the app is coming.'], ['Reply', 'Employer replies land in your inbox, filed by job, with times ready to book.'], ['Grow', 'The certificates and courses your target jobs ask for, plus LinkedIn post ideas from your real work.']];
     const tab = this.state.tab;
     const FIELDS = [
       { name: 'Law', imm: 14.6, born: 4.9, note: 'Licence: NCA review, then the Law Society of Ontario', lic: true },
@@ -239,7 +238,7 @@ class Component extends DCLogic {
     ];
     const fi = this.state.field; const fd = FIELDS[fi]; const maxU = 15;
     return {
-      c104: fx(10.4), c70: fx(7.0), c43: fx(4.3), c72: Math.round(72 * t), probRef: this.probRef,
+      c104: fx(10.4), c70: fx(7.0), c43: fx(4.3), c72: '65.6', probRef: this.probRef,
       tabs: TABS.map((x, i) => ({ n: String(i + 1), title: x[0], d: x[1], on: i === tab, key: 'k' + this.state.k, pick: () => this.setState((st) => ({ tab: i, k: st.k + 1 })), bg: i === tab ? '#fff' : 'transparent', border: i === tab ? '#E3E9EC' : 'transparent', chip: i === tab ? '#147A34' : '#B8C4CD' })),
       fields: FIELDS.map((x, i) => ({ name: x.name, pick: () => this.setState({ field: i }), bg: i === fi ? '#0B1B2B' : 'rgba(255,255,255,.6)', fg: i === fi ? '#fff' : '#0B1B2B', border: i === fi ? '#0B1B2B' : '#C9D3DA' })),
       field: { ...fd, gap: (fd.imm - fd.born).toFixed(1), immW: (fd.imm / maxU * 100).toFixed(0) + '%', bornW: (fd.born / maxU * 100).toFixed(0) + '%', noteColor: fd.lic ? '#B25000' : '#147A34' },
@@ -295,8 +294,9 @@ function fillTemplate(tpl, name, as, items) {
 // Holes outside loops ({{field.imm}} in text or attributes) keep their template and are refilled on each render.
 const holes = [];
 (function collect(root) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.closest ? n.closest('template') : n.parentElement && n.parentElement.closest('template')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.closest ? n.closest('template,script') : n.parentElement && n.parentElement.closest('template,script')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   let n; while ((n = walker.nextNode())) {
+    if (n.nodeType === 1 && n.dataset && n.dataset.tpl) { holes.push({ el: n, text: true, tpl: n.dataset.tpl }); continue; }
     if (n.nodeType === 3 && n.nodeValue.includes('{{')) holes.push({ node: n, tpl: n.nodeValue });
     else if (n.nodeType === 1) for (const at of [...n.attributes]) if (at.value.includes('{{')) holes.push({ el: n, attr: at.name, tpl: at.value });
   }
@@ -304,8 +304,8 @@ const holes = [];
 const fillHoles = (tpl) => tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => { const v = get(vals, p); return v == null ? '' : String(v); });
 function render() {
   vals = comp.renderVals();
-  for (const h of holes) { const v = fillHoles(h.tpl); if (h.node) { if (h.node.nodeValue !== v) h.node.nodeValue = v; } else if (h.el.getAttribute(h.attr) !== v) h.el.setAttribute(h.attr, v); }
-  document.querySelectorAll('template[data-for]').forEach((t) => fillTemplate(t, t.dataset.for, t.dataset.as, vals[t.dataset.for] || []));
+  for (const h of holes) { const v = fillHoles(h.tpl); if (h.text) { if (h.el.textContent !== v) h.el.textContent = v; } else if (h.node) { if (h.node.nodeValue !== v) h.node.nodeValue = v; } else if (h.el.getAttribute(h.attr) !== v) h.el.setAttribute(h.attr, v); }
+  document.querySelectorAll('[data-for]').forEach((t) => fillTemplate(t, t.dataset.for, t.dataset.as, vals[t.dataset.for] || []));
   document.querySelectorAll('[data-if]').forEach((c) => { if (!c.closest('template') && !c.dataset.if.includes('.')) c.style.display = vals[c.dataset.if] ? 'contents' : 'none'; });
   document.querySelectorAll('[data-bind]').forEach((s) => { s.textContent = vals[s.dataset.bind]; });
 }

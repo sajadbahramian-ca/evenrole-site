@@ -73,8 +73,9 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <li><b>Confirm the rules for your exact job title</b> with the regulator above or the <a href="https://www.canada.ca/en/employment-social-development/programs/foreign-credential-recognition.html" rel="noopener">credential recognition tool</a>. The federal government advises starting this as early as you can.</li>
 <li><b>Write your experience in Canadian terms.</b> Add one line of context for each employer abroad (size, sector) and lead with results. See the <a href="/guides/canadian-resume" rel="noopener">Canadian resume guide</a>.</li>
 <li><b>Never claim a protected title you don’t hold yet.</b> Describe what you did instead. It’s honest, and it keeps you clear of the regulator.</li>
-<li><b>Look at roles next to your field</b> that use your training while you qualify (some are listed above).</li>
+<li><b>Look at roles next to your field</b> that use your training while you qualify. Job titles we have real Canadian posting data for: software developer, web developer, qa tester, it support technician, network / systems administrator, data analyst. See what employers ask for in each in the <a href="/tools/resume-builder" rel="noopener">resume builder</a>.</li>
 </ol>
+
 <h2>How EvenRole helps</h2>
 <p>EvenRole writes your applications only from your real profile, shows the licence notes for your field, and adds context to experience gained abroad. It won’t put a title or credential on your resume that you don’t have.</p>
 <p><a href="/guides/fields/">← All fields</a></p>
@@ -87,7 +88,7 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <footer class="gf"><div class="gi">
 <div><b>Product</b><a href="/how-it-works">How it works</a><a href="/compare">Compare</a><a href="/pilot-notes">Pilot notes</a><a href="/waitlist">Get early access</a></div>
 <div><b>Free tools</b><a href="/tools/posting-check">Is this posting legit?</a><a href="/tools/resume-builder">Resume builder</a><a href="/tools/resume-check">Resume check</a><a href="/tools/cover-letter-check">Cover letter check</a><a href="/tools/job-market">Your job market</a><a href="/tools">All free tools</a></div>
-<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a></div>
+<div><b>Guides</b><a href="/guides/canadian-resume">Canadian resume</a><a href="/guides/cover-letter">Cover letters</a><a href="/guides/job-scams">Job scams</a><a href="/guides/fields/">Your field</a><a href="/guides/express-entry-high-wage">Express Entry high-wage points</a><a href="/guides/ontario-job-posting-rights">Ontario posting rights</a><a href="/guides/your-way-in">Find your way in</a></div>
 <div><b>Company</b><a href="/about">About</a><a href="/what-we-wont-do">What we won’t do</a><a href="/faq">FAQ</a><a href="/join">Join the pilot</a><a href="/partners">For partners</a><a href="mailto:hello@evenrole.ca">hello@evenrole.ca</a></div>
 <div><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
 <p class="fine">© 2026 EvenRole (pilot). General information, not legal, immigration or financial advice.</p>
@@ -95,11 +96,9 @@ header.gh,footer.gf{max-width:none;width:auto;margin:0;padding:0;display:block;b
 <script>
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fmt(el, v) { var d = +(el.dataset.dec || 0); el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || ''); }
-  function count(el) { var to = parseFloat(el.dataset.count); if (still) return fmt(el, to); var t0 = performance.now(), dur = 1300; (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); fmt(el, to * e); if (k < 1) requestAnimationFrame(step); })(t0); }
+  // Numbers are never rewritten: the real figure is in the HTML for people, crawlers and AI readers alike. Only a fade-in plays.
   function play(el) {
     el.classList.add('in');
-    el.querySelectorAll('[data-count]').forEach(count);
     el.querySelectorAll('[data-grow]').forEach(function (b) { b.style.width = b.dataset.grow; });
   }
   var items = document.querySelectorAll('.stat, .myth, .hero-stat, .bars, .chart');
